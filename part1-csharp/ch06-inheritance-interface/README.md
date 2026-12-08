@@ -5,39 +5,29 @@
 - [この章のゴール](#この章のゴール)
 - [0. C との違い](#0-c-との違い)
 - [1. 継承の基本と基底クラス・派生クラス](#1-継承の基本と基底クラス派生クラス)
-  - [継承の構文（class Slime : Enemy）](#継承の構文class-slime--enemy)
-  - [コンストラクタと : base(...)](#コンストラクタと--base)
+  - [継承の構文とコンストラクタ（: base）](#継承の構文とコンストラクタ-base)
   - [protected アクセス修飾子](#protected-アクセス修飾子)
 - [2. 基底クラス型の変数とコンパイル時の型・実行時の型](#2-基底クラス型の変数とコンパイル時の型実行時の型)
   - [コンパイル時の型とメンバーの参照範囲](#コンパイル時の型とメンバーの参照範囲)
   - [派生クラスのオブジェクトを 1 つの List にまとめる](#派生クラスのオブジェクトを-1-つの-list-にまとめる)
 - [3. virtual と override によるポリモーフィズム](#3-virtual-と-override-によるポリモーフィズム)
-  - [base による基底クラスのメソッド呼び出し](#base-による基底クラスのメソッド呼び出し)
-  - [プロパティの override](#プロパティの-override)
+  - [base による呼び出しとプロパティの override](#base-による呼び出しとプロパティの-override)
   - [メンバーの隠ぺいと警告 CS0114（new 修飾子）](#メンバーの隠ぺいと警告-cs0114new-修飾子)
   - [object クラスと ToString の override](#object-クラスと-tostring-の-override)
 - [4. 抽象クラスと抽象メンバー（abstract）](#4-抽象クラスと抽象メンバーabstract)
 - [5. 実行時の型検査と型変換（is・as・キャスト）](#5-実行時の型検査と型変換isasキャスト)
   - [型分岐（is）とポリモーフィズム（override）の使い分け](#型分岐isとポリモーフィズムoverrideの使い分け)
 - [6. インターフェースの定義と実装](#6-インターフェースの定義と実装)
-  - [インターフェースが必要になる場面](#インターフェースが必要になる場面)
-  - [インターフェースの定義](#インターフェースの定義)
-  - [クラスでのインターフェース実装](#クラスでのインターフェース実装)
-  - [インターフェース型による多態的な処理](#インターフェース型による多態的な処理)
-  - [継承とインターフェースの併用](#継承とインターフェースの併用)
-  - [基底クラスとインターフェースの使い分け](#基底クラスとインターフェースの使い分け)
+  - [定義・実装と多態的な処理](#定義実装と多態的な処理)
+  - [継承との併用・使い分け](#継承との併用使い分け)
 - [7. Unity ではこう見える](#7-unity-ではこう見える)
-  - [MonoBehaviour の継承階層](#monobehaviour-の継承階層)
-  - [Start や Update の呼び出し機構（イベント関数）](#start-や-update-の呼び出し機構イベント関数)
+  - [MonoBehaviour の継承階層とイベント関数](#monobehaviour-の継承階層とイベント関数)
   - [派生クラスでの Start の拡張と base.Start()](#派生クラスでの-start-の拡張と-basestart)
   - [衝突相手に対するインターフェースの取得（TryGetComponent）](#衝突相手に対するインターフェースの取得trygetcomponent)
 - [8. 総合演習](#8-総合演習)
-  - [採点コマンド一覧](#採点コマンド一覧)
   - [難易度別の演習一覧](#難易度別の演習一覧)
-  - [演習2 を書く前に（第4章の復習）](#演習2-を書く前に第4章の復習)
-  - [演習7 を書く前に](#演習7-を書く前に)
+  - [演習2・演習7 を書く前に](#演習2演習7-を書く前に)
   - [演習8の動作仕様](#演習8の動作仕様)
-  - [演習8 を書く前に（第4章の復習: 初期状態）](#演習8-を書く前に第4章の復習-初期状態)
   - [演習9の動作仕様](#演習9の動作仕様)
 - [9. よくあるエラー](#9-よくあるエラー)
 - [10. 確認クイズ](#10-確認クイズ)
@@ -48,21 +38,19 @@
 この章を終えたとき、次の6点を自力で行えるようになることを目指します。
 
 - `class Golem : Enemy` と書いたとき、`Golem` が `Enemy` から何を引き継ぎ、何を独自に追加しているかを説明できること
-- `Enemy e = new Golem();` のように基底クラス型の変数に派生クラスのオブジェクトを格納したとき、メソッド呼び出しでどのクラスの実装が実行されるかを予測できること
-- `virtual` と `override` を使って敵の種類ごとに `TakeDamage` の挙動を変え、`base` で基底クラスの処理を呼び出せること
-- `override` を書き忘れた際に出る警告 CS0114 と `new` 修飾子による隠ぺいが、どのような挙動の差を生むかを説明できること
-- インターフェースを使って、敵と木箱のように継承関係にない型を「ダメージを受けられるもの」として1つの `List` でまとめて扱えること
-- Unity の `: MonoBehaviour` が継承であることと、`Start`・`Update` がイベント関数として呼ばれる仕組みを理解し、インターフェースで衝突相手を扱うコードを読み書きできること
+- `Enemy e = new Golem();` のように基底クラス型の変数に派生クラスのオブジェクトを入れたとき、メソッド呼び出しでどの実装が実行されるかを予測できること
+- `virtual` と `override` で種類ごとの `TakeDamage` を切り替え、`base` で基底クラスの処理を呼べること
+- `override` 忘れの警告 CS0114 と `new` 修飾子による隠ぺいが、どのような挙動の差を生むかを説明できること
+- インターフェースを使い、敵と木箱のように継承関係のない型を「ダメージを受けられるもの」として1つの `List` でまとめて扱えること
+- Unity の `: MonoBehaviour` が継承であることと、`Start`・`Update` がイベント関数として呼ばれる機構を理解し、インターフェースで衝突相手を扱えること
 
-ゲームにはスライム・ゴーレム・ボスなど、性質の異なる敵が多数登場します。どの敵も名前と HP を持ち、ダメージを受けて倒れる点は共通しています。一方で、ゴーレムは受けるダメージが半分になり、ボスは HP が減ると攻撃力が上がるといった固有の挙動も存在します。第4章までのクラス定義だけでこれらを実装すると、敵の種類ごとにほぼ同じコードを複製することになり、`TakeDamage` の仕様変更や不具合修正のたびに全クラスを書き直す羽目になります。
-
-第5章の演習8では、同じ判定を複数箇所に書くと片方だけ修正し漏らす危険があることを確認しました。継承は、共通のフィールドや処理を1つのクラスに集約し、種類ごとの差分だけを個別のクラスに書くことで、この重複をクラス単位で解消する仕組みです。第1章から登場している Unity の `: MonoBehaviour` も、この継承の仕組みを利用しています。
+スライム・ゴーレム・ボスなど多様な敵は、名前と HP を持ちダメージを受けて倒れる点は共通しつつ、ダメージ半減や怒り状態といった固有の挙動を持ちます。種類ごとにクラスを丸ごと複製すると、`TakeDamage` を直すたびに全クラスを修正する羽目になります。継承は共通部分を1つのクラスへ集約し、差分だけを個別クラスに書く仕組みであり、Unity の `: MonoBehaviour` もこの仕組みを使っています。
 
 ---
 
 ## 0. C との違い
 
-C には継承の構文がありません。C で「種類の異なる敵を共通の `Enemy` として扱う」設計を実現するには、構造体の埋め込みと関数ポインタの2つの工夫を手動で組み合わせます。
+C には継承の構文がないため、種類の異なる敵を共通の `Enemy` として扱うには、構造体の埋め込みと関数ポインタを手動で組み合わせます。
 
 ```c
 // C
@@ -72,133 +60,78 @@ struct Enemy {
     int max_hp;
     void (*take_damage)(Enemy *self, int damage);   // 種類ごとに差し替える関数ポインタ
 };
-
 typedef struct {
-    Enemy base;     // 先頭に Enemy 構造体を埋め込む
+    Enemy base;     // 先頭に埋め込むとオフセット一致により Enemy * へキャスト可能
     int armor;
 } ArmoredEnemy;
 
 void armored_take_damage(Enemy *self, int damage) {
-    ArmoredEnemy *a = (ArmoredEnemy *)self;   // 先頭が Enemy なのでキャストできる
+    ArmoredEnemy *a = (ArmoredEnemy *)self;
     self->hp -= damage - a->armor;
 }
 ```
 
-1つ目の工夫は、`ArmoredEnemy` の先頭に `Enemy` 構造体を配置することです。メモリ配置の先頭が一致するため、`ArmoredEnemy *` を `Enemy *` へキャストしても `hp` や `max_hp` を同じオフセットから参照できます。2つ目の工夫は、種類ごとに異なる処理を関数ポインタで差し替えることです。生成時に `take_damage` へ `armored_take_damage` を設定しておけば、`e->take_damage(e, 10)` と呼ぶだけで実体の種類に応じた関数が実行されます。
-
-C# では、これら2つの仕組みが言語機能として組み込まれています。
+先頭に `Enemy` を配置すると `Enemy *` として共通メンバーへアクセスでき、生成時に `take_damage` を差し替えれば `e->take_damage(e, 10)` で実体に応じた関数が実行されます。C# ではこれらが型安全な言語機能として組み込まれています。
 
 | 実現したいこと | C | C# |
 |---|---|---|
-| 共通のフィールドと処理を持たせる | 構造体の先頭に基になる構造体を埋め込みます | `class ArmoredEnemy : Enemy` と宣言すると、`Enemy` のメンバーが `ArmoredEnemy` に引き継がれます |
-| 種類の異なる敵を共通の型で扱う | `(Enemy *)&armored` のように手動でポインタをキャストします | `Enemy e = armored;` と代入するだけで**暗黙的な参照変換**が行われ、不正な型への誤変換をコンパイラが防ぎます |
-| 種類ごとに処理を差し替える | 関数ポインタを用意し、生成のたびに設定します。設定し忘れると誤った関数や `NULL` を呼んでしまいます | 基底クラスに `virtual`、派生クラスに `override` を付けます。どの実装を呼ぶかの対応表（**仮想メソッドテーブル**、vtable）はコンパイラとランタイムが管理します |
-| 差し替えた処理から元の処理を呼ぶ | 元の関数を直接名前で呼び出します | `base.TakeDamage(damage)` と記述します |
-| 備えるべき関数の組だけを定める | 関数ポインタだけを並べた構造体を定義します | `interface` を定義します（第6節） |
-
-C で構造体の埋め込みと関数ポインタを用いて実現していた多態的な設計を、型安全な文法として整理したものが C# の継承と `virtual`/`override` です。
+| 共通のフィールドと処理を持つ | 先頭に基の構造体を埋め込む | `class ArmoredEnemy : Enemy` でメンバーを引き継ぐ |
+| 異なる種類を共通の型で扱う | `(Enemy *)&armored` と手動キャスト | `Enemy e = armored;` の**暗黙的な参照変換**で安全に代入 |
+| 種類ごとに処理を差し替える | 関数ポインタを生成時に手動設定 | 基底に `virtual`、派生に `override`。対応表（**仮想メソッドテーブル**、vtable）はランタイムが管理 |
+| 差し替え先から元の処理を呼ぶ | 元の関数を直接名前で呼ぶ | `base.TakeDamage(damage)` |
+| 備えるべき関数の組だけ定める | 関数ポインタだけを並べた構造体 | `interface`（第6節） |
 
 ---
 
 ## 1. 継承の基本と基底クラス・派生クラス
 
-**継承**とは、あるクラスのメンバーを引き継いで新しいクラスを定義する仕組みです。引き継ぎ元のクラスを**基底クラス**（base class）、引き継いで定義したクラスを**派生クラス**（derived class）と呼びます。入門書や解説記事では、基底クラスを「親クラス」、派生クラスを「子クラス」と呼ぶこともあります。
+**継承**は既存クラスのメンバーを引き継いで新クラスを定義する仕組みです。引き継ぎ元を**基底クラス**（親クラス）、引き継いだ側を**派生クラス**（子クラス）と呼びます。
 
-### 継承の構文（class Slime : Enemy）
+### 継承の構文とコンストラクタ（: base）
 
-この章の `Types.cs` には、すべての敵の基底クラスとなる `Enemy` が定義されています。第5章の `Enemy` と同じく `Name`・`MaxHp`・`Hp`・`TakeDamage`・`IsDead` を持ちます。この `Enemy` を継承してスライムのクラスを定義すると、次のようになります。
+`Types.cs` の `Enemy`（`Name`・`MaxHp`・`Hp`・`TakeDamage`・`IsDead` 等）を継承してスライムを定義します。
 
 ```csharp
 public class Slime : Enemy
 {
-    public Slime() : base("スライム", 30)
-    {
-    }
-
-    public bool CanSplit => Hp >= 10;
+    public Slime() : base("スライム", 30) { }   // 基底クラス Enemy のコンストラクタを先に呼ぶ
+    public bool CanSplit => Hp >= 10;           // 引き継いだ Hp を使って固有メンバーを追加
 }
-```
 
-| 行 | 意味 |
-|---|---|
-| `public class Slime : Enemy` | `Slime` クラスを定義します。`: Enemy` は `Enemy` を継承する指定であり、`Enemy` のメンバー（`Name`・`MaxHp`・`Hp`・`TakeDamage`・`IsDead` など）が `Slime` に引き継がれます |
-| `public Slime() : base("スライム", 30)` | `Slime` のコンストラクタです。`: base(...)` は、基底クラス `Enemy` のコンストラクタを指定した引数で先に実行する記法です（詳細は次の小節で扱います） |
-| `public bool CanSplit => Hp >= 10;` | `Slime` 固有のプロパティを追加しています。`Hp` は `Slime` 内に宣言していませんが、`Enemy` から引き継いでいるためそのまま参照できます |
-
-この `Slime` クラスは次のように使用します。
-
-```csharp
 Slime s = new Slime();
-s.TakeDamage(25);
+s.TakeDamage(25);                               // Enemy の実装が実行される
 Console.WriteLine($"{s.Name} {s.Hp} {s.CanSplit}");   // スライム 5 False
 ```
 
-`TakeDamage` は `Slime` の本体には書かれていませんが、`Enemy` を継承しているため `Enemy` の実装が実行されます。将来 `TakeDamage` の不具合を修正するときも、`Enemy` の1箇所を直せばすべての派生クラスに修正が反映されます。
+`TakeDamage` を `Slime` に書かなくても `Enemy` の実装が動き、修正も `Enemy` の1箇所で済みます。なお、C# のクラスは**単一継承**のみであり、直接継承できる基底クラスは1つに限られます（インターフェースは第6節のとおり複数実装可）。
 
-なお、C# のクラスは**単一継承**のみを認めています。1つのクラスが直接継承できる基底クラスは1つに限られ、`class A : B, C` のように2つのクラスを同時に継承することはできません（第6節のインターフェースは例外で、複数同時に実装できます）。
-
-### コンストラクタと : base(...)
-
-コンストラクタは他のメンバーと異なり、派生クラスへは引き継がれません。そのため、派生クラスには独自のコンストラクタを定義します。
-
-`Enemy` のコンストラクタは `Enemy(string name, int maxHp)` のみであり、名前と最大 HP を必須の引数として受け取ります。`Slime` のオブジェクトも内部に `Enemy` の `Name`・`MaxHp`・`Hp` を持つため、`Slime` の生成時には必ず `Enemy` のコンストラクタを呼び出してそれらを初期化する必要があります。`: base("スライム", 30)` は、その呼び出しを指定する構文です。
-
-```csharp
-Slime s = new Slime();
-```
-
-この1行を実行すると、次の順序で初期化が進みます。
-
-| 順序 | 実行される処理 | 内容 |
-|---|---|---|
-| 1 | `: base("スライム", 30)` | `Enemy` のコンストラクタが `name = "スライム"`、`maxHp = 30` で実行され、`Name`・`MaxHp`・`Hp` が初期化されます |
-| 2 | `Slime` のコンストラクタ本体 `{ }` | `Slime` 固有の初期化処理を実行します（この例では空のため何も行いません） |
-
-基底クラスのコンストラクタが必ず先に完了するため、派生クラスのコンストラクタ本体では `Name` や `Hp` がすでに初期化された前提で処理を書けます。
-
-派生クラスのコンストラクタで `: base(...)` を省略すると、コンパイラは暗黙に引数なしの `Enemy()` を呼び出そうとします。`Enemy` には引数なしコンストラクタが存在しないため、エラー CS7036 になります。
-
-派生クラスのコンストラクタは、基底クラスと異なる個数や型の引数を受け取ることもできます。章末の演習2の `ArmoredEnemy` は、名前・最大 HP・防御力の3つを受け取り、そのうち2つを `base` に渡します。
+コンストラクタは派生クラスへ引き継がれないため独自に定義します。`new Slime()` では **1. `: base(...)`（基底コンストラクタ）** が先に完了し、**2. 派生コンストラクタ本体** が実行されるため、本体では `Name` や `Hp` が初期化済みの前提で書けます。`: base(...)` を省略すると引数なしの `Enemy()` を暗黙に呼ぼうとし、存在しなければ CS7036 エラーになります。派生側で異なる個数・型の引数を受け取ることもできます（演習2の `ArmoredEnemy`）。
 
 ```csharp
 public ArmoredEnemy(string name, int maxHp, int armor) : base(name, maxHp)
 {
-    Armor = armor;
+    Armor = armor;      // Enemy 側の初期化完了後に固有メンバーを初期化
 }
 ```
 
-| 行 | 意味 |
-|---|---|
-| `public ArmoredEnemy(string name, int maxHp, int armor)` | 3つの引数を受け取る `ArmoredEnemy` のコンストラクタを定義します |
-| `: base(name, maxHp)` | 受け取った `name` と `maxHp` を `Enemy` のコンストラクタへ引き渡します |
-| `Armor = armor;` | `Enemy` 側の初期化が終わったあとで、`ArmoredEnemy` 固有の `Armor` を初期化します |
-
 ### protected アクセス修飾子
 
-第4章では、どこからでも参照できる `public` と、そのクラス内部からのみ参照できる `private` を学びました。継承を扱う場面では、これらに加えて **`protected`** というアクセス修飾子を使います。`protected` は、宣言したクラス自身とその派生クラスの内部からのみアクセスを許可する修飾子です。
+継承では、`public`・`private`（第4章）に加え、宣言したクラス自身とその派生クラス内部からのみアクセスできる **`protected`** を使います。
 
 | 修飾子 | 宣言したクラス内 | 派生クラス内 | クラスの外（無関係なクラス） |
 |---|---|---|---|
-| `public` | アクセスできます | アクセスできます | アクセスできます |
-| `protected` | アクセスできます | アクセスできます | アクセスできません |
-| `private` | アクセスできます | アクセスできません | アクセスできません |
+| `public` | 可 | 可 | 可 |
+| `protected` | 可 | 可 | 不可 |
+| `private` | 可 | 不可 | 不可 |
 
-`Types.cs` の `Enemy` では、`Hp` プロパティを次のように宣言しています。
-
-```csharp
-public int Hp { get; protected set; }
-```
-
-読み取り（`get`）はクラスの外からでも行えますが、書き込み（`set`）は `Enemy` とその派生クラスの内部に限定されます。そのため、`Slime` の内部に HP を回復するメソッドを追加することはできますが、クラスの外から直接 `Hp` を書き換えることはできません。
+`Types.cs` の `Enemy` は `public int Hp { get; protected set; }` としているため、外部からは読み取り専用に保ちつつ派生クラス内部からは回復等で `Hp` を更新できます（練習1・演習9）。
 
 ```csharp
 public class Slime : Enemy
 {
-    // （コンストラクタは省略）
-
     public void Regenerate(int amount)
     {
-        Hp += amount;           // OK: 派生クラス内なので protected set を使える
+        Hp += amount;               // OK: 派生クラス内なので protected set を使える
         if (Hp > MaxHp)
         {
             Hp = MaxHp;
@@ -207,67 +140,40 @@ public class Slime : Enemy
 }
 
 Slime s = new Slime();
-s.Hp = 99;                      // CS0272: クラスの外からは set を使えない
+s.Hp = 99;                          // CS0272: クラスの外からは set 不可
 ```
 
-ゲーム開発で「HP を変更してよいのは敵自身のダメージ・回復処理に限る」と制約しておくと、外部から不整合な値を書き込まれる不具合を防げます。第4章の `{ get; private set; }` と同じ狙いですが、`private set` では派生クラスからも変更できなくなります。この節の練習1のスライムや章末の演習9のトロールは派生クラス側で自己回復を行うため、`Enemy` の `Hp` には `protected set` を指定しています。
-
-> **練習問題（第1節）**: `Practice.cs` の **練習1（継承の基本・`: base(...)`・`protected`）** を解いてください。次のコマンドで第1節の練習問題だけを採点できます。
->
-> ```bash
-> dotnet run -- p1
-> ```
+> **練習（第1節）**: `Practice.cs` の練習1（継承の基本・`: base(...)`・`protected`）を解き、`dotnet run -- p1` で確認してください。
 
 ---
 
 ## 2. 基底クラス型の変数とコンパイル時の型・実行時の型
 
-派生クラスのオブジェクトは、基底クラスの型の変数にそのまま代入できます。
-
-```csharp
-Enemy e = new Golem();
-```
-
-| 部分 | 意味 |
-|---|---|
-| `new Golem()` | `Golem` オブジェクトをメモリ上に生成し、その参照を返します。生成されたオブジェクト自体の型は最後まで `Golem` のまま変わりません |
-| `Enemy e = ...;` | `Enemy` 型の変数 `e` にその参照を格納します。`Golem` は `Enemy` を継承しているため、暗黙的な参照変換によって代入できます |
-
-第5章で確認したとおり、クラス型の変数が保持しているのはオブジェクトへの参照です。この代入によってオブジェクトが `Enemy` へ作り変えられることはありません。C で `ArmoredEnemy` 構造体を `Enemy *` で指している状態に相当します。ただし C とは異なり、C# のオブジェクトは自分がどの型として生成されたかという型情報を実行時にも保持しています。第3節の `override` は、この実行時の型情報を使って動作します。
-
-これ以降の議論では、2種類の「型」を明確に区別します。C# の言語仕様では、前者を**コンパイル時の型**（compile-time type）、後者を**実行時の型**（run-time type）と呼びます。
+派生クラスのオブジェクトは、暗黙的な参照変換によって基底クラス型の変数へそのまま代入できます（`Enemy e = new Golem();`）。第5章のとおり変数に入るのは参照だけであり、オブジェクト自体が `Enemy` へ作り変えられるわけではありません（C の `Enemy *` に相当）。C と異なり C# のオブジェクトは生成時の型情報を実行時にも保持しており、第3節の `override` はこの情報を使います。
 
 | 用語 | 意味 | `Enemy e = new Golem();` の場合 |
 |---|---|---|
-| コンパイル時の型（変数の型） | 変数を宣言したときに指定した型です。コンパイラはこの型に基づいて利用可能なメンバーを検証します | `Enemy` |
-| 実行時の型 | 変数が参照しているオブジェクトを `new` で生成したときの実際の型です。オブジェクトの寿命のあいだ変化しません | `Golem` |
-
-コンパイルエラーの解説や公式ドキュメントを参照するときも、「コンパイル時の型」「実行時の型（run-time type）」という用語がそのまま使われます。
+| **コンパイル時の型**（変数の型） | 変数宣言に指定した型。コンパイラはこの型で利用可能なメンバーを検証します | `Enemy` |
+| **実行時の型**（run-time type） | `new` で生成されたオブジェクトの実際の型。寿命のあいだ変化しません | `Golem` |
 
 ### コンパイル時の型とメンバーの参照範囲
 
-基底クラス型の変数を通してアクセスできるのは、そのコンパイル時の型（基底クラス）に定義されているメンバーに限られます。たとえば、演習3の `Boss` には `Enemy` に存在しない `IsEnraged` プロパティがあります。
+基底クラス型の変数からアクセスできるのはコンパイル時の型に定義されたメンバーに限られ、派生クラス型への暗黙代入もできません。
 
 ```csharp
 Enemy e = new Boss("魔王", 200);
 Console.WriteLine(e.Hp);          // OK: Hp は Enemy に定義されている
 Console.WriteLine(e.IsEnraged);   // CS1061: Enemy には IsEnraged がない
+
+Enemy e2 = new Golem();
+Golem g = e2;                     // CS0266: Enemy を Golem に暗黙変換できない
 ```
 
-オブジェクトの実行時の型は `Boss` であるため、メモリ上の実体には `IsEnraged` が存在します。それでもコンパイルエラーになるのは、コンパイラが変数のコンパイル時の型（`Enemy`）だけを見て正当性を検査するからです。コンパイラの立場では、`e` が `Boss` を指すのか `Slime` を指すのかを一般には確定できず、`Slime` には存在しない `IsEnraged` へのアクセスを許可できません。
-
-同じ理由から、基底クラス型の変数をそのまま派生クラス型の変数へ代入することもできません。
-
-```csharp
-Enemy e = new Golem();
-Golem g = e;        // CS0266: Enemy を Golem に暗黙的に変換できない
-```
-
-`e` の中身が `Golem` であることはこの2行だけ見れば分かりますが、コンパイラは変数 `e` の型である `Enemy` だけから変換の安全性を判定します。`e` が別の派生クラスを指している可能性を排除できないため、暗黙変換はエラーになります。実行時の型を検査して派生クラス型として取り出す方法は、第5節で扱います。
+メモリ上の実体は `Boss` や `Golem` でも、コンパイラは変数のコンパイル時の型（`Enemy`）だけから安全性を判定するため、他の派生クラスが入っている可能性を排除できずエラーにします（実行時の型を調べて取り出す方法は第5節）。
 
 ### 派生クラスのオブジェクトを 1 つの List にまとめる
 
-派生クラスのオブジェクトを基底クラス型の変数に入れられるため、`List<Enemy>` には `Enemy` を継承したすべてのクラスのオブジェクトを混在させて格納できます。
+派生クラスのオブジェクトを基底クラス型へ格納できるため、`List<Enemy>` に種類の異なる敵を混在させて一括処理でき、敵が増えても管理箇所を1つに保てます。
 
 ```csharp
 List<Enemy> enemies = new List<Enemy>();
@@ -281,39 +187,22 @@ foreach (Enemy e in enemies)
 }
 ```
 
-実際のゲームでは、ステージ上のすべての敵を種類を問わず1つの `List<Enemy>` で管理し、毎フレームの更新や範囲攻撃を一括で処理します。敵の種類ごとに `List<Slime>` や `List<Golem>` を分けて持つと、新しい敵を増やすたびに管理用のリストとループをすべて増やす必要が生じますが、基底クラス型のリストにまとめることで管理箇所を1つに集約できます。
-
-> **練習問題（第2節）**: `Practice.cs` の **練習2（基底クラス型の変数と `List<Enemy>`）** を解いてください。次のコマンドで第2節の練習問題だけを採点できます。
->
-> ```bash
-> dotnet run -- p2
-> ```
+> **練習（第2節）**: `Practice.cs` の練習2（基底クラス型の変数と `List<Enemy>`）を解き、`dotnet run -- p2` で確認してください。
 
 ---
 
 ## 3. virtual と override によるポリモーフィズム
 
-ここまでの継承では、派生クラスは基底クラスのメソッドをそのまま利用していました。この節では、基底クラスのメソッドの実装を派生クラス側で差し替える仕組みを学びます。
-
-`Types.cs` の `Enemy` と `Golem` は次のように定義されています。
+基底クラスのメソッドを派生クラスで差し替えるには、基底側に **`virtual`**（仮想メソッド）、派生側に **`override`** を付けます（名前・引数・戻り値の型を一致させます）。
 
 ```csharp
 public class Enemy : IDamageable
 {
-    // （ほかのメンバーは省略）
-
-    public virtual void TakeDamage(int damage)
+    public virtual void TakeDamage(int damage)   // 派生クラスでの置き換えを許可
     {
-        if (damage <= 0)
-        {
-            return;
-        }
-
+        if (damage <= 0) return;
         Hp -= damage;
-        if (Hp < 0)
-        {
-            Hp = 0;
-        }
+        if (Hp < 0) Hp = 0;
     }
 }
 
@@ -325,20 +214,10 @@ public class Golem : Enemy
 
     public override void TakeDamage(int damage)
     {
-        base.TakeDamage(damage / 2);
+        base.TakeDamage(damage / 2);             // 半減した値を Enemy.TakeDamage へ委ねる
     }
 }
-```
 
-| 行 | 意味 |
-|---|---|
-| `public virtual void TakeDamage(int damage)` | **`virtual`** は「派生クラスでこのメソッドの実装を置き換えてもよい」ことを示す修飾子です。`virtual` を付けたメソッドを**仮想メソッド**と呼びます |
-| `public override void TakeDamage(int damage)` | **`override`** は「基底クラスの仮想メソッドを、このクラス独自の実装で置き換える」ことを示す修飾子です。メソッド名・引数リスト・戻り値の型を基底クラスと一致させます |
-| `base.TakeDamage(damage / 2);` | 基底クラス（`Enemy`）の `TakeDamage` を呼び出します。`Golem` は受けたダメージを半分にしたうえで、実際の減算と下限クランプを `Enemy` に委ねています |
-
-この2つのクラスを使って、次のコードを実行したときの挙動を追います。
-
-```csharp
 Enemy e = new Golem();
 e.TakeDamage(20);
 Console.WriteLine(e.Hp);   // 50
@@ -346,138 +225,73 @@ Console.WriteLine(e.Hp);   // 50
 
 | 段階 | 処理の内容 |
 |---|---|
-| `Enemy e = new Golem();` | `Golem` オブジェクトを生成し、その参照を `Enemy` 型の変数 `e` に格納します |
-| `e.TakeDamage(20);`（コンパイル時） | コンパイラはコンパイル時の型 `Enemy` に `TakeDamage(int)` が存在することを確認します。これが仮想メソッドであるため、呼び出し先を実行時にオブジェクトの型から決定するコードを生成します |
-| `e.TakeDamage(20);`（実行時） | ランタイムは `e` が指すオブジェクトの実行時の型（`Golem`）の仮想メソッドテーブルを参照し、`Golem.TakeDamage` を呼び出します |
-| `base.TakeDamage(damage / 2);` | `20 / 2` の結果 `10` を渡して `Enemy.TakeDamage` を実行し、`Hp` が 60 から 50 になります |
+| `e.TakeDamage(20);`（コンパイル時） | コンパイル時の型 `Enemy` に仮想メソッド `TakeDamage(int)` があることを確認し、実行時に呼び出し先を解決するコードを生成 |
+| `e.TakeDamage(20);`（実行時） | 実行時の型（`Golem`）の仮想メソッドテーブルを参照し、`Golem.TakeDamage` を呼び出す |
+| `base.TakeDamage(damage / 2);` | `20 / 2` の結果 `10` で `Enemy.TakeDamage` を実行し、`Hp` が 60 から 50 になる |
 
-仮想メソッドを呼び出すと、コンパイル時の型ではなく、オブジェクトの実行時の型に基づいて呼び出す実装が決定されます（この実行時の解決機構を**動的ディスパッチ**と呼びます）。同じ `e.TakeDamage(20)` という呼び出しであっても、`e` がスライムを指していれば `Enemy` の実装が、ゴーレムを指していれば `Golem` の実装が実行されます。このように、同一のインターフェース（呼び出し方）に対して実体の型に応じた異なる振る舞いが選ばれる性質を**ポリモーフィズム**（多態性）と呼びます。
+仮想メソッドでは実行時の型に応じて実装が選ばれます（**動的ディスパッチ**）。同じ `e.TakeDamage(20)` でも実体に応じて異なる振る舞いが選ばれる性質を**ポリモーフィズム**（多態性）と呼びます。弾の命中処理は `enemy.TakeDamage(damage);` の1行で完結し、新しい敵を追加しても弾側の修正は不要です。
 
-ゲームの設計では、弾の命中処理に `enemy.TakeDamage(damage);` と1行書いておくだけで、ゴーレムならダメージ半減、盾兵なら盾で防御といった種類ごとの仕様がそれぞれのクラス内で完結します。弾のコードは敵の具体的な種類を知る必要がなく、新しい敵クラスを追加しても弾側の修正は不要です。
+### base による呼び出しとプロパティの override
 
-### base による基底クラスのメソッド呼び出し
+**`base.メソッド名(...)`** は派生クラスから基底実装を呼ぶ構文です。`override` 内で `base.` を省いて `TakeDamage(...)` と書くと自分自身を呼び続ける**無限再帰**になり、`StackOverflowException` で強制終了します（第8節）。`base.TakeDamage(...)` へ委譲することで、`damage <= 0` の無視や下限 0 クランプ、将来の被弾演出追加を `Enemy` の1箇所に保てます（逆に呼び忘れてもエラーにならず HP が減らない実行時バグになります）。
 
-**`base.メソッド名(...)`** は、派生クラス内から基底クラス側の実装を明示的に呼び出す構文です。`override` したメソッドの中で `base.` を付けずに `TakeDamage(...)` と書くと、自分自身（`Golem.TakeDamage`）を再度呼び出してしまいます。メソッドが自分自身を呼び出すことを**再帰呼び出し**といい、終了条件のないまま繰り返される状態を**無限再帰**と呼びます。無限再帰が起きると呼び出し履歴を積むスタック領域が枯渇し、`StackOverflowException`（スタックオーバーフロー）でプログラムが強制終了します（第8節）。基底クラスの処理を呼ぶときは必ず `base.` を付けます。
-
-`Golem.TakeDamage` が自分で `Hp` を減らさずに `base.TakeDamage(...)` を呼ぶのには、2つの理由があります。1つ目は、「`damage <= 0` なら何もしない」「`Hp` を 0 未満にしない」という共通ルールを `Enemy` の1箇所に保てる点です。2つ目は、将来 `Enemy.TakeDamage` に被弾エフェクトや効果音の再生を追加した際、派生クラスにも自動でその処理が適用される点です。
-
-反対に、`override` したメソッド内で `base` を呼び忘れると基底クラスの処理は一切実行されません。`Golem.TakeDamage` から `base.TakeDamage(...)` を消してもコンパイルエラーにはならず、ゴーレムがいくら攻撃を受けても HP が減らない実行時の不具合になります。
-
-### プロパティの override
-
-メソッドだけでなく、プロパティにも `virtual` と `override` を付けられます。`Types.cs` では攻撃力を次のように定義しています。
-
-```csharp
-// Enemy
-public virtual int AttackPower => 5;
-
-// Golem
-public override int AttackPower => 12;
-```
-
-`Enemy e = new Golem();` のとき、`e.AttackPower` は `12` を返します。メソッドと同様に実行時の型（`Golem`）のプロパティが選ばれるためです。章末の演習3では、ボスの `AttackPower` を `override` して HP に応じた攻撃力を返すように実装します。
+プロパティも同様に `virtual` / `override` できます。`Enemy` に `public virtual int AttackPower => 5;`、`Golem` に `public override int AttackPower => 12;` とすれば、`Enemy e = new Golem();` の `e.AttackPower` は `12` を返します（演習3）。
 
 ### メンバーの隠ぺいと警告 CS0114（new 修飾子）
 
-基底クラスの `virtual` なメンバーと同じ名前のメンバーを、派生クラスで `override` を付けずに宣言すると、コンパイラは**警告 CS0114** を報告します。
+基底の `virtual` メンバーと同名のメンバーを、`override` なしで派生クラスに書くと**警告 CS0114** が出ます。
 
 ```csharp
 public class Bandit : Enemy
 {
-    public Bandit() : base("盗賊", 25)
-    {
-    }
-
-    public int AttackPower => 30;   // 警告 CS0114: override が付いていない
+    public Bandit() : base("盗賊", 25) { }
+    public int AttackPower => 30;   // 警告 CS0114: override がないため「隠ぺい」になる
 }
 
 Bandit b = new Bandit();
 Enemy e = b;
-Console.WriteLine(b.AttackPower);   // 30
-Console.WriteLine(e.AttackPower);   // 5
+Console.WriteLine(b.AttackPower);   // 30（コンパイル時の型 Bandit 側）
+Console.WriteLine(e.AttackPower);   // 5（コンパイル時の型 Enemy 側）
 ```
 
-| 記述 | 内部で起きていること |
-|---|---|
-| `public int AttackPower => 30;` | `override` がないため、基底クラス `Enemy` の仮想メソッドテーブルのスロットは書き換わりません。代わりに `Bandit` に同名の独立した別プロパティが定義されます。この状態を、派生クラスのメンバーが基底クラスのメンバーを**隠ぺいする**（hide）と言います |
-| `b.AttackPower` | コンパイル時の型が `Bandit` であるため、`Bandit` 側に新しく定義された `AttackPower` が静的に選ばれ、`30` を返します |
-| `e.AttackPower` | コンパイル時の型が `Enemy` です。`Enemy.AttackPower` は `override` されていないため、`Enemy` 側の実装がそのまま使われ、`5` を返します |
+`override` がないと仮想メソッドテーブルが書き換わらず、派生側に独立した別メンバーが定義されます（**隠ぺい**／hide）。隠ぺいでは変数のコンパイル時の型で呼び出し先が決まるため、`List<Enemy>` 経由では意図せず基底の実装（`5`）が呼ばれます。CS0114 は警告のためビルドは通るので見落とさないよう注意します（非仮想メンバーの隠ぺいは警告 CS0108）。
 
-隠ぺいが起きると、同一のオブジェクトであっても「どの型の変数を通して参照するか」で結果が変わってしまいます。ゲーム内で敵を `List<Enemy>` として管理している場合、要素は `Enemy` 型で扱われるため、盗賊の攻撃力は意図せず `5` として計算されます。
-
-CS0114 はエラーではなく警告であるため、ビルド自体は成功してプログラムも実行できてしまいます。コンソールに黄色で表示される警告を見落とさないことが大切です。ビルド時に CS0114 が出た場合、ほとんどは `override` の付け忘れが原因です（なお、基底クラスの `virtual` でないメンバーを同名で隠ぺいした場合は警告 CS0108 が出ます）。
-
-もし基底クラスのメンバーを意図的に隠ぺいしたい場合は、メンバー宣言に **`new` 修飾子**（`public new string Describe()`）を付けることで警告を消せます。`Types.cs` の `Ghost.Describe` には、隠ぺいの挙動を確認する教材用の例として `new` 修飾子を付けてあります。`new` 修飾子を付けても動作自体は上の `Bandit` と同じであり、コンパイル時の型に応じて呼ばれるメソッドが切り替わります（この節の練習3の (c) でこの挙動を確認します）。なお、この `new` 修飾子はオブジェクトを生成する `new Ghost()` の `new` 演算子とは別の文法要素です。この教材で `new` 修飾子を書く必要はなく、既存のコードで見かけたときは隠ぺいが本当に意図どおりなのかを確認します。
+意図的な隠ぺいには **`new` 修飾子**（`public new string Describe()`）を付けて警告を消せます。`Types.cs` の `Ghost.Describe` が教材用の例であり、コンパイル時の型で切り替わる動作は `Bandit` と同じです（練習3(c)）。オブジェクト生成の `new` 演算子とは別物で、この教材で書く必要はありません。
 
 ### object クラスと ToString の override
 
-基底クラスを指定せずに定義したクラスは、暗黙に **`System.Object`**（C# のキーワードエイリアスでは **`object`**）というクラスを継承しています。また、`int` や `Vec2` のような値型も `System.ValueType` を経由して `object` をルートとする型階層に属しています。
+基底を明示しないクラスは暗黙に **`System.Object`**（**`object`**）を継承し、値型も `System.ValueType` 経由で `object` 階層に属します。`object` の `public virtual string ToString()` は `Console.WriteLine(enemy)`・`$"{enemy}"`・Unity の `Debug.Log(enemy)` の内部で呼ばれます。`public override string ToString() => Describe();` のように `override` すれば任意の書式で表示できます（第5章 `Vec2` と同じ仕組みです）。
 
-`object` には `public virtual string ToString()` が定義されており、オブジェクトを文字列へ変換する際に呼ばれます。`Console.WriteLine(enemy)` や文字列補間 `$"{enemy}"` も内部で `ToString()` を呼び出します。`object` の既定実装は型名（たとえば `Slime`）を返すだけですが、クラス側で `override` すれば任意の書式で表示できます。
-
-```csharp
-public class Slime : Enemy
-{
-    // （コンストラクタは省略）
-
-    public override string ToString()
-    {
-        return Describe();      // "スライム HP 30/30" のような文字列を返す
-    }
-}
-```
-
-第5章の `Types.cs` で、`Vec2` に `public override string ToString()` を定義して `"(3, 4)"` と表示させていたのもこの仕組みです。Unity の `Debug.Log(enemy)` も内部で `ToString()` を呼ぶため、クラスに `ToString()` を実装しておくとデバッグ時のログ確認が容易になります。
-
-> **練習問題（第3節）**: `Practice.cs` の **練習3（`virtual` / `override` / `base.`・`ToString()`・`new` 隠ぺいの確認）** を解いてください。次のコマンドで第3節の練習問題だけを採点できます。
->
-> ```bash
-> dotnet run -- p3
-> ```
+> **練習（第3節）**: `Practice.cs` の練習3（`virtual` / `override` / `base.`・`ToString()`・`new` 隠ぺいの確認）を解き、`dotnet run -- p3` で確認してください。
 
 ---
 
 ## 4. 抽象クラスと抽象メンバー（abstract）
 
-基底クラスの中には、それ単体でオブジェクトを生成する意味がないものがあります。たとえば、剣や弓の共通基底として「武器（`Weapon`）」を設計したとき、具体的な種類を持たない「ただの武器」には攻撃力を決められません。こうした「派生クラスの土台としてのみ使う基底クラス」には、修飾子 **`abstract`** を付けます。
+剣や弓の共通基底 `Weapon` のように、単体でインスタンス化する意味がなく派生クラスの土台としてのみ使う基底クラスには **`abstract`** を付けます。
 
 ```csharp
 public abstract class Weapon
 {
-    public abstract int Damage { get; }
-
-    public string Describe()
-    {
-        return $"攻撃力 {Damage}";
-    }
+    public abstract int Damage { get; }             // 本体なし。非抽象の派生クラスで override が必須
+    public string Describe() => $"攻撃力 {Damage}"; // 実装を持つ通常のメンバーも書ける
 }
 
 public class Sword : Weapon
 {
-    public override int Damage => 10;
+    public override int Damage => 10;               // 書き忘れると CS0534 エラー
 }
 ```
 
-| 行 | 意味 |
-|---|---|
-| `public abstract class Weapon` | **抽象クラス**を定義します。抽象クラスは `new Weapon()` のように直接インスタンス化できません（CS0144 エラー）。派生クラスの基底クラスとしてのみ機能します |
-| `public abstract int Damage { get; }` | **抽象メンバー**を定義します。本体を書かず、「非抽象の派生クラスは必ずこのプロパティを `override` しなければならない」という制約を課します。抽象メンバーは暗黙に `virtual` として扱われます |
-| `public string Describe()` | 抽象クラスにも、実装を持つ通常のメソッドやフィールドを書けます。`Damage` は実行時の型で解決されるため、`Sword` であれば `"攻撃力 10"` を返します |
-| `public override int Damage => 10;` | 派生クラス `Sword` で `Damage` を実装しています。抽象メンバーの `override` を忘れるとエラー CS0534 になります |
+**抽象クラス**（`abstract class`）は `new Weapon()` と直接インスタンス化できません（CS0144）。**抽象メンバー**は暗黙に `virtual` で、非抽象の派生クラスでの `override` をコンパイル時に強制します（未実装は CS0534）。`virtual` が「任意の置き換え」であるのに対し、`abstract` は「必須の実装」であり、実装漏れをコンパイル時に検出できます（練習4の `PracticeWeapon`）。
 
-`virtual` は「派生クラスで置き換えてもよい（任意）」という指定であるのに対し、`abstract` は「派生クラスで必ず実装しなければならない（必須）」という指定です。`abstract` を使うことで、派生クラスでの実装漏れをコンパイル時に検出できます。この節の練習4では、抽象クラス `PracticeWeapon` を継承して2種類の武器クラスを実装します。
-
-> **練習問題（第4節）**: `Practice.cs` の **練習4（`abstract` クラスと抽象メンバーの実装）** を解いてください。次のコマンドで第4節の練習問題だけを採点できます。
->
-> ```bash
-> dotnet run -- p4
-> ```
+> **練習（第4節）**: `Practice.cs` の練習4（`abstract` クラスと抽象メンバーの実装）を解き、`dotnet run -- p4` で確認してください。
 
 ---
 
 ## 5. 実行時の型検査と型変換（is・as・キャスト）
 
-第2節で述べたとおり、基底クラス型の変数からは派生クラス固有のメンバーへ直接アクセスできません。特定の派生クラスだけを対象に処理を行いたいときは、**`is` 演算子**でオブジェクトの実行時の型を検査します。
+基底クラス型の変数から特定の派生クラス固有のメンバーを使いたいときは、**`is` 演算子**で実行時の型を検査します。
 
 ```csharp
 foreach (Enemy e in enemies)
@@ -489,197 +303,105 @@ foreach (Enemy e in enemies)
 }
 ```
 
-| 構文 | 動作 |
-|---|---|
-| `e is Boss` | `e` が `null` でなく、かつ参照先オブジェクトの実行時の型が `Boss` または `Boss` の派生クラスであれば `true`、そうでなければ `false` を返します。ちょうど `Boss` であるかではなく、`Boss` として扱える型（互換性があるか）を判定します |
-| `e is Boss boss` | 判定が `true` のときに、同じオブジェクトの参照を `Boss` 型の新しい変数 `boss` へ束縛します。この記法を**宣言パターン**（declaration pattern）と呼びます |
-| `boss.IsEnraged` | 変数 `boss` のコンパイル時の型は `Boss` であるため、`Boss` 固有のメンバーへアクセスできます |
-
-C# には、宣言パターンのほかに実行時の型変換を行う構文が2つあります。
-
 | 構文 | 動作と注意点 |
 |---|---|
-| `Boss boss = e as Boss;` | **`as` 演算子**です。`e` が `Boss`（またはその派生クラス）であればその参照を返し、変換できない型や `e` が `null` の場合は例外を投げずに `null` を返します。使用前に必ず `null` チェックを行います |
-| `Boss boss = (Boss)e;` | **キャスト**（明示的な参照変換）です。`e` の実行時の型が `Boss`（またはその派生クラス）であれば変換された参照を返します。`e` が `null` なら `null` を返しますが、互換性のない別の型だった場合は実行時に `InvalidCastException` が発生します |
+| `e is Boss` | `e` が `null` でなく、実行時の型が `Boss` またはその派生なら `true` |
+| `e is Boss boss` | **宣言パターン**。`true` のとき同じ参照を `Boss` 型変数 `boss` に束縛 |
+| `Boss boss = e as Boss;` | **`as` 演算子**。変換不可または `null` なら例外を投げず `null` を返す（使用前に `null` チェック必須） |
+| `Boss boss = (Boss)e;` | **キャスト**。変換不可なら実行時に `InvalidCastException`（`null` は `null` のまま） |
 
 ### 型分岐（is）とポリモーフィズム（override）の使い分け
-
-`is` 演算子を使えば基底クラス型の変数から派生クラスを判別できますが、種類ごとの分岐を `is` で並べる設計には保守上の問題があります。次のコードは、敵の攻撃力合計を `is` の連鎖で計算しています。
 
 ```csharp
 int total = 0;
 foreach (Enemy e in enemies)
 {
-    if (e is Golem)
-    {
-        total += 12;
-    }
-    else if (e is Mimic)
-    {
-        total += 15;
-    }
-    else
-    {
-        total += 5;
-    }
+    if (e is Golem) total += 12;
+    else if (e is Mimic) total += 15;
+    else total += 5;
 }
 ```
 
-この書き方では、新しい敵クラスを追加するたびに `else if` を1つ足す必要があります。同様の `is` 分岐がゲームの複数箇所に散らばっていると、どこか1箇所で追加し忘れただけでその敵が誤って `else`（攻撃力 5）として計算されます。コンパイルエラーにも警告にもならないため、原因を追いづらい不具合になります。
+このように種類ごとの計算を `is` の連鎖で書くと、新しい敵を増やすたびに全箇所の分岐を足す必要があり、1箇所でも漏れるとエラーも警告も出ず `else` で誤計算されます。種類ごとの値や処理の切り替えは `virtual`/`override` を使って `total += e.AttackPower;` の1行で書くほうが安全です（演習4）。`is` は「ボス戦のときだけ専用 HP バーを出す」のように特定の1種類へ特別な UI・演出を行う場面に絞ります。
 
-攻撃力のように「敵の種類ごとに値や処理が異なる」仕様は、基底クラスに `virtual` メンバーを用意し、各派生クラスで `override` する設計のほうが安全です。呼び出し側は `total += e.AttackPower;` の1行で完結し、新しい敵を追加するときもその敵クラスだけを実装すれば済みます。章末の演習4では、このポリモーフィズムを使って攻撃力の合計を計算します。
-
-コード内で `is` や `as` の分岐が何段も増えてきたら、その処理を基底クラスの `virtual` メンバーへ移せないか検討します。`is` による型検査が適しているのは、「ボス戦のときだけ画面上部に専用 HP バーを表示する」のように、特定の1種類に対してUIや演出を切り替える場面です。
-
-> **練習問題（第5節）**: `Practice.cs` の **練習5（`is` / `as` による実行時の型検査）** を解いてください。次のコマンドで第5節の練習問題だけを採点できます。
->
-> ```bash
-> dotnet run -- p5
-> ```
+> **練習（第5節）**: `Practice.cs` の練習5（`is` / `as` による実行時の型検査）を解き、`dotnet run -- p5` で確認してください。
 
 ---
 
 ## 6. インターフェースの定義と実装
 
-### インターフェースが必要になる場面
+爆弾の範囲攻撃で、敵だけでなく木箱や壁にもまとめてダメージを与えたいとします。木箱に `Enemy` を継承させると `AttackPower` など敵専用メンバーが混入し、単一継承の制約により別の基底を持つクラスは継承自体ができません。継承関係のない異なる型どうしに共通の能力（操作のまとまり）を持たせるときに使うのが**インターフェース**（`interface`）です。
 
-爆弾の範囲攻撃を実装する場面を考えます。爆発に巻き込まれてダメージを受けるのは敵だけではありません。木箱が壊れたり、ひび割れた壁が崩れたりします。これらをまとめて「ダメージを受けられる対象」として1つの `List` で処理したいとします。
+### 定義・実装と多態的な処理
 
-仮に木箱を `class Crate : Enemy` と継承させれば `List<Enemy>` に入れられますが、木箱に `AttackPower` や `Describe` といった敵専用のメンバーが混入してしまいます。さらに、C# のクラスは単一継承であるため、木箱がすでに別の基底クラスを継承していれば `Enemy` を継承すること自体ができません。
-
-このように、種類の異なるクラスどうしに共通の能力（操作のまとまり）を持たせたいときに使う型がインターフェースです。
-
-### インターフェースの定義
-
-**インターフェース**（`interface`）は、実装する型が備えるべきメンバーの名前と型（シグネチャの契約）だけを定める型です。`Types.cs` には、次の `IDamageable` インターフェースが定義されています。
+インターフェースは実装する型が備えるべきメンバーの契約（シグネチャ）だけを定めます（C で関数ポインタ型だけを並べた構造体に近い役割です）。先頭に `I` を付けるのが C# の命名規約です。
 
 ```csharp
-public interface IDamageable
+public interface IDamageable              // Types.cs での定義
 {
-    void TakeDamage(int damage);
-    bool IsDead { get; }
+    void TakeDamage(int damage);          // 本体なし・既定で public のため修飾子は省略
+    bool IsDead { get; }                  // 読み取り可能な bool プロパティを要求
 }
-```
 
-| 行 | 意味 |
-|---|---|
-| `public interface IDamageable` | `IDamageable` というインターフェースを定義します。C# の命名規約では、インターフェース名の先頭に `I` を付けます |
-| `void TakeDamage(int damage);` | 「`TakeDamage(int)` メソッドを備えること」を定めます。本体 `{ }` は書かず `;` で終えます。インターフェースのメンバーは既定で `public` として扱われるため、修飾子は省略します |
-| `bool IsDead { get; }` | 「読み取り可能（`get` を持つ）な `bool` 型の `IsDead` プロパティを備えること」を定めます |
-
-インターフェースはインスタンスフィールドを持てず、`new IDamageable()` のように直接インスタンス化することもできません（CS0144 エラー）。C で関数ポインタの型だけを並べた構造体定義に近い役割を担います。なお、C# 8 以降はインターフェースにデフォルト実装を書く機能も追加されましたが、この教材では契約のみを定める基本形を扱います。
-
-### クラスでのインターフェース実装
-
-クラスの宣言に `: IDamageable` と書き、インターフェースが定めたメンバーをすべて `public` で定義することを、インターフェースを**実装する**（implement）と言います。
-
-```csharp
-public class BreakableWall : IDamageable
+public class BreakableWall : IDamageable  // クラスでの実装（継承と同じ : を使用）
 {
-    public bool IsDead { get; private set; }
+    public bool IsDead { get; private set; }             // get の契約を満たしつつ private set を追加
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage)                   // インターフェース実装に override は付けない
     {
         if (damage >= 50)
         {
-            IsDead = true;      // 1回で 50 以上のダメージを受けたら崩れる
+            IsDead = true;
         }
     }
 }
-```
 
-| 行 | 意味 |
-|---|---|
-| `public class BreakableWall : IDamageable` | `BreakableWall` が `IDamageable` を実装することを宣言します。継承と同じ `:` を使います |
-| `public bool IsDead { get; private set; }` | インターフェースが要求する `IsDead` を実装しています。契約は「`get` があること」だけなので、クラス内から更新するための `private set` を追加しても問題ありません |
-| `public void TakeDamage(int damage)` | インターフェースが要求する `TakeDamage` を実装しています。名前・引数・戻り値の型を一致させます。継承による差し替えではないため `override` は付けません |
-
-インターフェースが定めたメンバーを1つでも書き漏らすと、エラー CS0535 になります。このコンパイル時チェックにより、`IDamageable` を実装したどのクラスも `TakeDamage` と `IsDead` を必ず備えていることが保証されます。
-
-`Types.cs` の `Enemy` も `public class Enemy : IDamageable` として `IDamageable` を実装しています。`Enemy` を継承した `Golem` や `Mimic` は `Enemy` から実装を引き継いでいるため、そのまま `IDamageable` として扱えます。
-
-### インターフェース型による多態的な処理
-
-インターフェースは、変数・引数・`List` の要素の型としてそのまま指定できます。`IDamageable` 型の変数には、`IDamageable` を実装したどのクラスのオブジェクトでも格納できます。
-
-```csharp
 List<IDamageable> targets = new List<IDamageable>();
-targets.Add(new Golem());
-targets.Add(new BreakableWall());
-
+targets.Add(new Golem());                 // Enemy 経由で IDamageable を実装
+targets.Add(new BreakableWall());         // Enemy と無関係だが IDamageable を実装
 foreach (IDamageable t in targets)
 {
-    t.TakeDamage(60);
-    Console.WriteLine(t.IsDead);   // ゴーレムは False（Hp 30 が残る）、壁は True
+    t.TakeDamage(60);                     // 実行時の型に応じた実装が動的ディスパッチで呼ばれる
+    Console.WriteLine(t.IsDead);          // ゴーレムは False（Hp 30）、壁は True
 }
 ```
 
-| 行 | 処理の内容 |
-|---|---|
-| `targets.Add(new Golem());` | `Golem` は基底クラス `Enemy` を通じて `IDamageable` を実装しているため追加できます |
-| `targets.Add(new BreakableWall());` | `BreakableWall` は `Enemy` と継承関係にありませんが、`IDamageable` を実装しているため追加できます |
-| `t.TakeDamage(60);` | 第3節と同様に、実行時の型に応じた実装が動的ディスパッチで呼ばれます。ゴーレムでは `Golem.TakeDamage`（ダメージ 30）、壁では `BreakableWall.TakeDamage` が実行されます |
+インターフェースはインスタンスフィールドを持てず、`new IDamageable()` のように直接生成もできません（CS0144）。実装漏れはエラー CS0535 でコンパイル時に検出されます。`IDamageable` 型変数からアクセスできるのは `TakeDamage` と `IsDead` に限られ、`t.Name` は CS1061 になります（演習6・7。C# 8 以降のデフォルト実装はこの教材では扱いません）。
 
-`IDamageable` 型の変数を通してアクセスできるのは、インターフェースに定義された `TakeDamage` と `IsDead` に限られます。`t.Name` と書くと、`Golem` には存在しても `BreakableWall` には存在しないため、エラー CS1061 になります。第2節の「コンパイル時の型でアクセス可能なメンバーが決まる」という規則と同じです。
+### 継承との併用・使い分け
 
-演習6では木箱クラスに `IDamageable` を実装し、演習7では敵と木箱が混在する `List<IDamageable>` に対して範囲攻撃を行います。
-
-### 継承とインターフェースの併用
-
-クラスは基底クラスを1つ継承しながら、インターフェースをいくつでも同時に実装できます（**多重実装**）。宣言のコロン `:` の直後に基底クラスを1つ書き、続けてインターフェースをカンマ `,` で区切って並べます。
-
-```csharp
-public class Troll : Enemy, ITickable
-```
-
-この `Troll` は `Enemy` を継承しているため `List<Enemy>` に格納でき、同時に `ITickable` も実装しているため時間経過で更新する `List<ITickable>` にも格納できます。演習9で、このクラスを実装します。
-
-### 基底クラスとインターフェースの使い分け
+クラスは単一の基底クラスを継承しながら、インターフェースをいくつでも同時実装できます（**多重実装**）。`:` の直後に基底クラスを1つ書き、続けてインターフェースを `,` 区切りで並べます（例: 演習9の `public class Troll : Enemy, ITickable` は `List<Enemy>` にも `List<ITickable>` にも入れられます）。
 
 | 比較項目 | 基底クラス（継承） | インターフェース |
 |---|---|---|
-| 1つのクラスが持てる数 | 最大1つ（単一継承） | いくつでも実装可能（多重実装） |
-| フィールドや共通の実装を持てるか | 持てます。派生クラスはそのまま引き継ぎます | この教材で扱う基本形では持ちません。実装クラスごとに処理を記述します |
-| 適した関係 | スライム・ゴーレム・ボスのように、同じ種類の対象（敵）の共通部分を集約し、差分だけを変える場面 | 敵・木箱・壁・プレイヤーのように、種類は異なるが特定の能力（ダメージを受けるなど）だけが共通する対象をまとめて扱う場面 |
-| ゲームでの例 | `Enemy` と派生クラスの `Golem`・`Boss` | `IDamageable`（ダメージを受ける）、`IInteractable`（調べる・話しかける）、`ITickable`（時間経過で更新する） |
+| 1つのクラスが持てる数 | 最大1つ（単一継承） | いくつでも可能（多重実装） |
+| フィールド・共通実装 | 持てる（派生へ引き継ぎ） | 基本形では持たない（各クラスで実装） |
+| 適した関係 | 同じ種類（敵）の共通部分を集約し差分を変える場面 | 異なる種類に共通の能力（ダメージを受ける等）を持たせる場面 |
+| ゲームでの例 | `Enemy` と `Golem`・`Boss` | `IDamageable`、`IInteractable`、`ITickable` |
 
-設計で迷ったときは、「同じ種類のものでデータや実装を共有するか」「種類は異なるが共通の操作だけを切り出したいか」で判断します。前者には継承、後者にはインターフェースが適しています。
-
-> **練習問題（第6節）**: `Practice.cs` の **練習6（インターフェースの実装と統一処理）** を解いてください。次のコマンドで第6節の練習問題だけを採点できます。
->
-> ```bash
-> dotnet run -- p6
-> ```
+> **練習（第6節）**: `Practice.cs` の練習6（インターフェースの実装と統一処理）を解き、`dotnet run -- p6` で確認してください。
 
 ---
 
 ## 7. Unity ではこう見える
 
-### MonoBehaviour の継承階層
+### MonoBehaviour の継承階層とイベント関数
 
-Unity のスクリプトで見る `public class Player : MonoBehaviour` は、この章で学んだ継承そのものです。`MonoBehaviour` 自身も複数の基底クラスを順に継承しており、次の階層を構成しています。
+Unity の `public class Player : MonoBehaviour` は継承そのものです。`transform` や `gameObject` を宣言なしで使えるのは基底クラス `Component` から引き継いでいるためです。
 
 | クラス | 主なメンバー |
 |---|---|
-| `UnityEngine.Object` | `name`（オブジェクトの名前）など |
+| `UnityEngine.Object` | `name` など |
 | `Component`（`Object` を継承） | `transform`、`gameObject`、`GetComponent` |
 | `Behaviour`（`Component` を継承） | `enabled`（コンポーネントの有効・無効） |
 | `MonoBehaviour`（`Behaviour` を継承） | `StartCoroutine`（第15章）など |
-| 自分で定義した `Player`（`MonoBehaviour` を継承） | 自分で定義したフィールドとメソッド |
+| 自作の `Player`（`MonoBehaviour` を継承） | 自分で定義したフィールドとメソッド |
 
-スクリプト内で宣言していない `transform` や `gameObject` をそのまま参照できるのは、基底クラスである `Component` からそれらを引き継いでいるためです。
-
-### Start や Update の呼び出し機構（イベント関数）
-
-Unity のスクリプトに書く `void Start()` や `void Update()` は、`MonoBehaviour` の仮想メソッドを `override` しているわけではありません。`MonoBehaviour` 自体には `virtual void Start()` や `virtual void Update()` が定義されていないため、ここに `override` を付けるとエラー CS0115 になります。
-
-代わりに Unity エンジンは、スクリプトクラスを読み込む際に所定のメソッド名（`Start`、`Update`、`OnTriggerEnter2D` など）と引数構成を持つメソッドが定義されているかを調べ、該当するライフサイクルのタイミングでエンジン側からメッセージとして呼び出します。アクセス修飾子を省略した `private` メソッドであっても呼び出されるのはこのためです。Unity マニュアルでは、これらのメソッドを**イベント関数**（event function）と呼び、スクリプトリファレンスの `MonoBehaviour` ページでは「Messages」の欄に一覧が載っています。
-
-この仕組みには注意点があります。`void update()` や `void Updata()` のように大文字・小文字やつづりを間違えても、`override` によるコンパイラの照合が働かないため、エラーも警告も出ません。単に Unity が一致する名前を見つけられず、一度も呼ばれないままになります。「`Update` に書いた処理が動かない」ときは、まずメソッド名のつづりと大文字・小文字を確認します。
+一方、`void Start()` や `void Update()` は `MonoBehaviour` の仮想メソッドの `override` ではありません（`override` を付けると CS0115 になります）。Unity エンジンはスクリプト読み込み時に所定の名前（`Start`・`Update`・`OnTriggerEnter2D` 等）と引数構成を持つメソッドを探し、ライフサイクルのタイミングでメッセージとして呼び出します（修飾子を省いた `private` でも呼ばれる理由です）。これらを**イベント関数**（リファレンス上の「Messages」）と呼びます。`override` のコンパイラ照合が働かないため、`void update()` や `void Updata()` のつづり間違いはエラーも警告も出ず一度も呼ばれません。
 
 ### 派生クラスでの Start の拡張と base.Start()
 
-Unity で複数種類の敵を実装するとき、共通の初期化や HP 管理をまとめた基底クラスを作ることがあります。このとき、派生クラス側でも `Start` に独自の初期化を追加したい場合は、C# の通常の継承規則どおりに基底クラス側の `Start` に `virtual` を付け、派生クラスで `override` します。
+敵の共通基底クラスを作り派生側で `Start` を拡張するときは、基底の `Start` に `virtual`、派生に `override` を付けます。
 
 ```csharp
 public class EnemyBase : MonoBehaviour
@@ -697,25 +419,17 @@ public class FlyingEnemy : EnemyBase
 {
     protected override void Start()
     {
-        base.Start();
-        // 飛ぶ敵だけの初期化をここに書く
+        base.Start();       // 呼び忘れると hp が 0 のまま始まる
+        // 飛ぶ敵だけの初期化
     }
 }
 ```
 
-| 行 | この章の知識による解釈 |
-|---|---|
-| `public class EnemyBase : MonoBehaviour` | すべての敵の基底クラスです。`MonoBehaviour` を継承しているため `GameObject` にアタッチできます |
-| `[SerializeField] protected int maxHp = 10;` | Inspector で設定できる最大 HP です（第9章）。`protected` のため派生クラスからも参照できます |
-| `protected virtual void Start()` | `Start` を仮想メソッドにし、派生クラスで拡張できるようにしています |
-| `protected override void Start()` | `FlyingEnemy` で `Start` を `override` しています。Unity は実行時の型である `FlyingEnemy` の `Start` を呼び出します |
-| `base.Start();` | `EnemyBase` の `Start` を呼び出し、`hp = maxHp;` を実行します |
-
-この構成で `base.Start();` を呼び忘れると、`hp = maxHp;` が実行されず `hp` が `0` のままゲームが始まります。その結果、派生クラスの敵だけが1発で倒れたり、出現直後から倒れた扱いになったりする不具合が起きます。また、`FlyingEnemy` で `override` を付けずに `void Start()` と書いた場合も警告 CS0114 が出て、Unity は `FlyingEnemy` の `Start` だけを呼び出すため `EnemyBase.Start()` は実行されません。派生クラスの敵だけ初期化がおかしいときは、`override` の有無と `base.Start()` の呼び出し位置を確認します。
+`base.Start();` を呼び忘れると `hp = maxHp;` が走らず `hp` が `0` のまま始まります。また、`override` を省いて `void Start()` と書いた場合も警告 CS0114 が出て Unity は `FlyingEnemy` の `Start` しか呼ばないため、`EnemyBase.Start()` は実行されません。
 
 ### 衝突相手に対するインターフェースの取得（TryGetComponent）
 
-弾が何かに当たったとき、相手がダメージを受けられるオブジェクトであればダメージを与える処理は、Unity ではインターフェースと `TryGetComponent` を組み合わせて次のように書きます（衝突イベントの詳細は第12章で扱います）。
+弾の命中時に相手が `IDamageable` ならダメージを与える処理は、`TryGetComponent` と組み合わせます（衝突イベントの詳細は第12章）。
 
 ```csharp
 public class Bullet : MonoBehaviour
@@ -733,138 +447,85 @@ public class Bullet : MonoBehaviour
 }
 ```
 
-| 行 | この章の知識による解釈 |
-|---|---|
-| `void OnTriggerEnter2D(Collider2D other)` | 弾が他のコライダーに触れたときに Unity が呼ぶイベント関数です。`other` は接触した相手のコライダーです |
-| `other.TryGetComponent(out IDamageable target)` | 接触相手の `GameObject` に `IDamageable` を実装したコンポーネントが付いているかを調べ、付いていればその参照を `target` へ入れて `true` を返します。第3章の `TryGetValue` や第5章の `out` と同じパターンです |
-| `target.TakeDamage(damage);` | 実行時の型に応じて、敵のスクリプトなら敵の `TakeDamage`、木箱のスクリプトなら木箱の `TakeDamage` が呼ばれます |
-
-敵は `public class Enemy : MonoBehaviour, IDamageable`、木箱は `public class Crate : MonoBehaviour, IDamageable` のように、`MonoBehaviour` を継承しつつ `IDamageable` を実装します。これにより、`Bullet` は命中相手が敵か木箱かを一切意識する必要がなく、後から「壊せる壁」を追加しても `Bullet` のコードを変更せずにそのまま破壊できるようになります。
+`TryGetComponent(out IDamageable target)` は第3章の `TryGetValue`・第5章の `out` と同型です。敵も木箱も `: MonoBehaviour, IDamageable` として実装しておけば、`Bullet` は相手の種類を意識せず、後から壊せる壁を追加しても `Bullet` の修正は不要です。
 
 ---
 
 ## 8. 総合演習
 
-第1節〜第6節の練習問題（`Practice.cs`）を終えたら、章末の総合演習（`Exercises.cs`）に取り組みます。基礎（★☆☆）・標準（★★☆）・応用・設計（★★★）の3段階で構成しており、この章の継承・`override`・インターフェースに、第1章〜第5章の `null` ガードや状態管理を組み合わせて実装します。
+第1節〜第6節の練習問題（`Practice.cs`）を終えたら、総合演習（`Exercises.cs`）に取り組みます。クラス宣言行とメンバーのシグネチャ、および共通型を収めた `Types.cs`（`IDamageable`・`ITickable`・`Enemy`・`Golem`・`Mimic`・`Ghost`）は変更しないでください。
 
-この章では、`Exercises.cs` にメソッド本体だけでなく、コンストラクタや `override` するメンバーも記述します。演習4・5・7 は `Exercises` クラスの中にあり、その他の演習はその下に演習ごとのクラスとして並んでいます。クラス宣言の行（`public class Bat : Enemy` など）と、各メンバーの名前・引数・戻り値の型は採点プログラムが直接参照しているため変更しないでください。
+採点プログラムは通常の例外を捕捉して続行しますが、①`override` 内で `base.` を省いた無限再帰による `Stack overflow.`、②演習9の `while` ループで蓄積時間を減らし忘れた無限ループ（`Ctrl+C` で停止）の2つは採点プロセス自体を止めます。
 
-練習問題と総合演習で共通して使う `IDamageable`・`ITickable`・`Enemy`・`Golem`・`Mimic`・`Ghost` は、第5章と同様に `Types.cs` に分離しています。`Types.cs` は書き換えずに定義を読んで使ってください。
+このフォルダ（`part1-csharp/ch06-inheritance-interface/`）で次のコマンドを実行します。全問 ✅ で完了です。
 
-採点プログラムは通常の例外を捕捉して最後まで採点を続けますが、次の2つの誤りだけは採点プロセス自体が途中で停止します。
-
-| 症状 | 原因と対処 |
-|---|---|
-| `Stack overflow.` と表示されて採点が途中で終わる | `override` したメソッド内で `base.` を付けずに同名メソッド（`TakeDamage(...)` など）を呼び出し、無限再帰を起こしています（第3節） |
-| 何も表示されないまま採点が終了しない | 演習9で `while` ループを使った際、ループ条件に関わる変数を更新し忘れて無限ループになっています。ターミナルで `Ctrl+C` を押して停止してください |
-
-### 採点コマンド一覧
-
-このフォルダ（`part1-csharp/ch06-inheritance-interface/`）で次のコマンドを実行して採点します。
-
-| コマンド | 採点対象 |
-|---|---|
-| `dotnet run` | 練習問題（`Practice.cs`）と総合演習（`Exercises.cs`）のすべて |
-| `dotnet run -- p` | 練習問題すべて（`practice` でも同じ） |
-| `dotnet run -- p1` | 第1節の練習問題のみ（`p1`〜`p6` を指定可能） |
-| `dotnet run -- ex` | 総合演習すべて（`exercises` でも同じ） |
-| `dotnet run -- ex1` | 演習1のみ（`ex1`〜`ex9` を指定可能） |
-
-最初に `dotnet run` を実行すると、未解答の項目が ❌ になり、仮の戻り値がたまたま期待値と一致する項目だけが ✅ になります。すべての `TODO` を埋めて練習問題・総合演習ともに全問 ✅ になればこの章の演習は完了です。
+```bash
+dotnet run -- p1    # 第1節の練習問題のみ（p1〜p6）
+dotnet run -- p     # 練習問題すべて（practice でも可）
+dotnet run -- ex1   # 演習1のみ（ex1〜ex9）
+dotnet run -- ex    # 総合演習すべて（exercises でも可）
+dotnet run          # 練習問題＋総合演習のすべて
+```
 
 ### 難易度別の演習一覧
 
 | 演習 | 難易度 | 内容 | 主に使う知識 |
 |---|---|---|---|
-| 1 | ★☆☆ | コウモリのクラス（`Bat`） | 第1節（継承とコンストラクタの `: base(...)`） |
-| 2 | ★☆☆ | 鎧を着た敵（`ArmoredEnemy`） | 第3節（`TakeDamage` の `override` と `base.TakeDamage`、第4章のガード条件） |
+| 1 | ★☆☆ | コウモリのクラス（`Bat`） | 第1節（継承と `: base(...)`） |
+| 2 | ★☆☆ | 鎧を着た敵（`ArmoredEnemy`） | 第3節（`TakeDamage` の `override` と `base.`、第4章ガード条件） |
 | 3 | ★☆☆ | 怒るボス（`Boss`） | 第3節（プロパティ `AttackPower` の `override` と `IsEnraged`） |
-| 4 | ★★☆ | 敵全体の攻撃力の合計（`TotalAttack`） | 第3節・第5節（ポリモーフィズムによる集計と第5章の `null` チェック） |
-| 5 | ★★☆ | 怒り状態のボスを数える（`CountEnragedBosses`） | 第5節（`is Boss boss` 宣言パターンと第5章の `null` チェック） |
-| 6 | ★★☆ | 壊せる木箱（`Crate`） | 第6節（`IDamageable` インターフェースの実装） |
-| 7 | ★★☆ | 爆弾の範囲攻撃（`HitAll`） | 第6節（`List<IDamageable>` での一括処理と攻撃前後の状態比較） |
-| 8 | ★★★ | 盾を持った敵（`ShieldEnemy`） | 第3節の `override` と `base.`、初期状態の設計（第4章の復習） |
-| 9 | ★★★ | 自然に回復するトロール（`Troll`） | この章全体（継承＋複数インターフェース、`protected` な `Hp` の更新） |
+| 4 | ★★☆ | 敵全体の攻撃力の合計（`TotalAttack`） | 第3節・第5節（ポリモーフィズム集計と第5章 `null` チェック） |
+| 5 | ★★☆ | 怒り状態のボスを数える（`CountEnragedBosses`） | 第5節（`is Boss boss` 宣言パターンと `null` チェック） |
+| 6 | ★★☆ | 壊せる木箱（`Crate`） | 第6節（`IDamageable` の実装） |
+| 7 | ★★☆ | 爆弾の範囲攻撃（`HitAll`） | 第6節（`List<IDamageable>` 一括処理と攻撃前後の状態比較） |
+| 8 | ★★★ | 盾を持った敵（`ShieldEnemy`） | 第3節の `override` と `base.`、初期状態の設計（第4章復習） |
+| 9 | ★★★ | 自然に回復するトロール（`Troll`） | この章全体（継承＋複数インターフェース、`protected` な `Hp` 更新） |
 
-### 演習2 を書く前に（第4章の復習）
+### 演習2・演習7 を書く前に
 
-第4章の演習3・5では、「0 以下なら何もしない」というガード条件の抜け漏れが起きやすいことを確認しました。演習2の `ArmoredEnemy` には、「`damage` が 0 以下なら何もしない」と「`damage - Armor` が 1 未満なら 1 にする」という2つの仕様があります。この2つのチェック順を逆にすると、`TakeDamage(0)` でも 1 ダメージ入ってしまいます。実装前に `Armor = 3` を想定し、`TakeDamage(0)` と `TakeDamage(2)` で各行の値がどう推移するかを紙の上で追っておきます。
-
-また、「1 未満なら 1 にする」処理は `Math.Max` を使わず `if` 文で記述してください。
-
-### 演習7 を書く前に
-
-演習7の戻り値は、「この攻撃で新しく倒れた（または壊れた）対象の数」です。攻撃前からすでに倒れていた対象は数えません。ある対象が今回の攻撃で新しく倒れたかどうかを判定するには、攻撃前と攻撃後のどの時点で `IsDead` を確認すべきかを考えてから実装してください。
+- **演習2（第4章の復習）**: 「`damage <= 0` なら何もしない」と「`damage - Armor` が 1 未満なら 1 にする」の順を逆にすると `TakeDamage(0)` でも 1 ダメージ入ります。`Armor = 3` で `TakeDamage(0)` と `TakeDamage(2)` を手計算してから書いてください（「1 未満なら 1」は `Math.Max` を使わず `if` 文で記述）。
+- **演習7**: 戻り値は「この攻撃で新しく倒れた（壊れた）対象の数」です。攻撃前から `IsDead` だった対象は数えないため、攻撃前後どの時点で `IsDead` を確認すべきか整理してから実装します。
 
 ### 演習8の動作仕様
 
-演習8の `ShieldEnemy` は、最初の1回の攻撃だけを盾で完全に防ぐ敵です。プレイヤーはまず弱い攻撃で盾を割り、そのあとに強い攻撃を当てる立ち回りを求められます。
+演習8の `ShieldEnemy` は最初の1回の有効な攻撃だけを盾で完全に防ぐ敵です。`HasShield` はインスタンスごとに独立しているため、盾兵Aの盾が割れても盾兵Bの `HasShield` は `true` のまま保たれます。
 
 | 時間 | 起きたこと | 起きるべきこと | 理由 |
 |---|---|---|---|
-| 0 秒 | 盾兵が出現した（`new ShieldEnemy("盾兵", 30)`） | `HasShield` は `true`、`Hp` は 30 にします | 出現時点で盾を構えている仕様のためです |
-| 1 秒 | 攻撃力 0 の攻撃が当たった（`TakeDamage(0)`） | 何も起きません。`HasShield` は `true` のまま、`Hp` も 30 のままにします | 0 以下のダメージは攻撃が当たっていない扱いとするためです（`Enemy.TakeDamage` と同じ規則です） |
-| 2 秒 | 10 ダメージの攻撃が当たった（`TakeDamage(10)`） | 盾が壊れて `HasShield` が `false` になります。`Hp` は 30 のままです | 盾が最初の有効な攻撃を受け止めたためです |
-| 3 秒 | もう一度 10 ダメージの攻撃が当たった | `Hp` が 20 になります | 盾を失っているため、通常の `Enemy` と同様にダメージを受けます |
-| 4 秒 | 25 ダメージの攻撃が当たった | `Hp` が 0 になり倒れます | `Hp` を 0 未満にしない処理は基底クラス `Enemy.TakeDamage` に任せます |
+| 0 秒 | 盾兵が出現（`new ShieldEnemy("盾兵", 30)`） | `HasShield` は `true`、`Hp` は 30 | 出現時点で盾を構えている仕様のためです |
+| 1 秒 | 攻撃力 0 の攻撃（`TakeDamage(0)`） | 何も起きない（`HasShield` は `true`、`Hp` は 30） | 0 以下は無効な攻撃だからです（`Enemy.TakeDamage` と同規則） |
+| 2 秒 | 10 ダメージの攻撃（`TakeDamage(10)`） | 盾が壊れて `HasShield` は `false`、`Hp` は 30 のまま | 最初の有効な攻撃を盾が受け止めたためです |
+| 3 秒 | もう一度 10 ダメージの攻撃 | `Hp` が 20 になる | 盾を失っているため通常の `Enemy` と同様に減ります |
+| 4 秒 | 25 ダメージの攻撃 | `Hp` が 0 になり倒れる | 下限クランプは基底の `Enemy.TakeDamage` に任せます |
 
-盾兵が2体同時に存在する場面も確認します。
-
-| 起きたこと | 起きるべきこと | 理由 |
-|---|---|---|
-| 盾兵A と盾兵B が出現した | 2体とも `HasShield` は `true` になります | それぞれ出現直後の状態だからです |
-| 盾兵A だけを攻撃した | 盾兵A の `HasShield` は `false` になり、盾兵B の `HasShield` は `true` のまま保たれます | `HasShield` はインスタンスごとに独立して保持されるプロパティだからです（第4章） |
-
-### 演習8 を書く前に（第4章の復習: 初期状態）
-
-第4章の演習8（`Cooldown`）では、インスタンス生成直後の初期状態がゲームの仕様と合っているかを確かめる手順を学びました。演習8でも、実装前に次の2点を確認します。
-
-1. `public bool HasShield { get; private set; }` を初期化せずに放置した場合、`new ShieldEnemy(...)` の直後の `HasShield` は既定値として何になるか（第4章の既定値）
-2. その既定値は上の表の「0 秒」の行と一致するか。一致しないなら、どこで何の値を設定すべきか
+書く前に（第4章の復習: 初期状態）、`HasShield` を初期化しなかった場合の既定値が「0 秒」の仕様と一致するかを確認し、どこで初期化すべきかを決めてから実装します。
 
 ### 演習9の動作仕様
 
-演習9の `Troll` は、時間経過で HP が自動回復する敵です。プレイヤーが攻撃の手を止めると体力を戻されてしまうため、継続的な攻撃が求められます。
-
-`ITickable` の `Tick(float deltaTime)` は、Unity の `Update` のように繰り返し呼ばれることを想定したメソッドです。引数 `deltaTime` には前回の `Tick` からの経過時間（秒）が渡されます。Unity では通常 1 秒間に 60 回以上呼ばれますが、動作を追いやすくするため、下の表では大きめの時間間隔で例を示しています。
-
-トロールの仕様は次の3点です。
-
-- 倒れていなければ、`Tick` で渡された時間を蓄積し、ちょうど 1 秒たまるごとに `Hp` を 1 回復します。1 秒に満たない端数は次回の `Tick` へ持ち越し、`Hp` は `MaxHp`（40）を超えないようにします
-- 1 以上のダメージを受けると、`Hp` が減るだけでなく、それまでに蓄積していた時間も 0 に戻ります
-- 倒れたあとは `Tick` が呼ばれても回復しません
+演習9の `Troll` は時間経過で HP が自動回復する敵です。`ITickable.Tick(float deltaTime)` は前回からの経過時間（秒）を受け取って繰り返し呼ばれます。仕様は①生存中に `deltaTime` を蓄積して 1 秒ごとに `Hp` を 1 回復（端数は持ち越し、上限は `MaxHp` の 40）、②1 以上のダメージで `Hp` が減り蓄積時間も 0 にリセット、③倒れたあとは回復しない、の3点です。
 
 | 時間 | 起きたこと | `Hp` | 蓄積時間 | 理由 |
 |---|---|---|---|---|
-| 0 秒 | トロールが出現した（`new Troll()`） | 40 | 0 | 初期状態です |
-| 3 秒 | `Tick(3)` | 40 | （満タンのため影響なし） | `Hp` は `MaxHp` を超えないため回復しません |
-| 3 秒 | 10 ダメージの攻撃を受けた（`TakeDamage(10)`） | 30 | 0 | ダメージを受けたため蓄積時間を 0 に戻します |
-| 3.75 秒 | `Tick(0.75)` | 30 | 0.75 | まだ 1 秒に達していないため回復しません |
-| 4.5 秒 | `Tick(0.75)` | 31 | 0.5 | `0.75 + 0.75 = 1.5` 秒に達したため 1 回復し、端数 0.5 秒を持ち越します |
-| 7 秒 | `Tick(2.5)` | 34 | 0 | `0.5 + 2.5 = 3.0` 秒に達したため、1回の `Tick` で 3 回復します |
+| 0 秒 | トロール出現（`new Troll()`） | 40 | 0 | 初期状態です |
+| 3 秒 | `Tick(3)` | 40 | （満タンで影響なし） | `Hp` は `MaxHp` を超えないため回復しません |
+| 3 秒 | `TakeDamage(10)` | 30 | 0 | ダメージを受けたため蓄積時間を 0 に戻します |
+| 3.75 秒 | `Tick(0.75)` | 30 | 0.75 | まだ 1 秒未満のため回復しません |
+| 4.5 秒 | `Tick(0.75)` | 31 | 0.5 | 合計 1.5 秒に達し 1 回復、端数 0.5 秒を持ち越します |
+| 7 秒 | `Tick(2.5)` | 34 | 0 | 合計 3.0 秒に達し 1回の `Tick` で 3 回復します |
 | 7.5 秒 | `Tick(0.5)` | 34 | 0.5 | 0.5 秒を蓄積します |
-| 7.5 秒 | 攻撃力 0 の攻撃が当たった（`TakeDamage(0)`） | 34 | 0.5 | 0 以下のダメージは無効扱いのため、蓄積時間は維持します |
-| 8 秒 | `Tick(0.5)` | 35 | 0 | `0.5 + 0.5 = 1.0` 秒に達したため 1 回復します |
+| 7.5 秒 | `TakeDamage(0)` | 34 | 0.5 | 0 以下のダメージは無効扱いのため維持します |
+| 8 秒 | `Tick(0.5)` | 35 | 0 | 合計 1.0 秒に達し 1 回復します |
 | 8.75 秒 | `Tick(0.75)` | 35 | 0.75 | 0.75 秒を蓄積します |
-| 8.75 秒 | 5 ダメージの攻撃を受けた（`TakeDamage(5)`） | 30 | 0 | 1 以上のダメージを受けたため、蓄積していた 0.75 秒がリセットされます |
-| 9.25 秒 | `Tick(0.5)` | 30 | 0.5 | リセットされていなければ 1.25 秒で回復するはずでしたが、0 からやり直しているため回復しません |
-| 9.75 秒 | `Tick(0.5)` | 31 | 0 | 合計 1.0 秒に達したため 1 回復します |
-| 29.75 秒 | `Tick(20)` | 40 | （満タンのため影響なし） | 20 秒ぶん経過しても `Hp` は `MaxHp` の 40 で止まります |
-| 30 秒 | 100 ダメージの攻撃を受けた | 0 | 0 | `Hp` が 0 になり倒れます |
+| 8.75 秒 | `TakeDamage(5)` | 30 | 0 | 1 以上のダメージにより蓄積時間 0.75 秒がリセットされます |
+| 9.25 秒 | `Tick(0.5)` | 30 | 0.5 | 0 からやり直しているため回復しません |
+| 9.75 秒 | `Tick(0.5)` | 31 | 0 | 合計 1.0 秒に達し 1 回復します |
+| 29.75 秒 | `Tick(20)` | 40 | （満タンで影響なし） | `Hp` は `MaxHp` の 40 で止まります |
+| 30 秒 | `TakeDamage(100)` | 0 | 0 | `Hp` が 0 になり倒れます |
 | 35 秒 | `Tick(5)` | 0 | （回復しない） | 倒れているトロールは回復しません |
 
-実装前に、次の4点を整理しておきます。
+実装前に、蓄積時間用の `private float` フィールド、複数回回復用のループ（または商の計算）、`protected set` な `Hp` の更新、`base.TakeDamage` への委譲の4点を整理しておきます。
 
-1. 蓄積時間を保持するために、`Troll` にどのような型のフィールドを追加すべきか（`Tick` をまたいで値を保持する必要があるため、ローカル変数では足りません）
-2. 1回の `Tick` で回復する回数は蓄積時間に応じて 0 回から複数回まで変動するため、どのような制御構造（ループまたは商の計算）で処理するか
-3. `Troll` の中から基底クラスの `Hp` を書き換えられる理由は何か（第1節の `protected`）
-4. `TakeDamage` の `override` 内で、実際の HP 減算と下限処理はどこに任せるべきか（演習2と同じ）
-
-詰まったときは、次の順に確認します。
-
-1. ❌ の行に表示される「あなたの答え」と「正解」を比較し、どの値が食い違っているかを確かめます。演習8・9では、上の動作表のどの行とずれているかを探します
-2. 第3節の表を参照し、自分のコードで呼ばれているメソッドが基底クラス側なのか派生クラス側なのかを1行ずつ追います
-3. それでも解決しない場合は、`/hint ch06 練習N` または `/hint ch06 演習N` で段階的なヒントを確認します
+詰まったときは、①❌ の「あなたの答え」と「正解」を比べ（演習8・9は動作表と照合）、②第3節の仕組みで基底側・派生側のどちらが呼ばれているか追い、③解決しなければ `/hint ch06 練習N` または `/hint ch06 演習N` を使ってください。
 
 ---
 
@@ -872,32 +533,27 @@ public class Bullet : MonoBehaviour
 
 | エラー・警告 | 意味 | 主な原因と対処 |
 |---|---|---|
-| `CS7036` | 基底クラスのコンストラクタに渡す引数が不足している | 派生クラスのコンストラクタに `: base(...)` を書き忘れています。基底クラスに引数なしコンストラクタがない場合に発生します |
-| `CS0115` | `override` 対象のメンバーが基底クラスに見つからない | メソッド名のつづり、引数の型や数、戻り値の型が基底クラスと一致していません（`MonoBehaviour` の `Start`・`Update` に `override` を付けた場合もこのエラーになります） |
-| `CS0506` | `virtual`（または `abstract`・`override`）ではないメンバーを `override` しようとした | 基底クラス側に `virtual` が付いていません。たとえば `Types.cs` の `Enemy.IsDead` は `virtual` ではないため `override` できません |
-| `CS0114`（警告） | 基底クラスの `virtual` メンバーを `override` なしで隠ぺいしている | `override` の付け忘れです。ビルドは通りますが、基底クラス型の変数から呼ぶと基底クラス側の実装が実行されます（第3節） |
-| `CS0108`（警告） | 基底クラスの非仮想メンバーを同じ名前で隠ぺいしている | 基底クラスに同名メンバーが存在することに気づいていない場合に出ます。名前を変えるか、基底クラスを `virtual` にして `override` するかを決めます |
-| `CS0534` | 抽象メンバーを `override` していない | `abstract` クラスを継承したのに、抽象メンバーの実装を書き忘れています |
-| `CS0535` | インターフェースのメンバーを実装していない | `: IDamageable` と宣言したのに、`TakeDamage` や `IsDead` の実装が欠けているか、シグネチャや `public` 指定が一致していません |
-| `CS0144` | 抽象クラスやインターフェースを `new` しようとした | `new IDamageable()` や `new Weapon()` と書いています。インスタンス化できるのは、それらを実装・継承した具象クラスです |
-| `CS1061` | コンパイル時の型にそのメンバーが存在しない | `Enemy e` を通して派生クラス固有の `e.IsEnraged` を参照しています。`is` で実行時の型を検査してから使います（第5節） |
-| `CS0266` | 基底クラス型から派生クラス型への暗黙変換ができない | `Enemy` 型の変数 `e` をそのまま `Golem g = e;` と代入しています |
-| `CS0272` | 外部からアクセスできない `set` アクセサーへ代入した | クラスの外から `enemy.Hp = 99;` と書いています。`Enemy.Hp` は `protected set` です |
-| `CS0122` | アクセス制限のためメンバーを参照できない | クラスの外から `protected` や `private` のメンバーを使っています |
-| `InvalidCastException`（実行時） | キャスト先の型とオブジェクトの実行時の型に互換性がない | `(Boss)e` を実行したときに、`e` が `Boss` でもその派生クラスでもないオブジェクト（スライムなど）を指していました。事前に `is` で検査します |
+| `CS7036` | 基底コンストラクタの引数が不足 | 派生コンストラクタに `: base(...)` を書き忘れています |
+| `CS0115` | `override` 対象が基底に見つからない | 名前・引数・戻り値の不一致（`MonoBehaviour` の `Start`・`Update` への `override` も該当） |
+| `CS0506` | 非仮想メンバーを `override` した | 基底側に `virtual` がありません（例: `Enemy.IsDead`） |
+| `CS0114`（警告） | 基底の `virtual` メンバーを `override` なしで隠ぺい | `override` 忘れ。ビルドは通りますが基底型変数から基底実装が呼ばれます（第3節） |
+| `CS0108`（警告） | 基底の非仮想メンバーを同名で隠ぺい | 基底の同名メンバーに気づいていません。改名するか基底を `virtual` にします |
+| `CS0534` | 抽象メンバーを `override` していない | `abstract` クラス継承時の実装漏れです |
+| `CS0535` | インターフェースメンバーを未実装 | 実装漏れ、またはシグネチャ・`public` 指定の不一致です |
+| `CS0144` | 抽象クラスやインターフェースを `new` した | 具象クラスをインスタンス化します |
+| `CS1061` | コンパイル時の型にメンバーが存在しない | `Enemy e` から `e.IsEnraged` 等を直接参照しています。`is` で検査します（第5節） |
+| `CS0266` | 基底型から派生型へ暗黙変換できない | `Enemy e` をそのまま `Golem g = e;` と代入しています |
+| `CS0272` | アクセス不可の `set` へ代入した | 外部から `protected set` の `enemy.Hp` を書き換えています |
+| `CS0122` | アクセス制限でメンバーを参照できない | クラス外から `protected`・`private` メンバーを使っています |
+| `InvalidCastException`（実行時） | キャスト先と実行時の型が非互換 | `(Boss)e` で `e` が別型を指していました。事前に `is` で検査します |
 
-コンパイルエラーが出ていないにもかかわらず動作がおかしい場合は、次の4点を確認します。
-
-- `override` したメソッド内で `base.TakeDamage(...)` や `base.Start()` を呼び忘れている
-- `override` を付け忘れて警告 CS0114 が出ているのを見落とし、`List<Enemy>` 経由で基底クラスの処理が呼ばれている
-- `is` の分岐で敵の種類を判定しており、新しく追加した敵の分岐を書き漏らしている
-- Unity で `void update()` のようにイベント関数の名前を書き間違えている
+エラーが出ていないのに動作がおかしい場合は、①`base.TakeDamage(...)` や `base.Start()` の呼び忘れ、②警告 CS0114 の見落とし、③`is` 分岐での新敵の書き漏れ、④Unity のイベント関数名（`void update()` 等）のつづり間違いを確認します。
 
 ---
 
 ## 10. 確認クイズ
 
-演習がすべて ✅ になったら、コードを実行せずに頭の中で答えを出してから解答を開いてください。`Golem`・`Mimic` は `Types.cs` のクラスです。
+演習がすべて ✅ になったら、実行せずに答えを考えてから解答を開いてください（`Golem`・`Mimic` は `Types.cs` のクラスです）。
 
 **Q1.** 最後に何が表示されますか。
 
@@ -914,35 +570,22 @@ Console.WriteLine(total);
 
 <details><summary>答え</summary>
 
-`108` と表示されます。
-
-- スライムは実行時の型が `Enemy` であるため、`Enemy.TakeDamage` がそのまま実行され、`30 - 9 = 21` になります
-- ゴーレムは、変数 `e` のコンパイル時の型が `Enemy` であっても実行時の型が `Golem` であるため、`Golem.TakeDamage` が呼ばれます。`9 / 2` は `int` どうしの除算で `4` になり（第1章）、`60 - 4 = 56` です
-- ミミックは `TakeDamage` を `override` していないため `Enemy.TakeDamage` が実行され、`40 - 9 = 31` です
-
-合計は `21 + 56 + 31 = 108` になります。
-
+`108` です。スライムは `30 - 9 = 21`、ゴーレムは `Golem.TakeDamage` の動的ディスパッチと `int` 除算 `9 / 2 = 4` で `60 - 4 = 56`、ミミックは未オーバーライドで `40 - 9 = 31` となり、`21 + 56 + 31 = 108` です。
 </details>
 
-**Q2.** 攻撃力 50 のドラゴンを表すクラスを次のように書いたとします。演習4の `TotalAttack` に、このドラゴン1体だけが入った `List<Enemy>` を渡すと、いくつが返るでしょうか。また、意図どおり 50 が返るようにするにはどのように修正すべきでしょうか。
+**Q2.** 次のドラゴン1体だけが入った `List<Enemy>` を演習4の `TotalAttack` に渡すと、いくつが返るでしょうか。意図どおり 50 を返す修正方法も答えてください。
 
 ```csharp
 public class Dragon : Enemy
 {
-    public Dragon() : base("ドラゴン", 300)
-    {
-    }
-
+    public Dragon() : base("ドラゴン", 300) { }
     public int AttackPower => 50;
 }
 ```
 
 <details><summary>答え</summary>
 
-`5` が返ります。`Dragon` の `AttackPower` に `override` が付いていないため、`Enemy.AttackPower` を置き換えず隠ぺいする別プロパティになっています（ビルド時に警告 CS0114 が出ます）。`TotalAttack` では要素を `Enemy` 型の変数 `e` として受け取り `e.AttackPower` を読むため、コンパイル時の型である `Enemy` 側の実装（`5`）が使われます。
-
-修正するには、`public override int AttackPower => 50;` のように `override` を付けます。これにより、`Enemy` 型の変数を通して読んだときも実行時の型である `Dragon.AttackPower` が選ばれ、`50` が返るようになります。
-
+`5` が返ります。`override` がないため隠ぺい（警告 CS0114）になり、`Enemy` 型変数 `e` 経由では `Enemy.AttackPower`（`5`）が選ばれるためです。`public override int AttackPower => 50;` に直すと実行時の型で `50` が返ります。
 </details>
 
 **Q3.**（第5章の復習）最後に何が表示されますか。`Boss` は演習3のクラスです。
@@ -961,55 +604,33 @@ Console.WriteLine($"{s.Hp} {s.AttackPower}");
 
 <details><summary>答え</summary>
 
-`30 5` と表示されます。
-
-- `Promote(s);` で、`s` が保持しているスライムの参照が仮引数 `e` へコピーされます
-- `e = new Boss("魔王", 200);` で書き換わるのは仮引数 `e` だけであり、呼び出し元の `s` は引き続きスライムを指します（第5章 第3節）
-- `e.TakeDamage(150);` で HP が減るのは新しく作られたボス側だけで、スライムには影響しません
-- `s` はスライム（実行時の型は `Enemy`）を指したままなので、`s.Hp` は `30`、`s.AttackPower` は `5` になります
-
-継承を伴うクラスであっても、「メソッド内で仮引数に別のオブジェクトを代入しても呼び出し元の変数は変わらない」という第5章の規則は変わりません。
-
+`30 5` です。`e = new Boss(...)` で書き換わるのは仮引数 `e` だけで呼び出し元の `s` はスライム（`Enemy`）を指したままのため、`e.TakeDamage(150)` も新しいボスにしか影響しません（第5章 第3節）。
 </details>
 
-**Q4.** アクションゲームで、爆弾の爆発に巻き込まれた対象すべてにダメージを与えたいとします。ダメージを受ける対象は、敵（スライム・ゴーレムなど）、木箱、プレイヤーです。これらを1つの `List` で扱うために、共通の基底クラス `Damageable` を作ってすべてに継承させる方法と、インターフェース `IDamageable` をすべてに実装させる方法では、どちらが適しているでしょうか。理由も答えてください。
+**Q4.** 爆弾の爆発で、敵・木箱・プレイヤーすべてにダメージを与えたいとします。共通の基底クラス `Damageable` を継承させる方法と、インターフェース `IDamageable` を実装させる方法では、どちらが適しているでしょうか。理由も答えてください。
 
 <details><summary>答え</summary>
 
-インターフェース `IDamageable` を実装させる方法が適しています。
-
-- 敵・木箱・プレイヤーは同じ種類のオブジェクトではなく、「ダメージを受けられる」という単一の能力だけが共通しています（第6節）
-- C# のクラスは単一継承であるため、敵やプレイヤーがすでに別の基底クラス（Unity の `MonoBehaviour` や敵の基底クラスなど）を継承していると、`Damageable` を追加で継承できません。インターフェースであれば基底クラスを保ったままいくつでも実装できます
-- 木箱は「攻撃回数で壊れる」、プレイヤーは「無敵時間中はダメージを受けない」のように、ダメージ処理の内部実装は対象ごとに大きく異なります。インターフェースなら、`TakeDamage` の中身を各クラスが独立して実装できます
-
+インターフェース `IDamageable` の実装が適しています。①敵・木箱・プレイヤーは同じ種類ではなく「ダメージを受けられる」能力だけが共通、②単一継承のため既に `MonoBehaviour` や敵の基底を継承していると追加継承できない、③耐久回数や無敵時間など内部実装が大きく異なるため契約だけの共有が適しているためです（第6節）。
 </details>
 
-**Q5.** 敵の種類ごとに倒したときのスコアを変える処理を、次のように書いたとします。このコードの設計上の問題点と、どのように書き直すべきかを答えてください。
+**Q5.** 敵ごとのスコアを返す次のコードについて、設計上の問題点と書き直し方を答えてください。
 
 ```csharp
 public static int ScoreOf(Enemy e)
 {
-    if (e is Golem)
-    {
-        return 300;
-    }
-    if (e is Mimic)
-    {
-        return 500;
-    }
+    if (e is Golem) return 300;
+    if (e is Mimic) return 500;
     return 100;
 }
 ```
 
 <details><summary>答え</summary>
 
-新しい種類の敵を追加するたびに `ScoreOf` の `if` 分岐を増やす必要がある点が問題です。分岐を足し忘れてもコンパイルエラーや警告にならず、その敵のスコアが既定の 100 のままになるため、不具合を見落としやすくなります。スコア以外の処理でも同様の `is` 分岐が増えると、敵を1種類追加するたびに多数の箇所を修正する保守コストが発生します。
-
-書き直すには、`Enemy` に `public virtual int Score => 100;` を追加し、`Golem` と `Mimic` でそれぞれの値を返すように `override` します。呼び出し側も `ScoreOf(e)` ではなく `e.Score` を直接参照する形にすれば、新しい敵を追加するときに修正する箇所がその敵クラスだけで完結します（第5節）。
-
+新しい敵を増やすたびに `if` 分岐を足す必要があり、足し忘れてもエラーや警告にならず既定値 100 になる点が問題です。`Enemy` に `public virtual int Score => 100;` を定義して派生クラスで `override` し、呼び出し側で `e.Score` を直接読む形にします（第5節）。
 </details>
 
-**Q6.**（Unity）第7節の `EnemyBase` を継承して、次のクラスを書いたとします。このスクリプトを付けた敵をシーンに配置してゲームを始めると、何が起きるでしょうか。また、どのように修正すべきでしょうか。
+**Q6.**（Unity）第7節の `EnemyBase` を継承して次のクラスを書いたとき、ゲーム開始時に何が起きますか。修正方法も答えてください。
 
 ```csharp
 public class TankEnemy : EnemyBase
@@ -1023,27 +644,21 @@ public class TankEnemy : EnemyBase
 
 <details><summary>答え</summary>
 
-`TankEnemy` の `hp` が `0` のままゲームが始まります。HP が 0 以下かどうかで死亡判定を行っていれば、出現した瞬間に倒れた扱いになるか、最初の攻撃で即座に倒れてしまいます。
-
-Unity が呼び出すのは実行時の型である `TankEnemy` の `Start` だけです。その中で `base.Start();` を呼んでいないため、`EnemyBase.Start` にある `hp = maxHp;` が実行されず、`hp` は `int` フィールドの既定値 `0` のまま残ります。
-
-修正するには、`maxHp = maxHp * 3;` の**あとに** `base.Start();` を呼び出します。この順序であれば 3 倍にしたあとの `maxHp` が `hp` に設定されます。逆に `base.Start();` を先に呼ぶと 3 倍にする前の値が `hp` に入ってしまうため、`base` を呼ぶタイミングにも注意が必要です。
-
+`hp` が `0` のまま始まり、出現直後に倒れた扱いになるか1発で倒れます。Unity が呼ぶのは `TankEnemy.Start` だけで `base.Start();` を呼んでいないため、`EnemyBase.Start` の `hp = maxHp;` が実行されないからです。`maxHp = maxHp * 3;` の**あとに** `base.Start();` を呼びます（先に呼ぶと 3 倍前の値が `hp` に入ります）。
 </details>
 
 ---
 
 ## まとめ
 
-- `class Golem : Enemy` と宣言すると、`Golem`（派生クラス）は `Enemy`（基底クラス）のメンバーを引き継ぎます。C# のクラスは単一継承であり、直接継承できる基底クラスは1つに限られます
-- コンストラクタは引き継がれないため、派生クラスのコンストラクタで `: base(...)` を書いて基底クラスのコンストラクタを呼び出します。基底クラスのコンストラクタが必ず先に実行されます
-- `protected` を付けたメンバーは、宣言したクラス自身とその派生クラスの内部からだけアクセスできます
-- 派生クラスのオブジェクトは基底クラス型の変数や `List<Enemy>` に格納できます。変数を通してアクセスできるメンバーはコンパイル時の型によって決まります
-- 基底クラスのメンバーに `virtual`、派生クラスのメンバーに `override` を付けると、コンパイル時の型ではなく実行時の型に応じて実装が選ばれます（ポリモーフィズム／動的ディスパッチ）。派生クラスから基底クラスの実装を呼ぶときは `base.メソッド名(...)` を使います
-- `override` を付けずに基底クラスの仮想メンバーと同名のメンバーを書くと、隠ぺいとなり警告 CS0114 が出ます。隠ぺいではコンパイル時の型で実装が選ばれるため、基底クラス型の変数から派生クラスの処理が呼ばれません
-- `abstract` を付けた抽象クラスは直接 `new` できず、抽象メンバーは非抽象の派生クラスでの `override` が強制されます
-- `is` 演算子で実行時の型を検査でき、`e is Boss boss` の宣言パターンで変換済みの変数を取り出せます。ただし、種類ごとの値や処理の切り替えには `is` の分岐ではなく `virtual` と `override` を用います
-- インターフェースは実装クラスが備えるべきメンバーの契約を定める型です。継承関係のない複数のクラスに共通の操作を持たせて1つの `List` で扱う場面に適しており、1つのクラスは基底クラスを1つ継承しながらインターフェースをいくつでも実装できます
-- Unity の `: MonoBehaviour` は継承ですが、`Start` や `Update` は `override` ではなく Unity が名前で探して呼ぶイベント関数です。敵の基底クラスを作る場合は、基底クラス側で `virtual` にし、派生クラスで `override` と `base.Start()` を適切に組み合わせます
+- `class Golem : Enemy` で基底のメンバーを引き継ぎます（単一継承）。コンストラクタは引き継がれないため、派生側で `: base(...)` を書いて基底側を先に初期化します
+- `protected` メンバーは宣言クラス自身と派生クラス内部からのみアクセスできます
+- 派生オブジェクトは基底型変数や `List<Enemy>` に入れられますが、アクセス可能なメンバーはコンパイル時の型で決まります
+- `virtual` と `override` で実行時の型に応じた実装が呼ばれます（ポリモーフィズム／動的ディスパッチ）。基底側の呼び出しには `base.メソッド名(...)` を使います
+- `override` なしの同名メンバーは隠ぺい（警告 CS0114）となり、コンパイル時の型で選ばれるため基底型変数から派生実装が呼ばれません
+- `abstract` クラスは直接 `new` できず、抽象メンバーは非抽象の派生クラスで `override` が強制されます
+- `is`（`e is Boss boss`）で実行時の型を検査できますが、種類ごとの値や処理の切り替えには `virtual`/`override` を使います
+- インターフェースはメンバーの契約を定める型で、継承関係のないクラス群をまとめる場面に適し、単一の基底クラスと複数併用できます
+- Unity の `: MonoBehaviour` は継承ですが、`Start`・`Update` は `override` ではなくイベント関数です。敵の基底クラスで拡張するときは基底を `virtual` にし、派生で `override` と `base.Start()` を組み合わせます
 
-次の第7章では、**enum と状態の管理**を扱います。敵が「待機」「追跡」「攻撃」のように行動を切り替える仕組みを、`enum` という型と第2章の `switch` を組み合わせて実装します。この章の演習9でトロールが蓄積時間をフィールドに保持して `Tick` ごとに状態を進めたのと同じように、第7章では「現在の状態」をフィールドで保持し、条件に応じて次の状態へ遷移させる設計を学びます。
+次の第7章では、**enum と状態の管理**を扱います。敵が「待機」「追跡」「攻撃」を切り替える仕組みを、`enum` と `switch`（第2章）の組み合わせで実装します。演習9でトロールが蓄積時間をフィールドに保持して `Tick` ごとに状態を進めたのと同じように、「現在の状態」をフィールドで持って条件遷移させる設計を学びます。
