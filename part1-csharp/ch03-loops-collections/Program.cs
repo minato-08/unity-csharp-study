@@ -40,7 +40,7 @@ if (args.Length == 0)
     Console.WriteLine($"合計: {practicePassed + exercisePassed} / {practiceTotal + exerciseTotal}");
     if (practicePassed == practiceTotal && exercisePassed == exerciseTotal)
     {
-        Console.WriteLine("全問正解です。README 最後の「確認クイズ」に取り組んだら第4章へ進んでください。");
+        Console.WriteLine("全問正解です。第3章は完了です。第4章へ進んでください。");
     }
     return;
 }
@@ -78,7 +78,7 @@ switch (target)
         PrintSummary("総合演習 結果", passed, total);
         if (passed == total)
         {
-            Console.WriteLine("総合演習は全問正解です。README 最後の「確認クイズ」にも取り組んでください。");
+            Console.WriteLine("総合演習は全問正解です。最後に `dotnet run` で練習問題と合わせた全問正解を確認してください。");
         }
         break;
     case "ex1": RunSingle("演習1（★☆☆）", RunExercise1); break;

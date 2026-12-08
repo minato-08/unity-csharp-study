@@ -27,7 +27,6 @@
   - [演習8 の Cooldown の動作仕様](#演習8-の-cooldown-の動作仕様)
   - [演習9 の Shop の動作仕様](#演習9-の-shop-の動作仕様)
 - [13. よくあるエラー](#13-よくあるエラー)
-- [14. 確認クイズ](#14-確認クイズ)
 - [まとめ](#まとめ)
 
 ## この章のゴール
@@ -108,7 +107,13 @@ Console.WriteLine($"{slime.Hp} {goblin.Hp}");   // 20 50（別々のメモリ領
 
 クラス定義により `Enemy` を `int` や `string` と同じく型名として使えるようになります（`public` は第5節）。メンバーへは C の構造体と同じ `.` 演算子でアクセスします。1つのクラスからオブジェクトはいくつでも生成でき、それぞれ独立したフィールド領域を持つため、`slime.Hp` を減らしても `goblin.Hp` は変わりません。
 
-> **練習（第1節）**: `Practice.cs` の練習1（クラスの定義と `new`・フィールドの読み書き）を解き、`dotnet run -- p1` で確認してください。
+### 練習1（`Practice.cs`）
+
+`Practice.cs` の練習1（クラスの定義と `new`・フィールドの読み書き）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p1
+```
 
 ---
 
@@ -161,7 +166,13 @@ public void Attack(Enemy target)
 
 `.` なしで `IsAlive()` と書くと呼び出し元自身のメソッドが動き、`target.TakeDamage(5)` で相手の `Hp` が減ります。総合演習1では `Pay` から自身の `CanAfford` を呼ぶ際にこの形を使います。
 
-> **練習（第2節）**: `Practice.cs` の練習2（インスタンスメソッドとメソッド間呼び出し）を解き、`dotnet run -- p2` で確認してください。
+### 練習2（`Practice.cs`）
+
+`Practice.cs` の練習2（インスタンスメソッドとメソッド間呼び出し）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p2
+```
 
 ---
 
@@ -185,7 +196,13 @@ var goblin = new Enemy();                                  // var による型�
 Enemy bat = new();                                         // ターゲット型の new 式（C# 9）
 ```
 
-> **練習（第3節）**: `Practice.cs` の練習3（フィールドの既定値と初期状態）を解き、`dotnet run -- p3` で確認してください。
+### 練習3（`Practice.cs`）
+
+`Practice.cs` の練習3（フィールドの既定値と初期状態）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p3
+```
 
 ---
 
@@ -233,7 +250,13 @@ public class Cooldown
 
 `this` は実行中のメンバーが処理対象としているオブジェクト自身を指します。`this.` を付け忘れて `duration = duration;` と書くと引数自身への再代入になり、フィールドは `0f` のまま残るうえコンパイルエラーではなく警告（CS1717）にとどまるため見落としがちです。同名の場面では必ず `this.` を付けてください。
 
-> **練習（第4節）**: `Practice.cs` の練習4（コンストラクタと `this`）を解き、`dotnet run -- p4` で確認してください。
+### 練習4（`Practice.cs`）
+
+`Practice.cs` の練習4（コンストラクタと `this`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p4
+```
 
 ---
 
@@ -264,7 +287,13 @@ bag.items["薬"] = 999;               // コンパイルエラー CS0122: items 
 
 `items` を `private` にするのはデータの整合性を保つ範囲を限定するためです。`public` だとどのスクリプトからでも負の個数を書き込んだり `Dictionary` ごと差し替えたりできますが、`private` なら変更箇所がクラス内部に限られ、不正値の原因調査もその範囲へ絞れます。この原則から**フィールドは基本的に `private`、外部へ公開するメソッドやプロパティだけを `public` にします**（Unity で修飾子を省いた `int hp;` も `private` です）。
 
-> **練習（第5節）**: `Practice.cs` の練習5（アクセス修飾子 `public` / `private`）を解き、`dotnet run -- p5` で確認してください。
+### 練習5（`Practice.cs`）
+
+`Practice.cs` の練習5（アクセス修飾子 `public` / `private`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p5
+```
 
 ---
 
@@ -323,7 +352,7 @@ if (slime.IsDead)   // プロパティなので () を付けずに読む。代�
 }
 ```
 
-第2章の `switch` 式の `=>` とは別用途で、メンバー名直後の `=>` は「この式の評価結果を返す」という意味です。引数なし・状態変更なし・計算が軽い属性値はメソッド（`IsAlive()`）ではなくプロパティにするのが一般的です。
+第2章の `switch` 式の `=>` とは別用途で、メンバー名直後の `=>` は「この式の評価結果を返す」という意味です。クラスを設計するときは、保存しておかないと後から分からない値をフィールド、状態を変える処理をメソッド、他のフィールドから毎回計算できる値を式形式のプロパティに分けるのが基本です。
 
 ### バッキングフィールドと get・set の実装
 
@@ -348,7 +377,13 @@ public int Hp
 
 Unity では `{ get; private set; }` と `=>` が大半を占め、バッキングフィールドによる検証は音量（`0.0f`〜`1.0f`）のように範囲制限が必要な場面で使います。
 
-> **練習（第6節）**: `Practice.cs` の練習6（プロパティ）を解き、`dotnet run -- p6` で確認してください。
+### 練習6（`Practice.cs`）
+
+`Practice.cs` の練習6（プロパティ）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p6
+```
 
 ---
 
@@ -386,7 +421,13 @@ foreach (Enemy e in enemies)
 
 演習6では `List<Enemy>` から「生きている敵のうち HP が最小の敵」のインデックスを求めます。最小 HP の初期値を `0` にすると生存敵（HP `1` 以上）で一度も更新されず、`enemies[0].Hp` にすると 0 番目が倒れているときに対象外の `0` が残ります。第3章演習9の `float.PositiveInfinity` に相当する `int.MaxValue` を初期値にし、生存敵だけを `enemies[i].Hp < bestHp`（厳密な `<`）で比較すれば、同値でも小さいインデックスが優先されます（HP が `int.MaxValue` 未満である前提で最初の生存敵により確実に更新されます）。
 
-> **練習（第7節）**: `Practice.cs` の練習7（`List<クラス>` の操作）を解き、`dotnet run -- p7` で確認してください。
+### 練習7（`Practice.cs`）
+
+`Practice.cs` の練習7（`List<クラス>` の操作）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p7
+```
 
 ---
 
@@ -404,7 +445,13 @@ public class Inventory
 
 宣言と同時に初期値を与える `= new Dictionary<string, int>()`（**フィールド初期化子**）は、`new Inventory()` のたびにコンストラクタ本体より先に実行されるため、各オブジェクトが独立した別の `Dictionary` を持ちます。書き忘れると `items` が既定値 `null` のままになり、`items["薬"]` や `TryGetValue` の実行時に `NullReferenceException` で停止します（詳細は第5章）。総合演習7では未登録キーの確認に第3章の `TryGetValue` を活用します。
 
-> **練習（第8節）**: `Practice.cs` の練習8（コレクション型フィールドを持つクラス）を解き、`dotnet run -- p8` で確認してください。
+### 練習8（`Practice.cs`）
+
+`Practice.cs` の練習8（コレクション型フィールドを持つクラス）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p8
+```
 
 ---
 
@@ -445,7 +492,13 @@ EnemyCounter.ResetCount();                      // 0
 
 Unity では特定の GameObject に結び付いた状態を扱うため大半はインスタンスメンバーで書きます。`static` フィールドはシーンをまたいで値が残るため、ステージ切り替え時のリセット忘れによる不具合に注意してください。
 
-> **練習（第9節）**: `Practice.cs` の練習9（`static` メンバー）を解き、`dotnet run -- p9` で確認してください。
+### 練習9（`Practice.cs`）
+
+`Practice.cs` の練習9（`static` メンバー）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p9
+```
 
 ---
 
@@ -607,114 +660,6 @@ dotnet run          # 全問を採点し、小計と合計を表示
 | `NullReferenceException`（実行時） | `null` の変数を通してメンバーへアクセス | フィールドの `= new Dictionary<...>()` を書き忘れ（第5章で詳述） |
 
 エラーが出ずに結果が合わない場合は、①コンストラクタでの代入忘れ（既定値 `0` や `null` のまま）、②コンストラクタ内で `int Hp = maxHp;` と型を付けて別ローカル変数を宣言している、③フィールドではなく引数やローカル変数を書き換えている、の3点を確認してください。
-
----
-
-## 14. 確認クイズ
-
-練習問題と総合演習がすべて ✅ になったら、実行せずに頭の中で結果を追ってから答えを開いてください。
-
-**Q1.** 最後に何が表示されますか。
-
-```csharp
-Enemy a = new Enemy("スライム", 30);
-Enemy b = new Enemy("スライム", 30);
-a.TakeDamage(10);
-b.TakeDamage(5);
-a.TakeDamage(5);
-Console.WriteLine($"{a.Hp} {b.Hp}");
-```
-
-<details><summary>答え</summary>
-
-`15 25` です。`a` と `b` はメモリ上で別々のオブジェクトであり独立した `Hp` を持つため、`a.Hp` は `30` → `20` → `15`、`b.Hp` は `30` → `25` になります。
-</details>
-
-**Q2.** 次のクラスで `new Shop(100)` と生成したとき、`Gold` の値はいくつになりますか。また、どのように直せばよいでしょうか。
-
-```csharp
-public class Shop
-{
-    public int Gold;
-    public Shop(int gold) { gold = gold; }
-}
-```
-
-<details><summary>答え</summary>
-
-`0` です。`gold = gold;` は両辺とも引数 `gold` を指す再代入であり、フィールド `Gold` は既定値 `0` のまま残ります。`Gold = gold;` と直します（フィールドも小文字 `gold` なら `this.gold = gold;` と書きます）。
-</details>
-
-**Q3.** 次の `Player` クラスがあるとき、1〜6の文のうち、`Player` クラスの**外**に書くとコンパイルエラーになるものはどれでしょうか。
-
-```csharp
-public class Player
-{
-    public int Hp { get; private set; }
-    public bool IsDead => Hp <= 0;
-    public Player(int hp) { Hp = hp; }
-    public void TakeDamage(int d) { Hp -= d; }
-}
-```
-
-1. `Player p = new Player(50);` / 2. `Console.WriteLine(p.Hp);` / 3. `p.TakeDamage(10);`
-4. `p.Hp = 100;` / 5. `p.IsDead = true;` / 6. `Player q = new Player();`
-
-<details><summary>答え</summary>
-
-4・5・6がコンパイルエラーになります。4は `set` が `private` のため代入不可（CS0272）、5は式形式プロパティで `set` がなく代入不可（CS0200）、6は引数ありコンストラクタを定義したことで既定の引数なしコンストラクタが生成されないためエラー（CS7036）です。2は `get` が `public`、3はメソッドが `public` のため通ります。
-</details>
-
-**Q4.**（第3章の復習）次のメソッドで「一番遠い敵までの距離」を返したいとします（距離はすべて `0` 以上）。正しく動きますか。動かない場合、どのような入力で何が起きますか。
-
-```csharp
-public static float FarthestDistance(List<float> distances)
-{
-    float best = float.PositiveInfinity;
-    foreach (float d in distances)
-    {
-        if (d > best)
-        {
-            best = d;
-        }
-    }
-    return best;
-}
-```
-
-<details><summary>答え</summary>
-
-正しく動きません。どんな入力でも `Infinity` が返ります。最大値を探しているのに初期値を正の無限大にしたため、`d > best` が一度も `true` にならず初期値のまま返るためです。最大値探索では `float.NegativeInfinity`（距離 `0` 以上なら `0f`、1件以上保証なら `distances[0]`）、最小値探索では `float.PositiveInfinity` や `int.MaxValue` を初期値にします。
-</details>
-
-**Q5.** 次のコードを実行したあと、`enemies[0].Hp` はいくつになっていますか。
-
-```csharp
-List<Enemy> enemies = new List<Enemy>();
-enemies.Add(new Enemy("スライム", 30));
-foreach (Enemy e in enemies)
-{
-    e.TakeDamage(10);
-}
-```
-
-<details><summary>答え</summary>
-
-`20` です。反復変数 `e` には敵オブジェクトのコピーではなく参照が入っているため、`e.TakeDamage(10)` で `List` 内の敵オブジェクト自身の `Hp` が減ります（第3章の `foreach (int hp in hps)` との違いは第5章で扱います）。
-</details>
-
-**Q6.** シューティングゲームの「弾」をクラスとして設計するとき、1〜6をフィールド・メソッド・式形式のプロパティに分類してください。
-
-1. 弾の速さ / 2. 弾が当たったときの攻撃力 / 3. 1フレーム分進む / 4. 生成されてから何秒たったか / 5. 画面外に出たかどうか（現在位置から判定できる） / 6. 敵に当たる
-
-<details><summary>答え</summary>
-
-- フィールド: 1（速さ）、2（攻撃力）、4（経過時間）— 保存しておかないと後から分からない値
-- メソッド: 3（進む）、6（当たる）— 位置・経過時間の更新や相手への `TakeDamage` 呼び出しなど状態を変える処理
-- 式形式のプロパティ: 5（画面外かどうか）— 現在位置から読まれるたびに計算できる値
-
-演習8の `Cooldown` の設計でも同じ基準を使います。
-</details>
 
 ---
 

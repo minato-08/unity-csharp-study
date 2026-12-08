@@ -30,7 +30,6 @@
   - [演習8の動作仕様](#演習8の動作仕様)
   - [演習9の動作仕様](#演習9の動作仕様)
 - [9. よくあるエラー](#9-よくあるエラー)
-- [10. 確認クイズ](#10-確認クイズ)
 - [まとめ](#まとめ)
 
 ## この章のゴール
@@ -143,7 +142,13 @@ Slime s = new Slime();
 s.Hp = 99;                          // CS0272: クラスの外からは set 不可
 ```
 
-> **練習（第1節）**: `Practice.cs` の練習1（継承の基本・`: base(...)`・`protected`）を解き、`dotnet run -- p1` で確認してください。
+### 練習1（`Practice.cs`）
+
+`Practice.cs` の練習1（継承の基本・`: base(...)`・`protected`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p1
+```
 
 ---
 
@@ -187,7 +192,13 @@ foreach (Enemy e in enemies)
 }
 ```
 
-> **練習（第2節）**: `Practice.cs` の練習2（基底クラス型の変数と `List<Enemy>`）を解き、`dotnet run -- p2` で確認してください。
+### 練習2（`Practice.cs`）
+
+`Practice.cs` の練習2（基底クラス型の変数と `List<Enemy>`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p2
+```
 
 ---
 
@@ -262,7 +273,13 @@ Console.WriteLine(e.AttackPower);   // 5（コンパイル時の型 Enemy 側）
 
 基底を明示しないクラスは暗黙に **`System.Object`**（**`object`**）を継承し、値型も `System.ValueType` 経由で `object` 階層に属します。`object` の `public virtual string ToString()` は `Console.WriteLine(enemy)`・`$"{enemy}"`・Unity の `Debug.Log(enemy)` の内部で呼ばれます。`public override string ToString() => Describe();` のように `override` すれば任意の書式で表示できます（第5章 `Vec2` と同じ仕組みです）。
 
-> **練習（第3節）**: `Practice.cs` の練習3（`virtual` / `override` / `base.`・`ToString()`・`new` 隠ぺいの確認）を解き、`dotnet run -- p3` で確認してください。
+### 練習3（`Practice.cs`）
+
+`Practice.cs` の練習3（`virtual` / `override` / `base.`・`ToString()`・`new` 隠ぺいの確認）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p3
+```
 
 ---
 
@@ -285,7 +302,13 @@ public class Sword : Weapon
 
 **抽象クラス**（`abstract class`）は `new Weapon()` と直接インスタンス化できません（CS0144）。**抽象メンバー**は暗黙に `virtual` で、非抽象の派生クラスでの `override` をコンパイル時に強制します（未実装は CS0534）。`virtual` が「任意の置き換え」であるのに対し、`abstract` は「必須の実装」であり、実装漏れをコンパイル時に検出できます（練習4の `PracticeWeapon`）。
 
-> **練習（第4節）**: `Practice.cs` の練習4（`abstract` クラスと抽象メンバーの実装）を解き、`dotnet run -- p4` で確認してください。
+### 練習4（`Practice.cs`）
+
+`Practice.cs` の練習4（`abstract` クラスと抽象メンバーの実装）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p4
+```
 
 ---
 
@@ -324,7 +347,13 @@ foreach (Enemy e in enemies)
 
 このように種類ごとの計算を `is` の連鎖で書くと、新しい敵を増やすたびに全箇所の分岐を足す必要があり、1箇所でも漏れるとエラーも警告も出ず `else` で誤計算されます。種類ごとの値や処理の切り替えは `virtual`/`override` を使って `total += e.AttackPower;` の1行で書くほうが安全です（演習4）。`is` は「ボス戦のときだけ専用 HP バーを出す」のように特定の1種類へ特別な UI・演出を行う場面に絞ります。
 
-> **練習（第5節）**: `Practice.cs` の練習5（`is` / `as` による実行時の型検査）を解き、`dotnet run -- p5` で確認してください。
+### 練習5（`Practice.cs`）
+
+`Practice.cs` の練習5（`is` / `as` による実行時の型検査）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p5
+```
 
 ---
 
@@ -379,7 +408,13 @@ foreach (IDamageable t in targets)
 | 適した関係 | 同じ種類（敵）の共通部分を集約し差分を変える場面 | 異なる種類に共通の能力（ダメージを受ける等）を持たせる場面 |
 | ゲームでの例 | `Enemy` と `Golem`・`Boss` | `IDamageable`、`IInteractable`、`ITickable` |
 
-> **練習（第6節）**: `Practice.cs` の練習6（インターフェースの実装と統一処理）を解き、`dotnet run -- p6` で確認してください。
+### 練習6（`Practice.cs`）
+
+`Practice.cs` の練習6（インターフェースの実装と統一処理）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p6
+```
 
 ---
 
@@ -425,7 +460,7 @@ public class FlyingEnemy : EnemyBase
 }
 ```
 
-`base.Start();` を呼び忘れると `hp = maxHp;` が走らず `hp` が `0` のまま始まります。また、`override` を省いて `void Start()` と書いた場合も警告 CS0114 が出て Unity は `FlyingEnemy` の `Start` しか呼ばないため、`EnemyBase.Start()` は実行されません。
+`base.Start();` を呼び忘れると `hp = maxHp;` が走らず `hp` が `0` のまま始まります。また、派生側で `maxHp = maxHp * 3;` のように基底側の初期化で使うフィールドを変更したい場合は、その変更の**あとに** `base.Start();` を呼びます（先に呼ぶと変更前の値が `hp` に入ります）。さらに、`override` を省いて `void Start()` と書いた場合も警告 CS0114 が出て Unity は `FlyingEnemy` の `Start` しか呼ばないため、`EnemyBase.Start()` は実行されません。
 
 ### 衝突相手に対するインターフェースの取得（TryGetComponent）
 
@@ -548,104 +583,6 @@ dotnet run          # 練習問題＋総合演習のすべて
 | `InvalidCastException`（実行時） | キャスト先と実行時の型が非互換 | `(Boss)e` で `e` が別型を指していました。事前に `is` で検査します |
 
 エラーが出ていないのに動作がおかしい場合は、①`base.TakeDamage(...)` や `base.Start()` の呼び忘れ、②警告 CS0114 の見落とし、③`is` 分岐での新敵の書き漏れ、④Unity のイベント関数名（`void update()` 等）のつづり間違いを確認します。
-
----
-
-## 10. 確認クイズ
-
-演習がすべて ✅ になったら、実行せずに答えを考えてから解答を開いてください（`Golem`・`Mimic` は `Types.cs` のクラスです）。
-
-**Q1.** 最後に何が表示されますか。
-
-```csharp
-Enemy[] party = { new Enemy("スライム", 30), new Golem(), new Mimic() };
-int total = 0;
-foreach (Enemy e in party)
-{
-    e.TakeDamage(9);
-    total += e.Hp;
-}
-Console.WriteLine(total);
-```
-
-<details><summary>答え</summary>
-
-`108` です。スライムは `30 - 9 = 21`、ゴーレムは `Golem.TakeDamage` の動的ディスパッチと `int` 除算 `9 / 2 = 4` で `60 - 4 = 56`、ミミックは未オーバーライドで `40 - 9 = 31` となり、`21 + 56 + 31 = 108` です。
-</details>
-
-**Q2.** 次のドラゴン1体だけが入った `List<Enemy>` を演習4の `TotalAttack` に渡すと、いくつが返るでしょうか。意図どおり 50 を返す修正方法も答えてください。
-
-```csharp
-public class Dragon : Enemy
-{
-    public Dragon() : base("ドラゴン", 300) { }
-    public int AttackPower => 50;
-}
-```
-
-<details><summary>答え</summary>
-
-`5` が返ります。`override` がないため隠ぺい（警告 CS0114）になり、`Enemy` 型変数 `e` 経由では `Enemy.AttackPower`（`5`）が選ばれるためです。`public override int AttackPower => 50;` に直すと実行時の型で `50` が返ります。
-</details>
-
-**Q3.**（第5章の復習）最後に何が表示されますか。`Boss` は演習3のクラスです。
-
-```csharp
-static void Promote(Enemy e)
-{
-    e = new Boss("魔王", 200);
-    e.TakeDamage(150);
-}
-
-Enemy s = new Enemy("スライム", 30);
-Promote(s);
-Console.WriteLine($"{s.Hp} {s.AttackPower}");
-```
-
-<details><summary>答え</summary>
-
-`30 5` です。`e = new Boss(...)` で書き換わるのは仮引数 `e` だけで呼び出し元の `s` はスライム（`Enemy`）を指したままのため、`e.TakeDamage(150)` も新しいボスにしか影響しません（第5章 第3節）。
-</details>
-
-**Q4.** 爆弾の爆発で、敵・木箱・プレイヤーすべてにダメージを与えたいとします。共通の基底クラス `Damageable` を継承させる方法と、インターフェース `IDamageable` を実装させる方法では、どちらが適しているでしょうか。理由も答えてください。
-
-<details><summary>答え</summary>
-
-インターフェース `IDamageable` の実装が適しています。①敵・木箱・プレイヤーは同じ種類ではなく「ダメージを受けられる」能力だけが共通、②単一継承のため既に `MonoBehaviour` や敵の基底を継承していると追加継承できない、③耐久回数や無敵時間など内部実装が大きく異なるため契約だけの共有が適しているためです（第6節）。
-</details>
-
-**Q5.** 敵ごとのスコアを返す次のコードについて、設計上の問題点と書き直し方を答えてください。
-
-```csharp
-public static int ScoreOf(Enemy e)
-{
-    if (e is Golem) return 300;
-    if (e is Mimic) return 500;
-    return 100;
-}
-```
-
-<details><summary>答え</summary>
-
-新しい敵を増やすたびに `if` 分岐を足す必要があり、足し忘れてもエラーや警告にならず既定値 100 になる点が問題です。`Enemy` に `public virtual int Score => 100;` を定義して派生クラスで `override` し、呼び出し側で `e.Score` を直接読む形にします（第5節）。
-</details>
-
-**Q6.**（Unity）第7節の `EnemyBase` を継承して次のクラスを書いたとき、ゲーム開始時に何が起きますか。修正方法も答えてください。
-
-```csharp
-public class TankEnemy : EnemyBase
-{
-    protected override void Start()
-    {
-        maxHp = maxHp * 3;   // 体力の多い敵にする
-    }
-}
-```
-
-<details><summary>答え</summary>
-
-`hp` が `0` のまま始まり、出現直後に倒れた扱いになるか1発で倒れます。Unity が呼ぶのは `TankEnemy.Start` だけで `base.Start();` を呼んでいないため、`EnemyBase.Start` の `hp = maxHp;` が実行されないからです。`maxHp = maxHp * 3;` の**あとに** `base.Start();` を呼びます（先に呼ぶと 3 倍前の値が `hp` に入ります）。
-</details>
 
 ---
 

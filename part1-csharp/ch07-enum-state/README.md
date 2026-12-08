@@ -33,7 +33,6 @@
   - [演習7 で作るものが、ゲームの中でどう動くか](#演習7-で作るものがゲームの中でどう動くか)
   - [演習8 で作るものが、ゲームの中でどう動くか](#演習8-で作るものがゲームの中でどう動くか)
 - [8. よくあるエラー](#8-よくあるエラー)
-- [9. 確認クイズ](#9-確認クイズ)
 - [まとめ](#まとめ)
 
 ## この章のゴール
@@ -128,7 +127,13 @@ public enum ItemRarity
 
 `0` に対応するメンバーがないと未初期化フィールドが未定義値になるため、.NET の設計ガイドラインでも整数値 `0` に既定の状態（`None` 等）を置くことが推奨されています。ゲーム開発では先頭（`0`）を初期状態にしたいメンバー（`EnemyState.Idle` 等）にしておくと初期化漏れを防げます。先頭と異なる初期状態にしたい場合はコンストラクタで明示的に代入します（演習6の `Door`）。
 
-> **練習（第1節）**: `Practice.cs` の練習1（`enum` の宣言・比較・整数値・既定値 `0`）を解き、`dotnet run -- p1` で確認してください。
+### 練習1（`Practice.cs`）
+
+`Practice.cs` の練習1（`enum` の宣言・比較・整数値・既定値 `0`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p1
+```
 
 ---
 
@@ -165,7 +170,13 @@ EnemyState s3 = (EnemyState)99;   // 未定義値でもコンパイル・実行�
 
 同じ型の `enum` 同士は `<` や `>=` で基底型の整数値を比較できます（例: `EnemyState.Idle < EnemyState.Dead` は `0 < 3` で `true`）。大小比較は `ItemRarity` のように並び順自体に順序の意味がある型（`item.Rarity >= ItemRarity.Rare`）に限って使います。`EnemyState` のような行動状態に `state > EnemyState.Chase` と書くと意図が読み取りにくいうえ、並びを変えただけで判定結果が崩れます。
 
-> **練習（第2節）**: `Practice.cs` の練習2（キャスト・`Enum.IsDefined`・`ToString`・大小比較）を解き、`dotnet run -- p2` で確認してください。
+### 練習2（`Practice.cs`）
+
+`Practice.cs` の練習2（キャスト・`Enum.IsDefined`・`ToString`・大小比較）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p2
+```
 
 ---
 
@@ -219,7 +230,13 @@ float speed = state switch
 
 CS8509 はメンバー追加時の対応漏れ検知に役立ちます。`Stunned` を追加した際、`_ =>` のない `switch` 式では CS8509 が出るため変更箇所に気づけますが、`_ =>` がある `switch` 式では `Stunned` も `_` に吸収されるため、`_` の結果が新状態にも適切かを自分で点検する必要があります。
 
-> **練習（第3節）**: `Practice.cs` の練習3（`switch` 文と `switch` 式による `enum` の分岐）を解き、`dotnet run -- p3` で確認してください。
+### 練習3（`Practice.cs`）
+
+`Practice.cs` の練習3（`switch` 文と `switch` 式による `enum` の分岐）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p3
+```
 
 ---
 
@@ -312,7 +329,13 @@ public class Player
 - **ガード条件**: `if (damage <= 0 || State != PlayerState.Normal)` が、`Invincible`・`Dead` 時のダメージ無効に対応します
 - **`ChangeState` への集約と経過時間管理**: 遷移のたびに必ず行う処理（経過時間のリセット、効果音再生、表示の初期化など）を1メソッドへ集約します。各所で `State = ...;` と直接代入すると、`timeInState = 0f;` の書き忘れにより `Normal` で 5 秒過ごした直後に無敵へ入った瞬間 `timeInState >= 2f` が即座に成り立ち、無敵が一瞬で終わってしまいます。なお、第6章の演習9では経過時間の端数を持ち越しましたが、状態遷移を伴う時間管理では上の `ChangeState` のように端数を持ち越さず `0f` へ戻す設計も一般的であり、どちらにするかは仕様に従います
 
-> **練習（第4節）**: `Practice.cs` の練習4（`ChangeState` による状態遷移の一元化と経過時間管理）を解き、`dotnet run -- p4` で確認してください。
+### 練習4（`Practice.cs`）
+
+`Practice.cs` の練習4（`ChangeState` による状態遷移の一元化と経過時間管理）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p4
+```
 
 ---
 
@@ -340,7 +363,13 @@ weakness &= ~Element.Fire;                           // 反転 AND で解除
 
 C 言語の `#define` ビットマスクを型安全な `enum` で表現したもので、Unity では `RigidbodyConstraints2D` がこの形式です。章末の総合演習では使用せず、Unity API を読めるレベルを確認するにとどめます。
 
-> **練習（第5節）**: `Practice.cs` の練習5（`[Flags]` 属性とビットフラグの基本操作）を解き、`dotnet run -- p5` で確認してください。
+### 練習5（`Practice.cs`）
+
+`Practice.cs` の練習5（`[Flags]` 属性とビットフラグの基本操作）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p5
+```
 
 ---
 
@@ -587,114 +616,6 @@ dotnet run         # 練習問題と総合演習のすべて
 - 独立した `if` を並べたため、1 回の `Tick` や `Update` で状態が 2 回以上切り替わっている
 - Unity の Inspector 用 `enum` の途中にメンバーを挿入し、保存済み整数値とずれている（第6節）
 - `enum` フィールドを未初期化のままにし、仕様と異なる先頭メンバー（`0`）になっている（第1節）
-
----
-
-## 9. 確認クイズ
-
-演習がすべて ✅ になったら、実行せずに頭の中で答えを考えてから解答を開いてください。
-
-**Q1.** 次のコードで `distance` が 1 フレーム目に `1`、2 フレーム目に `5`、3 フレーム目に `20` だったとき、各フレーム終了時の `isChasing`・`isAttacking` の値と距離 `20` での画面上の挙動を答えてください。
-
-```csharp
-bool isChasing, isAttacking;
-
-void Update()
-{
-    float distance = /* プレイヤーまでの距離 */;
-    if (distance <= 8f)   { isChasing = true; }
-    if (distance <= 1.5f) { isAttacking = true; isChasing = false; }
-    if (distance > 8f)    { isChasing = false; }
-}
-```
-
-<details><summary>答え</summary>
-
-| `distance` | `isChasing` | `isAttacking` | 理由 |
-|---|---|---|---|
-| 1 | `false` | `true` | 1 つ目の `if` で `isChasing = true` の後、2 つ目の `if` で `isAttacking = true`、`isChasing = false` |
-| 5 | `true` | `true` | 1 つ目の `if` で `isChasing = true`。`isAttacking` は前フレームの `true` が残る |
-| 20 | `false` | `true` | 3 つ目の `if` で `isChasing = false` になるが、`isAttacking` を戻す処理がない |
-
-距離 `5` では追跡と攻撃が両方 `true` になり、距離 `20` でも `isAttacking` が `true` のまま残るため遠くのプレイヤーへ攻撃し続けます。`EnemyState state;` の1フィールドへ置き換えれば解消します（第4節）。
-</details>
-
-**Q2.**（Unity）最初 `EnemyState` は `{ Idle, Chase, Attack, Dead }` で、シーンには Inspector で `startState` を `Idle` にした敵A と `Attack` にした敵B があり、別スクリプトに未初期化の `EnemyState state;` があります。先頭へ `Stunned` を挿入して `{ Stunned, Idle, Chase, Attack, Dead }` と変えたとき、ゲーム開始時のそれぞれの値と修正方法を答えてください。
-
-<details><summary>答え</summary>
-
-| 値 | 変更前 | 変更後 | 理由 |
-|---|---|---|---|
-| 敵A の `startState` | `Idle`（`0`） | `Stunned` | シーンに保存された `0` が `Stunned` に対応するため（第6節） |
-| 敵B の `startState` | `Attack`（`2`） | `Chase` | シーンに保存された `2` が `Chase` に対応するため |
-| `EnemyState state;` | `Idle` | `Stunned` | 未初期化フィールドの既定値 `0` が `Stunned` になったため（第1節） |
-
-`Stunned` は末尾へ追記するか、全メンバーに整数値を明示して既存番号を固定します。
-</details>
-
-**Q3.**（第6章の復習）次のコードの出力を答えてください（`EnemyState` は `Types.cs` の定義）。
-
-```csharp
-public class StateEnemy
-{
-    public EnemyState State { get; protected set; }
-    public virtual string Label() { return State.ToString(); }
-}
-public class Ninja : StateEnemy
-{
-    public string Label() { return "？？？"; }
-}
-StateEnemy a = new Ninja();
-Ninja b = new Ninja();
-Console.WriteLine($"{a.Label()} {b.Label()}");
-```
-
-<details><summary>答え</summary>
-
-`Idle ？？？` と表示されます。`State` は未初期化のため既定値 `0` の `Idle` になり（第1節）、`Ninja.Label` に `override` がないため隠ぺい（警告 CS0114）となって変数の型で呼び分けられます（第6章 第3節）。`StateEnemy` 型の `a` では `"Idle"`、`Ninja` 型の `b` では `"？？？"` が返ります。実行時の型で呼び分けるには `public override string Label()` に直します。
-</details>
-
-**Q4.** `EnemyState` の末尾に `Stunned` を追加しました。次の (A)〜(C) のうち新しく警告が出るものはどれですか。警告が出ないものは `Stunned` を渡したときどう動きますか。
-
-```csharp
-// (A)
-switch (state)
-{
-    case EnemyState.Idle: Wander(); break;
-    case EnemyState.Chase: MoveToPlayer(); break;
-    case EnemyState.Attack: Swing(); break;
-    case EnemyState.Dead: break;
-}
-// (B)
-float speed = state switch { EnemyState.Chase => 3.5f, EnemyState.Attack => 0.5f, _ => 0f };
-// (C)
-string icon = state switch { EnemyState.Idle => "…", EnemyState.Chase => "！", EnemyState.Attack => "⚔", EnemyState.Dead => "×", _ => "?" };
-```
-
-<details><summary>答え</summary>
-
-3つとも新しい警告は出ません。(A) は `switch` 文のため警告が出ず `Stunned` では何もしません。(B) と (C) は `_` に一致してそれぞれ `0f`・`"?"` になります。`_ =>` があると新メンバーも吸収されて CS8509 が出ないため、メンバー追加時には関連する `switch` の `_` の結果が適切かを点検する必要があります。
-</details>
-
-**Q5.** `Off` 3 秒・`Warning` 1 秒・`On` 2.5 秒の仕様の罠を次のように書いたとき、実際の `On` は何秒続きますか。また、どう修正すべきですか。
-
-```csharp
-void Update()
-{
-    timer += Time.deltaTime;
-    switch (state)
-    {
-        case TrapState.Off:     if (timer >= 3f)   { state = TrapState.Warning; timer = 0f; } break;
-        case TrapState.Warning: if (timer >= 1f)   { state = TrapState.On; } break;
-        case TrapState.On:      if (timer >= 2.5f) { state = TrapState.Off; timer = 0f; } break;
-    }
-}
-```
-
-<details><summary>答え</summary>
-
-`On` は約 1.5 秒しか続きません。`Warning` → `On` で `timer = 0f;` を書き忘れているため、`On` 開始時点で `timer` が 1 秒のままになり、2.5 - 1 = 1.5 秒で `Off` へ戻ります。`ChangeState(TrapState next)` に `state = next; timer = 0f;` を集約し、全遷移を経由させれば書き忘れを防げます（第4節）。
-</details>
 
 ---
 

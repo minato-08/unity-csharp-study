@@ -29,7 +29,7 @@ if (args.Length == 0)
     Console.WriteLine($"合計: {passed} / {total}");
     if (passed == total)
     {
-        Console.WriteLine("全問正解です。README 末尾の「確認クイズ」を解いたら第2章へ進んでください。");
+        Console.WriteLine("全問正解です。第1章は完了です。第2章へ進んでください。");
     }
     return;
 }
@@ -181,7 +181,7 @@ void RunP3()
 
 void RunP4()
 {
-    Check("練習4-1 FormatNameTag(\"Minato\", 3)", () => Practice.FormatNameTag("Minato", 3), "Minato Lv.3");
+    Check("練習4-1 FormatNameTag(\"Player\", 3)", () => Practice.FormatNameTag("Player", 3), "Player Lv.3");
     Check("練習4-1 FormatNameTag(\"Slime\", 12)", () => Practice.FormatNameTag("Slime", 12), "Slime Lv.12");
     Check("練習4-2 FormatScore(150)", () => Practice.FormatScore(150), "SCORE: 000150");
     Check("練習4-2 FormatScore(0)", () => Practice.FormatScore(0), "SCORE: 000000");
@@ -283,7 +283,7 @@ void RunEx8()
 
 void RunEx9()
 {
-    Check("演習9 HudStatus(\"Minato\", 50, 100, 125)", () => Exercises.HudStatus("Minato", 50, 100, 125), "Minato HP:50/100 (50.0%) [02:05]");
+    Check("演習9 HudStatus(\"Player\", 50, 100, 125)", () => Exercises.HudStatus("Player", 50, 100, 125), "Player HP:50/100 (50.0%) [02:05]");
     Check("演習9 HudStatus(\"Hero\", 1, 3, 5)", () => Exercises.HudStatus("Hero", 1, 3, 5), "Hero HP:1/3 (33.3%) [00:05]");
     Check("演習9 HudStatus(\"Boss\", 100, 100, 600)", () => Exercises.HudStatus("Boss", 100, 100, 600), "Boss HP:100/100 (100.0%) [10:00]");
 }
