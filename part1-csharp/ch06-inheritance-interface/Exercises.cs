@@ -30,28 +30,28 @@ public static class Exercises
     //   Golem g = new Golem();
     //   g.TakeDamage(15);
     //   → g.Hp はいくつですか
-    public const int Ex1a = 53; // TODO
+    public const int Ex1a = 0; // TODO
 
     // (b)
     //   Enemy e = new Golem();
     //   e.TakeDamage(15);
     //   → e.Hp はいくつですか
-    public const int Ex1b = 53; // TODO
+    public const int Ex1b = 0; // TODO
 
     // (c)
     //   Enemy m = new Mimic();
     //   → m.Describe() は何を返しますか
-    public const string Ex1c = "宝箱"; // TODO
+    public const string Ex1c = ""; // TODO
 
     // (d)
     //   Enemy x = new Ghost();
     //   → x.Describe() は何を返しますか
-    public const string Ex1d = "ゴースト HP 20/20"; // TODO
+    public const string Ex1d = ""; // TODO
 
     // (e)
     //   Ghost y = new Ghost();
     //   → y.Describe() は何を返しますか
-    public const string Ex1e = "（何も見えない）"; // TODO
+    public const string Ex1e = ""; // TODO
 
     // (f)（第5章の復習）
     //   static void Swap(Enemy e) { e = new Mimic(); }
@@ -59,7 +59,7 @@ public static class Exercises
     //   Enemy s = new Golem();
     //   Swap(s);
     //   → s.Describe() は何を返しますか
-    public const string Ex1f = "ゴーレム HP 60/60"; // TODO
+    public const string Ex1f = ""; // TODO
 
     // (g)
     //   List<Enemy> list = new List<Enemy> { new Golem(), new Mimic(), new Ghost() };
@@ -68,7 +68,7 @@ public static class Exercises
     //       e.TakeDamage(10);
     //   }
     //   → 3体の Hp の合計はいくつですか
-    public const int Ex1g = 55 + 30 + 10; // TODO
+    public const int Ex1g = 0; // TODO
 
     // ===== 演習5: 敵全体の攻撃力の合計（ポリモーフィズム） =====
     // enemies の中で、倒れていない敵の AttackPower を合計して返します。
@@ -78,24 +78,7 @@ public static class Exercises
     //     [] → 0    null → 0
     public static int TotalAttack(List<Enemy> enemies)
     {
-        if (enemies == null)
-        {
-            return 0;
-        }
-
-        int totalAttack = 0;
-
-        foreach (Enemy e in enemies)
-        {
-            if (e == null || e.IsDead)
-            {
-                continue;
-            }
-
-            totalAttack += e.AttackPower;
-        }
-
-        return totalAttack;
+        return 0; // TODO
     }
 
     // ===== 演習7: 範囲攻撃（インターフェースの型で List を扱う） =====
@@ -110,26 +93,7 @@ public static class Exercises
     // HitAll の中で木箱だけを別に扱う必要はありません。Crate が未完成だと木箱の結果が正しくならないので、演習6を先に解いてください。
     public static int HitAll(List<IDamageable> targets, int damage)
     {
-        if (targets == null)
-        {
-            return 0;
-        }
-
-        int killCount = 0;
-        foreach (IDamageable t in targets)
-        {
-            if (t == null || t.IsDead)
-            {
-                continue;
-            }
-
-            t.TakeDamage(damage);
-            if (t.IsDead)
-            {
-                killCount++;
-            }
-        }
-        return killCount;
+        return 0; // TODO
     }
 }
 
@@ -139,7 +103,7 @@ public static class Exercises
 // 例: new Bat() → Name は "コウモリ"、MaxHp は 12、Hp は 12。TakeDamage(5) のあと Hp は 7
 public class Bat : Enemy
 {
-    public Bat() : base("コウモリ", 12) // TODO: base に渡す引数を書き換えてください
+    public Bat() : base("", 0) // TODO: base に渡す引数を書き換えてください
     {
     }
 }
@@ -162,16 +126,7 @@ public class ArmoredEnemy : Enemy
 
     public override void TakeDamage(int damage)
     {
-        if (damage <= 0)
-        {
-            return;
-        }
-        int reducedDamage = damage - Armor;
-        if (reducedDamage < 1)
-        {
-            reducedDamage = 1;
-        }
-        base.TakeDamage(reducedDamage);
+        // TODO
     }
 }
 
@@ -187,8 +142,8 @@ public class Boss : Enemy
     {
     }
 
-    public bool IsEnraged => 2*Hp <= MaxHp;
-    public override int AttackPower => IsEnraged ? 40 : 20; // TODO
+    public bool IsEnraged => false; // TODO
+    public override int AttackPower => 0; // TODO
 }
 
 // ===== 演習6: 壊せる木箱（インターフェースを実装する） =====
@@ -205,23 +160,15 @@ public class Crate : IDamageable
 
     public Crate(int durability)
     {
-        Durability = durability;
+        // TODO
     }
 
     public void TakeDamage(int damage)
     {
-        if (damage <= 0)
-        {
-            return;
-        }
-        Durability--;
-        if (Durability < 0)
-        {
-            Durability = 0;
-        }
+        // TODO
     }
 
-    public bool IsDead => Durability <= 0; // TODO
+    public bool IsDead => false; // TODO
 }
 
 // ===== 演習8: 盾を持った敵（初期状態を自分で決める） =====
@@ -237,22 +184,12 @@ public class ShieldEnemy : Enemy
 
     public ShieldEnemy(string name, int maxHp) : base(name, maxHp)
     {
-        HasShield = true;
+        // TODO
     }
 
     public override void TakeDamage(int damage)
     {
-        if (damage <= 0)
-        {
-            return;
-        }
-        if (HasShield)
-        {
-            HasShield = false;
-            return;
-        }
-        base.TakeDamage(damage);
-        
+        // TODO
     }
 }
 
@@ -270,35 +207,19 @@ public class ShieldEnemy : Enemy
 // 必要なフィールドは、自分でこのクラスに足してください。
 public class Troll : Enemy, ITickable
 {
-    private float ElapsedTime;
+    // TODO: ここにフィールドを書く
+
     public Troll() : base("トロール", 40)
     {
     }
 
     public override void TakeDamage(int damage)
     {
-        if (damage <= 0)
-        {
-            return;
-        }
-        ElapsedTime = 0;
-        base.TakeDamage(damage);
+        // TODO
     }
 
     public void Tick(float deltaTime)
     {
-        if (IsDead)
-        {
-            return;
-        }
-
-        ElapsedTime += deltaTime;
-        int healAmount = (int)ElapsedTime;
-        Hp += healAmount;
-        if (Hp > MaxHp)
-        {
-            Hp = MaxHp;
-        }
-        ElapsedTime -= healAmount;
+        // TODO
     }
 }

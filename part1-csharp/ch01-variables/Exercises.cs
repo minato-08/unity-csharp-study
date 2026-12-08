@@ -14,7 +14,7 @@ public static class Exercises
     // 例: AddScore(100, 50) → 150
     public static int AddScore(int currentScore, int points)
     {
-        return currentScore + points; // TODO
+        return 0; // TODO
     }
 
     // ===== 演習2: ダメージ計算 =====
@@ -23,7 +23,7 @@ public static class Exercises
     // 例: CalcDamage(30, 12) → 18
     public static int CalcDamage(int attack, int defense)
     {
-        return attack - defense; // TODO
+        return 0; // TODO
     }
 
     // ===== 演習3: HP をダメージの分だけ減らす =====
@@ -33,7 +33,7 @@ public static class Exercises
     // 例: TakeDamage(100, 30) → 70
     public static int TakeDamage(int hp, int damage)
     {
-        hp -= damage;
+        // TODO: ここで hp を減らしてください
 
         return hp;
     }
@@ -44,9 +44,7 @@ public static class Exercises
     // 注意: int ÷ int の計算では小数部分が切り捨てられます。README の「整数どうしの割り算」を読んでください。
     public static float HpRatio(int currentHp, int maxHp)
     {
-        float ratio = (float)currentHp / maxHp;
-
-        return ratio; // TODO
+        return 0f; // TODO
     }
 
     // ===== 演習5: 秒を分と秒に分ける =====
@@ -54,8 +52,7 @@ public static class Exercises
     // 例: Minutes(125) → 2
     public static int Minutes(int totalSeconds)
     {
-        int minutes = totalSeconds / 60;
-        return minutes; // TODO
+        return 0; // TODO
     }
 
     // 合計秒数 totalSeconds から、分を除いた残りの秒数を返します。
@@ -63,8 +60,7 @@ public static class Exercises
     // ヒント: 割り算の余りを求める演算子があります。
     public static int Seconds(int totalSeconds)
     {
-        int seconds = totalSeconds % 60;
-        return seconds; // TODO
+        return 0; // TODO
     }
 
     // ===== 演習6: タイマーの表示文字列 =====
@@ -74,10 +70,7 @@ public static class Exercises
     // ヒント: README の「文字列補間」と「書式指定」を読んでください。
     public static string TimerText(int totalSeconds)
     {
-        int minutes = Minutes(totalSeconds);
-        int seconds = Seconds(totalSeconds);
-
-        return $"{minutes:00}:{seconds:00}"; // TODO
+        return ""; // TODO
     }
 
     // ===== 演習7: 名前とレベルの表示 =====
@@ -85,7 +78,7 @@ public static class Exercises
     // 例: NameTag("Minato", 3) → "Minato Lv.3"
     public static string NameTag(string name, int level)
     {
-        return $"{name} Lv.{level}"; // TODO
+        return ""; // TODO
     }
 
     // ===== 演習8: 生きているかどうか =====
@@ -94,7 +87,7 @@ public static class Exercises
     // 例: IsAlive(10) → true, IsAlive(0) → false
     public static bool IsAlive(int hp)
     {
-        return hp > 0; // TODO
+        return false; // TODO
     }
 
     // ===== 演習9: 1フレーム分の移動 =====
@@ -103,6 +96,6 @@ public static class Exercises
     // 例: MoveX(0f, 5f, 0.5f) → 2.5f
     public static float MoveX(float x, float speed, float deltaTime)
     {
-        return x + speed * deltaTime; // TODO
+        return 0f; // TODO
     }
 }

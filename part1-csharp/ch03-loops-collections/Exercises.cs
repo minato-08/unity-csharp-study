@@ -10,7 +10,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Net.Http;
 
 public static class Exercises
 {
@@ -20,12 +19,7 @@ public static class Exercises
     //     Sum(new int[] { })           → 0
     public static int Sum(int[] scores)
     {
-        int sum = 0;
-        foreach (int score in scores)
-        {
-            sum += score;
-        }
-        return sum;
+        return 0; // TODO
     }
 
     // ===== 演習2: 生き残っている敵の数 =====
@@ -33,15 +27,7 @@ public static class Exercises
     // 例: CountAlive(new int[] { 10, 0, 5, -3 }) → 2
     public static int CountAlive(int[] hps)
     {
-        int count = 0;
-        foreach (int hp in hps)
-        {
-            if (hp > 0)
-            {
-                count++;
-            }
-        }
-        return count;
+        return 0; // TODO
     }
 
     // ===== 演習3: 最大ダメージ =====
@@ -52,15 +38,7 @@ public static class Exercises
     // ヒント: これまでの最大値を覚えておく変数を1つ作ります。その変数の最初の値を何にすればよいかを考えてください。
     public static int MaxDamage(int[] damages)
     {
-        int maxDamage = damages[0];
-        foreach (int damage in damages)
-        {
-            if (damage > maxDamage)
-            {
-                maxDamage = damage;
-            }
-        }
-        return maxDamage;
+        return 0; // TODO
     }
 
     // ===== 演習4: アイテムを探す =====
@@ -70,14 +48,7 @@ public static class Exercises
     //     IndexOf(new string[] { "剣", "盾", "薬" }, "弓") → -1
     public static int IndexOf(string[] items, string target)
     {
-        for (int i = 0; i < items.Length; i++)
-        {
-            if (items[i] == target)
-            {
-                return i;
-            }
-        }
-        return -1;
+        return -1; // TODO
     }
 
     // ===== 演習5: 全体攻撃 =====
@@ -87,14 +58,7 @@ public static class Exercises
     // 例: DamageAll(new int[] { 50, 10, 30 }, 20) → { 30, 0, 10 }
     public static int[] DamageAll(int[] hps, int damage)
     {
-        int len = hps.Length;
-        int[] damagedHps = new int[len];
-        for (int i = 0; i < len; i++)
-        {
-            int tmp = hps[i] - damage;
-            damagedHps[i] = tmp > 0 ? tmp : 0;
-        }
-        return damagedHps;
+        return new int[0]; // TODO
     }
 
     // ===== 演習6: 倒した敵を取り除く =====
@@ -103,15 +67,7 @@ public static class Exercises
     // 例: AliveOnly([30, 0, 15, -5, 8]) → [30, 15, 8]
     public static List<int> AliveOnly(List<int> hps)
     {
-        List<int> aliveHps = new List<int>();
-        foreach (int hp in hps)
-        {
-            if (hp > 0)
-            {
-                aliveHps.Add(hp);
-            }
-        }
-        return aliveHps;
+        return new List<int>(); // TODO
     }
 
     // ===== 演習7: お会計 =====
@@ -123,15 +79,7 @@ public static class Exercises
     //     TotalPrice(prices, new string[] { "薬", "謎の石" })     → 50
     public static int TotalPrice(Dictionary<string, int> prices, string[] cart)
     {
-        int totalPrice = 0;
-        foreach (string itemName in cart)
-        {
-            if (prices.TryGetValue(itemName, out int price))
-            {
-                totalPrice += price;
-            }
-        }
-        return totalPrice;
+        return 0; // TODO
     }
 
     // ===== 演習8: 最大コンボ数（自分で規則をコードにする練習） =====
@@ -142,24 +90,7 @@ public static class Exercises
     // ヒント: 「今のコンボ数」と「これまでの最大コンボ数」の2つの値を覚えておきます。
     public static int LongestCombo(bool[] hits)
     {
-        int currentCombo = 0, maxCombo = 0;
-        foreach (bool isHit in hits)
-        {
-            if (isHit)
-            {
-                currentCombo++;
-            }
-            else
-            {
-                currentCombo = 0;
-            }
-
-            if (currentCombo > maxCombo)
-            {
-                maxCombo = currentCombo;
-            }
-        }
-        return maxCombo;
+        return 0; // TODO
     }
 
     // ===== 演習9: 一番近い敵を狙う（自分で規則をコードにする練習） =====
@@ -172,17 +103,6 @@ public static class Exercises
     //     NearestAlive(new float[] { 5f }, new int[] { 0 })                → -1
     public static int NearestAlive(float[] distances, int[] hps)
     {
-        int len = distances.Length;
-        float nearestAlive = float.PositiveInfinity;
-        int nearestAliveIndex = -1;
-        for (int i = 0; i < len; i++)
-        {
-            if (hps[i] > 0 && distances[i] < nearestAlive)
-            {
-                nearestAlive = distances[i];
-                nearestAliveIndex = i;
-            }
-        }
-        return nearestAliveIndex;
+        return -1; // TODO
     }
 }
