@@ -12,8 +12,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Reflection.Metadata.Ecma335;
-using System.Runtime.CompilerServices;
 
 public static class Exercises
 {
@@ -35,20 +33,7 @@ public static class Exercises
     //     null → 0
     public static int CountAlive(List<Enemy> enemies)
     {
-        if (enemies == null)
-        {
-            return 0;
-        }
-
-        int cnt = 0;
-        foreach (Enemy e in enemies)
-        {
-            if (e != null && !e.IsDead)
-            {
-                cnt++;
-            }
-        }
-        return cnt;
+        return 0; // TODO
     }
 
     // ===== 演習3（★☆☆）: Transform2D の位置を (dx, dy) だけ移動させる =====
@@ -69,23 +54,7 @@ public static class Exercises
     // 例: [スライム, null, ゴブリン1, ゴブリン2] で "ゴブリン" → ゴブリン1 の参照    "ボス" → null
     public static Enemy FindByName(List<Enemy> enemies, string name)
     {
-        if (enemies == null)
-        {
-            return null;
-        }
-
-        foreach (Enemy e in enemies)
-        {
-            if (e == null)
-            {
-                continue;
-            }
-            if (e.Name == name)
-            {
-                return e;
-            }
-        }
-        return null;
+        return null; // TODO
     }
 
     // ===== 演習5（★★☆）: ロックオン中の敵に当たったときだけダメージを与える =====
@@ -138,14 +107,12 @@ public class Turret
     // コンストラクタがないため、new Turret() で作った直後の Target は null です。
     public Enemy Target { get; private set; }
 
-    private static bool CanAim(Enemy e) => e != null && !e.IsDead;
-
     // 狙う敵として enemy を設定します。
     // enemy が null のとき、または enemy が倒れている（IsDead が true の）ときは、Target を null にします。
     // 生きている敵であれば Target = enemy; で参照を保持します。
     public void SetTarget(Enemy enemy)
     {
-        Target = CanAim(enemy) ? enemy : null;
+        // TODO
     }
 
     // 狙っている敵がいて、その敵が倒れていなければ true を返します。
@@ -161,24 +128,7 @@ public class Turret
     // 4. 攻撃できたので true を返します
     public bool Fire(int damage)
     {
-        if (damage <= 0)
-        {
-            return false;
-        }
-        if (!HasTarget)
-        {
-            Target = null;
-            return false;
-        }
-        
-        Target.TakeDamage(damage);
-
-        if (Target.IsDead)
-        {
-            Target = null;
-        }
-
-        return true;
+        return false; // TODO
     }
 }
 

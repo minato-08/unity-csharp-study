@@ -27,24 +27,7 @@ public static class Exercises
     //     [] → 0    null → 0
     public static int TotalAttack(List<Enemy> enemies)
     {
-        if (enemies == null)
-        {
-            return 0;
-        }
-
-        int totalAttack = 0;
-
-        foreach (Enemy e in enemies)
-        {
-            if (e == null || e.IsDead)
-            {
-                continue;
-            }
-
-            totalAttack += e.AttackPower;
-        }
-
-        return totalAttack;
+        return 0; // TODO
     }
 
     // ===== 演習5（★★☆）: 怒り状態のボスを数える（is 宣言パターン＋null ガード） =====
@@ -69,26 +52,7 @@ public static class Exercises
     // 演習6（Crate）を先に解いてから取り組んでください。
     public static int HitAll(List<IDamageable> targets, int damage)
     {
-        if (targets == null)
-        {
-            return 0;
-        }
-
-        int killCount = 0;
-        foreach (IDamageable t in targets)
-        {
-            if (t == null || t.IsDead)
-            {
-                continue;
-            }
-
-            t.TakeDamage(damage);
-            if (t.IsDead)
-            {
-                killCount++;
-            }
-        }
-        return killCount;
+        return 0; // TODO
     }
 }
 
@@ -98,7 +62,7 @@ public static class Exercises
 // 例: new Bat() → Name は "コウモリ"、MaxHp は 12、Hp は 12。TakeDamage(5) のあと Hp は 7
 public class Bat : Enemy
 {
-    public Bat() : base("コウモリ", 12) // TODO: base に渡す引数を書き換えてください
+    public Bat() : base("", 0) // TODO: base に渡す引数を書き換えてください
     {
     }
 }
@@ -121,16 +85,7 @@ public class ArmoredEnemy : Enemy
 
     public override void TakeDamage(int damage)
     {
-        if (damage <= 0)
-        {
-            return;
-        }
-        int reducedDamage = damage - Armor;
-        if (reducedDamage < 1)
-        {
-            reducedDamage = 1;
-        }
-        base.TakeDamage(reducedDamage);
+        // TODO
     }
 }
 
@@ -146,8 +101,8 @@ public class Boss : Enemy
     {
     }
 
-    public bool IsEnraged => 2*Hp <= MaxHp;
-    public override int AttackPower => IsEnraged ? 40 : 20; // TODO
+    public bool IsEnraged => false; // TODO
+    public override int AttackPower => 0; // TODO
 }
 
 // ===== 演習6（★★☆）: 壊せる木箱（インターフェースの実装） =====
@@ -164,23 +119,15 @@ public class Crate : IDamageable
 
     public Crate(int durability)
     {
-        Durability = durability;
+        // TODO
     }
 
     public void TakeDamage(int damage)
     {
-        if (damage <= 0)
-        {
-            return;
-        }
-        Durability--;
-        if (Durability < 0)
-        {
-            Durability = 0;
-        }
+        // TODO
     }
 
-    public bool IsDead => Durability <= 0; // TODO
+    public bool IsDead => false; // TODO
 }
 
 // ===== 演習8（★★★）: 盾を持った敵（初期状態と override の設計） =====
@@ -197,22 +144,12 @@ public class ShieldEnemy : Enemy
 
     public ShieldEnemy(string name, int maxHp) : base(name, maxHp)
     {
-        HasShield = true;
+        // TODO
     }
 
     public override void TakeDamage(int damage)
     {
-        if (damage <= 0)
-        {
-            return;
-        }
-        if (HasShield)
-        {
-            HasShield = false;
-            return;
-        }
-        base.TakeDamage(damage);
-        
+        // TODO
     }
 }
 
@@ -239,28 +176,11 @@ public class Troll : Enemy, ITickable
 
     public override void TakeDamage(int damage)
     {
-        if (damage <= 0)
-        {
-            return;
-        }
-        ElapsedTime = 0;
-        base.TakeDamage(damage);
+        // TODO
     }
 
     public void Tick(float deltaTime)
     {
-        if (IsDead)
-        {
-            return;
-        }
-
-        ElapsedTime += deltaTime;
-        int healAmount = (int)ElapsedTime;
-        Hp += healAmount;
-        if (Hp > MaxHp)
-        {
-            Hp = MaxHp;
-        }
-        ElapsedTime -= healAmount;
+        // TODO
     }
 }

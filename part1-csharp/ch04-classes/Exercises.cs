@@ -34,14 +34,14 @@ public class Wallet
     // 例: Gold が 100 のとき Earn(50) → Gold は 150
     public void Earn(int amount)
     {
-        Gold += amount;
+        // TODO
     }
 
     // Gold が price 以上あれば true を、足りなければ false を返します。
     // 例: Gold が 150 のとき CanAfford(150) → true、CanAfford(151) → false
     public bool CanAfford(int price)
     {
-        return Gold >= price;
+        return false; // TODO
     }
 
     // 買えるなら Gold から price を引いて true を返します。買えないなら Gold を変えずに false を返します。
@@ -49,12 +49,7 @@ public class Wallet
     // ヒント: 上の CanAfford をこのメソッドの中から呼んで構いません。
     public bool Pay(int price)
     {
-        if (CanAfford(price))
-        {
-            Gold -= price;
-            return true;
-        }
-        return false;
+        return false; // TODO
     }
 }
 
@@ -69,9 +64,7 @@ public class Enemy
     // Name が "スライム"、MaxHp が 30、Hp も 30（満タン）になるようにします。
     public Enemy(string name, int maxHp)
     {
-        Name = name;
-        MaxHp = maxHp;
-        Hp = maxHp;
+        // TODO
     }
 
     // ===== 演習3（★☆☆）: ダメージを受ける =====
@@ -81,12 +74,7 @@ public class Enemy
     //     Hp 20 → TakeDamage(-5) → Hp 20 のまま
     public void TakeDamage(int damage)
     {
-        if (damage <= 0)
-        {
-            return;
-        }
-        int temp = Hp - damage;
-        Hp = temp > 0 ? temp : 0;
+        // TODO
     }
 
     // ========================================
@@ -96,7 +84,7 @@ public class Enemy
     // ===== 演習4（★★☆）: 式形式のプロパティ =====
     // IsDead: Hp が 0 以下なら true を返します。
     // 例: Hp 0 → true、Hp 1 → false
-    public bool IsDead => Hp <= 0; // TODO
+    public bool IsDead => false; // TODO
 
     // HpRatio: 残り HP の割合（0.0〜1.0）を float で返します。
     // 例: Hp 15, MaxHp 30 → 0.5f    Hp 10, MaxHp 40 → 0.25f
@@ -116,8 +104,7 @@ public class Player
     // 例: new Player(100) → MaxHp 100, Hp 100
     public Player(int maxHp)
     {
-        MaxHp = maxHp;
-        Hp = maxHp;
+        // TODO
     }
 
     // このメソッドは最初から中身が書いてあります。Heal を書くときの参考にしてください。
@@ -142,12 +129,7 @@ public class Player
     //     Hp 0 → Heal(10) → Hp 0 のまま
     public void Heal(int amount)
     {
-        if (Hp <= 0 || amount <= 0)
-        {
-            return;
-        }
-        int healedHp = Hp + amount;
-        Hp = healedHp <= MaxHp ? healedHp : MaxHp;
+        // TODO
     }
 }
 
@@ -161,22 +143,7 @@ public static class Exercises
     // ヒント: 最小 HP を覚えておく変数の初期値には int.MaxValue が使えます。
     public static int WeakestAliveIndex(List<Enemy> enemies)
     {
-        int weakestAliveHp = int.MaxValue;
-        int weakestAliveIndex = -1;
-
-        for (int i = 0; i < enemies.Count; i++)
-        {
-            if (!enemies[i].IsDead)
-            {
-                if (enemies[i].Hp < weakestAliveHp)
-                {
-                    weakestAliveHp = enemies[i].Hp;
-                    weakestAliveIndex = i;
-                }
-            }
-        }
-        
-        return weakestAliveIndex;
+        return -1; // TODO
     }
 }
 
@@ -192,25 +159,14 @@ public class Inventory
     // 例: Add("薬", 3) → 薬が 3 個になる。続けて Add("薬", 2) → 薬が 5 個になる
     public void Add(string name, int count)
     {
-        if (items.ContainsKey(name))
-        {
-            items[name] += count;
-        }
-        else
-        {
-            items.Add(name, count);
-        }
+        // TODO
     }
 
     // name のアイテムの個数を返します。持っていない（登録されていない）なら 0 を返し、エラーにはしません。
     // 例: 薬が 5 個のとき CountOf("薬") → 5、CountOf("剣") → 0
     public int CountOf(string name)
     {
-        if (items.TryGetValue(name, out int count))
-        {
-            return count;
-        }
-        return 0;
+        return 0; // TODO
     }
 
     // name のアイテムを1個使います。1個以上持っていれば1つ減らして true を返します。
@@ -218,12 +174,7 @@ public class Inventory
     // 例: 薬が 1 個のとき Use("薬") → true（薬は 0 個になる）。続けて Use("薬") → false
     public bool Use(string name)
     {
-        if (CountOf(name) > 0)
-        {
-            items[name]--;
-            return true;
-        }
-        return false;
+        return false; // TODO
     }
 }
 
@@ -254,33 +205,26 @@ public class Inventory
 //   3. 各メソッドの更新: TryUse が成功したら残り待ち時間を duration に設定し、Tick で deltaTime だけ減らす
 public class Cooldown
 {
-    public float Duration;
-    public float ElapsedTime;
+    // TODO: ここにフィールドを書く
 
     public Cooldown(float duration)
     {
-        Duration = duration;
-        ElapsedTime = float.PositiveInfinity;
+        // TODO
     }
 
     // 今スキルを使えるなら true を返します。
-    public bool IsReady => ElapsedTime >= Duration; // TODO
+    public bool IsReady => false; // TODO
 
     // 使えるなら使って（クールダウンを開始して）true を返します。使えないなら何もせずに false を返します。
     public bool TryUse()
     {
-        if (IsReady)
-        {
-            ElapsedTime = 0;
-            return true;
-        }
-        return false;
+        return false; // TODO
     }
 
     // deltaTime 秒が経過したことを伝えます。
     public void Tick(float deltaTime)
     {
-        ElapsedTime += deltaTime;
+        // TODO
     }
 }
 

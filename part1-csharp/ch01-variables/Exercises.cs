@@ -21,7 +21,7 @@ public static class Exercises
     //     AddScore(0, 0)    → 0
     public static int AddScore(int currentScore, int points)
     {
-        return currentScore + points; // TODO
+        return 0; // TODO
     }
 
     // ===== 演習2 [★☆☆]: 基本ダメージの計算 =====
@@ -31,7 +31,7 @@ public static class Exercises
     //     CalcDamage(10, 10) → 0
     public static int CalcDamage(int attack, int defense)
     {
-        return attack - defense; // TODO
+        return 0; // TODO
     }
 
     // ===== 演習3 [★☆☆]: 1フレーム分の移動 =====
@@ -67,9 +67,7 @@ public static class Exercises
     //     HpRatio(100, 100) → 1.0f
     public static float HpRatio(int currentHp, int maxHp)
     {
-        float ratio = (float)currentHp / maxHp;
-
-        return ratio; // TODO
+        return 0f; // TODO
     }
 
     // ===== 演習6 [★★☆]: 秒を分と秒に分ける =====
@@ -78,8 +76,7 @@ public static class Exercises
     //     Minutes(59)  → 0
     public static int Minutes(int totalSeconds)
     {
-        int minutes = totalSeconds / 60;
-        return minutes; // TODO
+        return 0; // TODO
     }
 
     // 合計秒数 totalSeconds（0 以上）から、分を除いた残りの秒数を返します。
@@ -88,8 +85,7 @@ public static class Exercises
     //     Seconds(60)  → 0
     public static int Seconds(int totalSeconds)
     {
-        int seconds = totalSeconds % 60;
-        return seconds; // TODO
+        return 0; // TODO
     }
 
     // =========================================================================
@@ -106,10 +102,7 @@ public static class Exercises
     //     TimerText(600) → "10:00"
     public static string TimerText(int totalSeconds)
     {
-        int minutes = Minutes(totalSeconds);
-        int seconds = Seconds(totalSeconds);
-
-        return $"{minutes:00}:{seconds:00}"; // TODO
+        return ""; // TODO
     }
 
     // ===== 演習8 [★★★]: ショップのまとめ買い判定と残金計算 =====
@@ -121,7 +114,7 @@ public static class Exercises
     //     CanBuyBulk(800, 150, 6)  → false  （合計 900 > 800）
     public static bool CanBuyBulk(int gold, int unitPrice, int count)
     {
-        return hp > 0; // TODO
+        return false; // TODO
     }
 
     // 単価 unitPrice のアイテムを count 個買ったあとの残金を返します（買える前提で計算します）。

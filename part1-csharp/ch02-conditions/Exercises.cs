@@ -22,12 +22,7 @@ public static class Exercises
     //     FinalDamage(15, false) → 15
     public static int FinalDamage(int baseDamage, bool isCritical)
     {
-        int damage = (attack - defense) switch
-        {
-            < 1 => 1,
-            _   => attack - defense,
-        };
-        return damage;
+        return 0; // TODO
     }
 
     // ===== 演習2 [★☆☆]: スコアからランクを決める =====
@@ -41,22 +36,7 @@ public static class Exercises
     //     Rank(99)   → "C"
     public static string Rank(int score)
     {
-        if (score >= 1000)
-        {
-            return "S";
-        }
-        else if (score >= 500)
-        {
-            return "A";
-        }
-        else if (score >= 100)
-        {
-            return "B";
-        }
-        else
-        {
-            return "C";
-        }
+        return ""; // TODO
     }
 
     // ===== 演習3 [★☆☆]: 攻撃できるかどうか =====
@@ -106,15 +86,7 @@ public static class Exercises
     //     HpBarColor(0, 0)    → "red"
     public static string HpBarColor(int currentHp, int maxHp)
     {
-        float ratio = (float)currentHp / maxHp;
-        string color = ratio switch
-        {
-            > 0.5f => "green",
-            > 0.2f => "yellow",
-            _      => "red",
-        };
-
-        return color;
+        return ""; // TODO
     }
 
     // ===== 演習6 [★★☆]: ポーズ対応つきの二段ジャンプ判定 =====
@@ -130,18 +102,7 @@ public static class Exercises
     //     CanJump(false, false, 1, 1) → false  （空中で使い切った）
     public static bool CanJump(bool isPaused, bool isGrounded, int airJumpsUsed, int maxAirJumps)
     {
-        if (isGrounded)
-        {
-            return true;
-        }
-        if (airJumpsUsed < maxAirJumps)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
-        }
+        return false; // TODO
     }
 
     // =========================================================================
@@ -183,18 +144,7 @@ public static class Exercises
     //     ReceiveDamage(15, 30, 10, false, false)  → 0    （HP 下限 0）
     public static int ReceiveDamage(int hp, int attack, int defense, bool isGuarding, bool isInvincible)
     {
-        if (isInvincible)
-        {
-            return hp;
-        }
-        if ((hp - damage) > 0)
-        {
-            return hp - damage;
-        }
-        else
-        {
-            return 0;
-        }
+        return 0; // TODO
     }
 
     // ===== 演習9 [★★★]: ボス敵の行動決定 =====
