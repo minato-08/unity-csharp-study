@@ -11,6 +11,8 @@
 
 using System;
 using System.Collections.Generic;
+using System.Reflection.Metadata.Ecma335;
+using System.Runtime.CompilerServices;
 
 public static class Exercises
 {
@@ -23,28 +25,28 @@ public static class Exercises
     //   int b = a;
     //   b = 20;
     //   → a はいくつですか
-    public const int Ex1a = 0; // TODO
+    public const int Ex1a = 10; // TODO
 
     // (b)
     //   Enemy x = new Enemy("スライム", 30);
     //   Enemy y = x;
     //   y.TakeDamage(10);
     //   → x.Hp はいくつですか
-    public const int Ex1b = 0; // TODO
+    public const int Ex1b = 20; // TODO
 
     // (c) Vec2 は struct です（Types.cs）
     //   Vec2 p = new Vec2(1f, 2f);
     //   Vec2 q = p;
     //   q.X = 5f;
     //   → p.X はいくつですか
-    public const float Ex1c = 0f; // TODO
+    public const float Ex1c = 1f; // TODO
 
     // (d)
     //   int[] arr = { 1, 2, 3 };
     //   int[] other = arr;
     //   other[0] = 99;
     //   → arr[0] はいくつですか
-    public const int Ex1d = 0; // TODO
+    public const int Ex1d = 99; // TODO
 
     // (e)
     //   static void Hit(Enemy e) { e.TakeDamage(5); }
@@ -52,7 +54,7 @@ public static class Exercises
     //   Enemy s = new Enemy("スライム", 30);
     //   Hit(s);
     //   → s.Hp はいくつですか
-    public const int Ex1e = 0; // TODO
+    public const int Ex1e = 25; // TODO
 
     // (f)
     //   static void Replace(Enemy e) { e = new Enemy("ボス", 500); }
@@ -60,7 +62,7 @@ public static class Exercises
     //   Enemy s = new Enemy("スライム", 30);
     //   Replace(s);
     //   → s.MaxHp はいくつですか
-    public const int Ex1f = 0; // TODO
+    public const int Ex1f = 30; // TODO
 
     // ===== 演習2: 配列のコピーを作る =====
     // source と同じ要素を持つ、新しい配列を作って返します。
@@ -68,7 +70,13 @@ public static class Exercises
     // 例: source が { 10, 20, 30 } → { 10, 20, 30 } を返す。返した配列の [0] を 99 にしても、source[0] は 10 のまま
     public static int[] CopyArray(int[] source)
     {
-        return new int[0]; // TODO
+        int len = source.Length;
+        int[] dest = new int[len];
+        for (int i = 0; i < len; i++)
+        {
+            dest[i] = source[i];
+        }
+        return dest;
     }
 
     // ===== 演習3: null かもしれない敵の名前 =====
@@ -76,7 +84,7 @@ public static class Exercises
     // 例: new Enemy("スライム", 30) → "スライム"    null → "なし"
     public static string NameOrNone(Enemy enemy)
     {
-        return ""; // TODO
+        return enemy != null ? enemy.Name : "なし";
     }
 
     // ===== 演習4: null が混ざった List の中で、生きている敵を数える =====
@@ -87,7 +95,20 @@ public static class Exercises
     //     null → 0
     public static int CountAlive(List<Enemy> enemies)
     {
-        return 0; // TODO
+        if (enemies == null)
+        {
+            return 0;
+        }
+
+        int cnt = 0;
+        foreach (Enemy e in enemies)
+        {
+            if (e != null && !e.IsDead)
+            {
+                cnt++;
+            }
+        }
+        return cnt;
     }
 
     // ===== 演習5: 名前で敵を探す =====
@@ -97,7 +118,23 @@ public static class Exercises
     // 例: [スライム, null, ゴブリン] で "ゴブリン" → 2番目のゴブリンのオブジェクト    "ボス" → null
     public static Enemy FindByName(List<Enemy> enemies, string name)
     {
-        return null; // TODO
+        if (enemies == null)
+        {
+            return null;
+        }
+
+        foreach (Enemy e in enemies)
+        {
+            if (e == null)
+            {
+                continue;
+            }
+            if (e.Name == name)
+            {
+                return e;
+            }
+        }
+        return null;
     }
 
     // ===== 演習6: 位置の X だけを変える =====
@@ -106,17 +143,31 @@ public static class Exercises
     // 注意: t.Position.X = x; と書くとコンパイルエラー CS1612 になります。理由と書き方は README 第4節にあります
     public static void SetX(Transform2D t, float x)
     {
-        // TODO
+        Vec2 pos = t.Position;
+        pos.X = x;
+        t.Position = pos;
     }
 
     // ===== 演習7: 名前ごとに敵の数を数える（第3章・第4章の復習） =====
     // 「敵の名前 → その名前の敵の数」の Dictionary を新しく作って返します。null の要素は数えません。
     // 例: [スライム, スライム, null, ゴブリン] → { "スライム": 2, "ゴブリン": 1 }
     //     [] → 空の Dictionary（null ではなく、要素が 0 個の Dictionary）
-    // 登録されていないキーに対して += を行うと KeyNotFoundException になる点に注意してください。
+    // 第4章の演習7で、登録されていないキーに += してエラーになった点に注意してください。
     public static Dictionary<string, int> CountByName(List<Enemy> enemies)
     {
-        return new Dictionary<string, int>(); // TODO
+        Dictionary<string, int> dict = new();
+
+        foreach(Enemy e in enemies)
+        {
+            if (e == null)
+            {
+                continue;
+            }
+            dict.TryGetValue(e.Name, out int n);
+            dict[e.Name] = n + 1;
+        }
+
+        return dict;
     }
 }
 
@@ -129,16 +180,18 @@ public class Turret
     // このクラスにはコンストラクタがないので、new Turret() で作った直後の Target は null です。
     public Enemy Target { get; private set; }
 
+    private static bool CanAim(Enemy e) => e != null && !e.IsDead;
+
     // 狙う敵として enemy を設定します。
     // enemy が null のとき、または enemy が倒れている（IsDead が true の）ときは、Target を null にします。
     public void SetTarget(Enemy enemy)
     {
-        // TODO
+        Target = CanAim(enemy) ? enemy : null;
     }
 
     // 狙っている敵がいて、その敵が倒れていなければ true を返します。
     // Target が null のとき、または Target が倒れているときは false を返します。
-    public bool HasTarget => false; // TODO
+    public bool HasTarget => CanAim(Target);
 
     // 狙っている敵に damage のダメージを与えます。
     // - damage が 0 以下なら、撃たずに false を返します。Target は変えません
@@ -147,7 +200,24 @@ public class Turret
     //   その攻撃で敵が倒れたら、次に備えて Target を null にします
     public bool Fire(int damage)
     {
-        return false; // TODO
+        if (damage <= 0)
+        {
+            return false;
+        }
+        if (!HasTarget)
+        {
+            Target = null;
+            return false;
+        }
+        
+        Target.TakeDamage(damage);
+
+        if (Target.IsDead)
+        {
+            Target = null;
+        }
+
+        return true;
     }
 }
 
@@ -166,6 +236,15 @@ public class PlayerState
     // 「代入するだけでよいもの」と「新しく作り直す必要があるもの」に分けてください。
     public PlayerState Clone()
     {
-        return new PlayerState(); // TODO
+        PlayerState clone = new();
+        clone.Hp = Hp;
+        clone.Position = Position;
+
+        foreach (string item in Items)
+        {
+            clone.Items.Add(item);
+        }
+
+        return clone;
     }
 }

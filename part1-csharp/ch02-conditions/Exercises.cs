@@ -16,7 +16,12 @@ public static class Exercises
     //     CalcDamage(10, 50) → 1
     public static int CalcDamage(int attack, int defense)
     {
-        return 0; // TODO
+        int damage = (attack - defense) switch
+        {
+            < 1 => 1,
+            _   => attack - defense,
+        };
+        return damage;
     }
 
     // ===== 演習2: HP を範囲内に収める =====
@@ -27,7 +32,19 @@ public static class Exercises
     //     ClampHp(70, 100)  → 70
     public static int ClampHp(int hp, int maxHp)
     {
-        return 0; // TODO
+        if (hp > maxHp)
+        {
+            return maxHp;
+        }
+        else if (hp < 0)
+        {
+            return 0;
+        }
+        else
+        {
+            return hp;
+        }
+
     }
 
     // ===== 演習3: 買えるかどうか =====
@@ -39,7 +56,7 @@ public static class Exercises
     //     CanBuy(100, 300, false) → false
     public static bool CanBuy(int gold, int price, bool isBagFull)
     {
-        return false; // TODO
+        return (gold >= price) && !isBagFull;
     }
 
     // ===== 演習4: スコアからランクを決める =====
@@ -50,7 +67,22 @@ public static class Exercises
     //     Rank(99)   → "C"
     public static string Rank(int score)
     {
-        return ""; // TODO
+        if (score >= 1000)
+        {
+            return "S";
+        }
+        else if (score >= 500)
+        {
+            return "A";
+        }
+        else if (score >= 100)
+        {
+            return "B";
+        }
+        else
+        {
+            return "C";
+        }
     }
 
     // ===== 演習5: クリティカル =====
@@ -60,7 +92,7 @@ public static class Exercises
     //     FinalDamage(15, false) → 15
     public static int FinalDamage(int baseDamage, bool isCritical)
     {
-        return 0; // TODO
+        return isCritical ? baseDamage * 2 : baseDamage; // TODO
     }
 
     // ===== 演習6: アイテムID から名前を求める =====
@@ -73,7 +105,13 @@ public static class Exercises
     //     ItemName(9) → "？？？"
     public static string ItemName(int itemId)
     {
-        return ""; // TODO
+        switch (itemId)
+        {
+            case 1: return "ポーション";
+            case 2: return "エーテル";
+            case 3: return "エリクサー";
+            default: return "？？？";
+        }
     }
 
     // ===== 演習7: HP バーの色（第1章の復習を含みます） =====
@@ -87,7 +125,15 @@ public static class Exercises
     // 注意: 第1章で学んだ「整数どうしの割り算」の規則に気をつけてください。
     public static string HpBarColor(int currentHp, int maxHp)
     {
-        return ""; // TODO
+        float ratio = (float)currentHp / maxHp;
+        string color = ratio switch
+        {
+            > 0.5f => "green",
+            > 0.2f => "yellow",
+            _      => "red",
+        };
+
+        return color;
     }
 
     // ===== 演習8: 二段ジャンプ（自分で規則を条件式にする練習） =====
@@ -101,7 +147,18 @@ public static class Exercises
     //     CanJump(false, 1, 1) → false  （空中にいて、空中ジャンプをもう使い切った）
     public static bool CanJump(bool isGrounded, int airJumpsUsed, int maxAirJumps)
     {
-        return false; // TODO
+        if (isGrounded)
+        {
+            return true;
+        }
+        if (airJumpsUsed < maxAirJumps)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 
     // ===== 演習9: 無敵時間つきのダメージ（自分で規則をコードにする練習） =====
@@ -115,6 +172,17 @@ public static class Exercises
     //     ReceiveDamage(10, 30, false) → 0
     public static int ReceiveDamage(int hp, int damage, bool isInvincible)
     {
-        return 0; // TODO
+        if (isInvincible)
+        {
+            return hp;
+        }
+        if ((hp - damage) > 0)
+        {
+            return hp - damage;
+        }
+        else
+        {
+            return 0;
+        }
     }
 }
