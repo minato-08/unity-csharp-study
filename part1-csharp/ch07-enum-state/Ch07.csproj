@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- Unity 6 と同じ C# 9 に固定する。ここで書けたコードは Unity でも動く -->
+    <LangVersion>9.0</LangVersion>
+    <!-- Unity の既定と合わせて、null 許容参照型と暗黙の using は使わない -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>
