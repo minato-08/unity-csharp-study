@@ -1,80 +1,29 @@
-// 第6章 演習
+// 第6章 章末の総合演習
 //
-// この章で書き換えるのは、このファイルだけです。Types.cs には、演習で使う IDamageable・ITickable・Enemy・Golem・Mimic・Ghost が書いてあります。
-// Types.cs は書き換えずに、中身を読んで使ってください。
-// 各メソッドの「TODO」と書かれた部分を消して、正しい処理を書いてください。
-// 書き終えたら、このフォルダで `dotnet run` を実行すると採点されます。
+// 基礎（★☆☆: 演習1〜3）・標準（★★☆: 演習4〜7）・応用・設計（★★★: 演習8〜9）の3段階で構成されています。
+// 書き終えたら、このフォルダで次のように実行して採点します。
+//   dotnet run -- ex1   （演習1だけを採点）
+//   dotnet run -- ex    （総合演習すべてを採点）
+//   dotnet run          （練習問題＋総合演習のすべてを採点）
 //
-// 演習1・5・7 は、下の Exercises クラスの中にあります。それ以外の演習は、Exercises クラスより下に、演習ごとのクラスとして並んでいます。
-// この章では、クラスのメンバー（コンストラクタ、override するメソッドやプロパティ）も自分で書きます。
-// ただし、クラスの宣言の行（「public class Bat : Enemy」など）と、メソッドやプロパティの名前・引数・戻り値の型は変えないでください。採点プログラムがその形を使っています。
-// クラスにフィールドやメソッドを自分で足すのは構いません。
-//
-// 「return 0; // TODO」や「=> 0; // TODO」のような行は、ビルドを通すために置いてある仮の答えです。消して書き直して構いません。
-// 演習では、README に出てこない便利なメソッド（Math.Max、Math.Min、LINQ の Where や Sum など）は使わず、if とループで書いてください。
-// 1つでもコンパイルエラーがあると、全部の演習が採点されません。エラーが出たら、まずエラーの行番号を見て直してください。
-// override したメソッドの中で基底クラスの処理を呼ぶときは、必ず「base.」を付けてください。付け忘れると無限再帰（メソッドが自分自身を終わりなく呼び続けること）になり、「Stack overflow.」と表示されて採点が途中で止まります。
-// 演習9で while を使う場合、ループの中で条件に使う値を変え忘れると、ループが終わらず採点も止まります。そのときはターミナルで Ctrl+C を押して止めてください。
+// Types.cs の IDamageable・ITickable・Enemy・Golem・Mimic・Ghost は書き換えずに使ってください。
+// クラス宣言の行（「public class Bat : Enemy」など）と、メソッド・プロパティの名前・引数・戻り値の型は変えないでください。
+// クラスに必要なフィールドや private メソッドを追加するのは自由です。
+// 「return 0; // TODO」や「=> 0; // TODO」のような行は仮の実装です。消して書き直してください。
+// LINQ や Math.Max / Math.Min などの未習のメソッドは使わず、if とループで書いてください。
+// override したメソッド内で基底クラスの処理を呼ぶときは、必ず「base.」を付けてください（付け忘れると無限再帰になります）。
 
 using System;
 using System.Collections.Generic;
 
 public static class Exercises
 {
-    // ===== 演習1: 実行結果を予想する =====
-    // 次の (a)〜(g) のコードを実行したとき、最後に聞いている値を予想して、定数を書き換えてください。
-    // Golem・Mimic・Ghost の中身は Types.cs にあります。コードを実際に実行せず、README の第2節・第3節を見ながら考えてください。
-    // 文字列の答えは、"" の中に、返される文字列をそのまま書いてください（空白や記号も含めて同じにします）。
-
-    // (a)
-    //   Golem g = new Golem();
-    //   g.TakeDamage(15);
-    //   → g.Hp はいくつですか
-    public const int Ex1a = 53; // TODO
-
-    // (b)
-    //   Enemy e = new Golem();
-    //   e.TakeDamage(15);
-    //   → e.Hp はいくつですか
-    public const int Ex1b = 53; // TODO
-
-    // (c)
-    //   Enemy m = new Mimic();
-    //   → m.Describe() は何を返しますか
-    public const string Ex1c = "宝箱"; // TODO
-
-    // (d)
-    //   Enemy x = new Ghost();
-    //   → x.Describe() は何を返しますか
-    public const string Ex1d = "ゴースト HP 20/20"; // TODO
-
-    // (e)
-    //   Ghost y = new Ghost();
-    //   → y.Describe() は何を返しますか
-    public const string Ex1e = "（何も見えない）"; // TODO
-
-    // (f)（第5章の復習）
-    //   static void Swap(Enemy e) { e = new Mimic(); }
-    //
-    //   Enemy s = new Golem();
-    //   Swap(s);
-    //   → s.Describe() は何を返しますか
-    public const string Ex1f = "ゴーレム HP 60/60"; // TODO
-
-    // (g)
-    //   List<Enemy> list = new List<Enemy> { new Golem(), new Mimic(), new Ghost() };
-    //   foreach (Enemy e in list)
-    //   {
-    //       e.TakeDamage(10);
-    //   }
-    //   → 3体の Hp の合計はいくつですか
-    public const int Ex1g = 55 + 30 + 10; // TODO
-
-    // ===== 演習5: 敵全体の攻撃力の合計（ポリモーフィズム） =====
-    // enemies の中で、倒れていない敵の AttackPower を合計して返します。
-    // null の要素と、倒れている（IsDead が true の）敵は数えません。enemies そのものが null なら 0 を返します。
-    // 敵の種類ごとに if で分ける必要はありません。どう書けば種類ごとの攻撃力が使われるかは、README 第3節を見てください。
-    // 例: [Enemy("スライム", 30), Golem, null, Mimic, 倒れた Enemy] → 5 + 12 + 15 = 32
+    // ===== 演習4（★★☆）: 敵全体の攻撃力の合計（ポリモーフィズム＋null ガード） =====
+    // enemies の中で、倒れていない（IsDead が false の）敵の AttackPower を合計して返します。
+    // - enemies が null のときは 0 を返します
+    // - null の要素と、倒れている敵は数えません
+    // - 敵の種類ごとに if で分岐する必要はありません。e.AttackPower を読むだけで実行時の型の値が返ります
+    // 例: [Enemy("スライム", 30), Golem, null, Mimic, 倒れた敵] → 5 + 12 + 15 = 32
     //     [] → 0    null → 0
     public static int TotalAttack(List<Enemy> enemies)
     {
@@ -98,16 +47,26 @@ public static class Exercises
         return totalAttack;
     }
 
-    // ===== 演習7: 範囲攻撃（インターフェースの型で List を扱う） =====
-    // 爆弾が爆発して、範囲内にあるもの（targets）すべてに damage のダメージを与えます。
-    // targets には、敵（Enemy と、Enemy を継承したクラス）と木箱（演習6の Crate）が混ざって入っています。
-    // - targets そのものが null なら、何もせずに 0 を返します
-    // - null の要素と、すでに倒れている・壊れている（IsDead が true の）ものには、ダメージを与えません
-    // - 戻り値は、「この攻撃で新しく倒れた・壊れたものの数」です。攻撃する前から倒れていたものは数えません
-    // 例: damage 30 で [スライム Hp 30, 木箱 耐久 1, null, ゴーレム Hp 60, 倒れた敵] → スライムと木箱が倒れるので 2
-    //     （ゴーレムはダメージが半分になるので 15 だけ減り、Hp 45 で残ります）
-    // 木箱が壊れたかどうか（IsDead）は、演習6で書く Crate の TakeDamage と IsDead で決まります。
-    // HitAll の中で木箱だけを別に扱う必要はありません。Crate が未完成だと木箱の結果が正しくならないので、演習6を先に解いてください。
+    // ===== 演習5（★★☆）: 怒り状態のボスを数える（is 宣言パターン＋null ガード） =====
+    // enemies の中で、実行時の型が Boss（演習3）であり、かつ「倒れておらず（!IsDead）」「怒り状態（IsEnraged）」の敵の数を返します。
+    // - enemies が null のときは 0 を返します
+    // - null の要素や Boss 以外の敵は数えません
+    // ヒント: foreach の中で if (e is Boss boss && !boss.IsDead && boss.IsEnraged) のように書けます。
+    // 演習3（Boss）が未完成だと正しく判定できないため、演習3を先に解いてください。
+    public static int CountEnragedBosses(List<Enemy> enemies)
+    {
+        return 0; // TODO
+    }
+
+    // ===== 演習7（★★☆）: 爆弾の範囲攻撃（インターフェース型での一括処理） =====
+    // 範囲内にある対象（targets）すべてに damage のダメージを与えます。
+    // targets には、敵（Enemy とその派生クラス）と木箱（演習6の Crate）が混ざって入っています。
+    // - targets が null、または damage が 0 以下のときは何もしないで 0 を返します
+    // - null の要素と、すでに倒れている・壊れている（IsDead が true の）対象にはダメージを与えません
+    // - 戻り値は「この攻撃で新しく倒れた・壊れた対象の数」です（攻撃前から倒れていたものは数えません）
+    // ヒント: 攻撃前に !t.IsDead を確かめてから t.TakeDamage(damage) を呼び、その直後に t.IsDead になっていたらカウントします。
+    // 例: damage 30 で [スライム Hp 30, 木箱 耐久 1, null, ゴーレム Hp 60, 倒れた敵] → スライムと木箱の 2
+    // 演習6（Crate）を先に解いてから取り組んでください。
     public static int HitAll(List<IDamageable> targets, int damage)
     {
         if (targets == null)
@@ -133,9 +92,9 @@ public static class Exercises
     }
 }
 
-// ===== 演習2: コウモリのクラスを作る（コンストラクタと : base） =====
+// ===== 演習1（★☆☆）: コウモリのクラス（継承と : base） =====
 // 名前が "コウモリ"、最大 HP が 12 の敵です。new Bat() で作れるようにします。
-// それ以外の動き（TakeDamage、IsDead、AttackPower、Describe）は、Enemy のものをそのまま使います。
+// TakeDamage・IsDead・AttackPower・Describe は Enemy の実装をそのまま引き継ぎます。
 // 例: new Bat() → Name は "コウモリ"、MaxHp は 12、Hp は 12。TakeDamage(5) のあと Hp は 7
 public class Bat : Enemy
 {
@@ -144,13 +103,13 @@ public class Bat : Enemy
     }
 }
 
-// ===== 演習3: 鎧を着た敵（override と base） =====
+// ===== 演習2（★☆☆）: 鎧を着た敵（TakeDamage の override と base） =====
 // Armor（防御力）のぶんだけ、受けるダメージが減る敵です。
-// - damage が 0 以下なら何もしません（Hp は変わりません）
-// - それ以外は、damage から Armor を引いた値をダメージにします。ただし、引いた結果が 1 より小さくなるときは 1 にします
-//   （防御力が高くても、攻撃が当たれば最低 1 は減る、というゲームでよくある決まりです）
-// - Hp を実際に減らす処理と、Hp を 0 より下にしない処理は、自分で書かずに Enemy の TakeDamage（base.TakeDamage）に任せてください
-// 例: Armor 3 の敵に TakeDamage(10) → Hp が 7 減る    TakeDamage(2) → 1 減る    TakeDamage(0) → 減らない
+// 次の手順で TakeDamage を実装します。
+// 1. damage が 0 以下なら何もしません（return; で抜けます）
+// 2. int reduced = damage - Armor; を計算し、1 未満なら reduced = 1; にします（最低 1 ダメージ）
+// 3. base.TakeDamage(reduced); を呼んで HP の減算と下限クランプを Enemy に任せます
+// 例: Armor 3 の敵に TakeDamage(10) → 7 減る    TakeDamage(2) → 1 減る    TakeDamage(0) → 減らない
 public class ArmoredEnemy : Enemy
 {
     public int Armor { get; }
@@ -175,10 +134,10 @@ public class ArmoredEnemy : Enemy
     }
 }
 
-// ===== 演習4: 怒るボス（プロパティの override） =====
-// Hp が MaxHp の半分以下になると怒り状態になり、攻撃力が上がるボスです。
-// - IsEnraged: Hp が MaxHp の半分以下なら true、そうでなければ false を返します
-// - AttackPower: 通常は 20、怒り状態なら 40 を返します
+// ===== 演習3（★☆☆）: 怒るボス（プロパティの override） =====
+// Hp が MaxHp の半分以下（Hp <= MaxHp / 2）になると怒り状態になり、攻撃力が上がるボスです。
+// - IsEnraged: Hp が MaxHp / 2 以下なら true、そうでなければ false
+// - AttackPower: 通常は 20、怒り状態なら 40
 // 例: MaxHp 200 のボス → Hp 200 なら IsEnraged は false・AttackPower は 20
 //                         Hp 101 なら false・20    Hp 100 なら true・40
 public class Boss : Enemy
@@ -191,14 +150,14 @@ public class Boss : Enemy
     public override int AttackPower => IsEnraged ? 40 : 20; // TODO
 }
 
-// ===== 演習6: 壊せる木箱（インターフェースを実装する） =====
-// 敵ではないけれど、攻撃すると壊れる木箱です。Enemy を継承せずに、IDamageable を実装します。
-// - 作るときに、Durability（あと何回攻撃を受けたら壊れるか）を受け取ります
-// - TakeDamage(damage): damage が 0 以下なら何もしません。それ以外は、damage の大きさに関係なく Durability を 1 減らします。
-//   Durability は 0 より下にしません
-// - IsDead: Durability が 0 以下なら true を返します（壊れていることを表します）
-// 例: new Crate(2) → TakeDamage(100) で Durability は 1、IsDead は false
-//     もう一度 TakeDamage(1) で Durability は 0、IsDead は true
+// ===== 演習6（★★☆）: 壊せる木箱（インターフェースの実装） =====
+// 敵ではないけれど、攻撃を受けると壊れる木箱です。Enemy を継承せず、IDamageable を実装します。
+// - コンストラクタで Durability（あと何回攻撃を受けたら壊れるか）を受け取ります（0 未満なら 0 にします）
+// - TakeDamage(damage): damage が 0 以下なら何もしません。
+//   それ以外は、damage の大きさに関係なく Durability を 1 減らします（0 より下にはしません）
+// - IsDead: Durability が 0 以下なら true を返します
+// 例: new Crate(2) → TakeDamage(100) で Durability は 1・IsDead は false
+//     もう一度 TakeDamage(1) で Durability は 0・IsDead は true
 public class Crate : IDamageable
 {
     public int Durability { get; private set; }
@@ -224,13 +183,14 @@ public class Crate : IDamageable
     public bool IsDead => Durability <= 0; // TODO
 }
 
-// ===== 演習8: 盾を持った敵（初期状態を自分で決める） =====
-// 最初の1回の攻撃を盾で防ぐ敵です。
-// ゲームの中でどう動くべきかは、README の「演習8 で作るものが、ゲームの中でどう動くか」に表があります。先に読んでください。
-// - 作った直後は、盾を持っています（HasShield が true）
-// - TakeDamage(damage): damage が 0 以下なら何もしません（盾も壊れません）
-//   盾を持っているときは、盾が壊れて HasShield が false になります。このとき Hp は減りません
-//   盾を持っていないときは、Enemy と同じように Hp が減ります
+// ===== 演習8（★★★）: 盾を持った敵（初期状態と override の設計） =====
+// 最初の1回の有効な攻撃を盾で防ぐ敵です。
+// ゲーム内での動作仕様は README の「演習8の動作仕様」に表があります。先に読んでください。
+// - 生成直後は盾を持っています（HasShield が true になるようコンストラクタで初期化します）
+// - TakeDamage(damage):
+//   1. damage が 0 以下なら何もしません（盾も壊れません）
+//   2. HasShield が true なら HasShield を false にして、Hp を減らさずに戻ります
+//   3. HasShield が false なら base.TakeDamage(damage) を呼びます
 public class ShieldEnemy : Enemy
 {
     public bool HasShield { get; private set; }
@@ -256,21 +216,23 @@ public class ShieldEnemy : Enemy
     }
 }
 
-// ===== 演習9: 自然に回復するトロール（継承とインターフェースを両方使う） =====
-// 時間が経つと Hp が回復する敵です。Enemy を継承し、ITickable を実装します。
-// ゲームの中でどう動くべきかは、README の「演習9 で作るものが、ゲームの中でどう動くか」に表があります。先に読んでください。
-// - new Troll() で、名前 "トロール"、最大 HP 40 の敵として作られます（コンストラクタは書いてあります）
-// - Tick(deltaTime): 倒れているときは何もしません。
-//   倒れていなければ、渡された時間をためていき、ちょうど 1 秒たまるごとに Hp を 1 回復します。1 秒に満たない端数は、次の Tick に持ち越します
-//   Hp は MaxHp より大きくしません
-//   deltaTime には、0 より大きい値が渡されるものとします
-// - TakeDamage(damage): Enemy と同じように Hp を減らします。
-//   さらに、damage が 1 以上なら、それまでにためていた時間を 0 に戻します（攻撃を受けると、回復がやり直しになります）
-//   damage が 0 以下なら何もしません（ためていた時間もそのままです）
-// 必要なフィールドは、自分でこのクラスに足してください。
+// ===== 演習9（★★★）: 自然に回復するトロール（継承＋複数インターフェース） =====
+// 時間が経つと HP が自動回復する敵です。Enemy（IDamageable を実装）を継承し、さらに ITickable を実装します。
+// ゲーム内での動作仕様は README の「演習9の動作仕様」に表があります。先に読んでください。
+// - new Troll() で名前 "トロール"、最大 HP 40 の敵として作られます（コンストラクタは記入済みです）
+// - 蓄積時間を覚えておく private float フィールドをこのクラスに追加してください
+// - Tick(deltaTime):
+//   1. 倒れている（IsDead）とき、または deltaTime <= 0f のときは何もしません
+//   2. 蓄積時間に deltaTime を足し、1f 以上たまっている間は蓄積時間から 1f を引いて Hp を 1 増やします
+//      （while を使う場合は必ずループ内で蓄積時間を 1f 減らしてください）
+//   3. Hp が MaxHp を超えないように収めます（満タンのときはそれ以上増えません）
+// - TakeDamage(damage):
+//   1. damage が 0 以下なら何もしません（蓄積時間もそのまま）
+//   2. damage が 1 以上なら蓄積時間を 0f に戻し、base.TakeDamage(damage) を呼びます
 public class Troll : Enemy, ITickable
 {
-    private float ElapsedTime;
+    // TODO: 蓄積時間を保持する private float フィールドを追加してください
+
     public Troll() : base("トロール", 40)
     {
     }

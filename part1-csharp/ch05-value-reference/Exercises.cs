@@ -1,13 +1,14 @@
-// 第5章 演習
+// 第5章 章末の総合演習
 //
-// この章で書き換えるのは、このファイルだけです。Types.cs には演習で使う Enemy・Vec2・Transform2D が書いてあります。
-// Types.cs は書き換えずに、中身を読んで使ってください。
-// 各メソッドの「TODO」と書かれた部分を消して、正しい処理を書いてください。
-// 書き終えたら、このフォルダで `dotnet run` を実行すると採点されます。
+// 基礎（★☆☆: 演習1〜3）・標準（★★☆: 演習4〜7）・応用・設計（★★★: 演習8〜9）の3段階で構成されています。
+// 書き終えたら、このフォルダで次のように実行して採点します。
+//   dotnet run -- ex1   （演習1だけを採点）
+//   dotnet run -- ex    （総合演習すべてを採点）
+//   dotnet run          （練習問題＋総合演習のすべてを採点）
 //
-// 「return 0; // TODO」のような行は、ビルドを通すために置いてある仮の答えです。消して書き直して構いません。
-// 演習では、README に出てこない便利なメソッド（Math.Min、LINQ の Where や Count など）は使わず、if とループで書いてください。
-// 1つでもコンパイルエラーがあると、全部の演習が採点されません。エラーが出たら、まずエラーの行番号を見て直してください。
+// Types.cs の Enemy・Vec2・Transform2D は書き換えずに使ってください。
+// 「return 0; // TODO」のような行は、ビルドを通すための仮の実装です。消して書き直してください。
+// LINQ や Math.Min などの未習のメソッドは使わず、if とループで書いてください。
 
 using System;
 using System.Collections.Generic;
@@ -16,78 +17,17 @@ using System.Runtime.CompilerServices;
 
 public static class Exercises
 {
-    // ===== 演習1: 実行結果を予想する =====
-    // 次の (a)〜(f) のコードを実行したとき、最後に聞いている値がいくつになるかを予想して、
-    // 定数の 0 を書き換えてください。コードを実際に実行せず、README の第2節・第3節を見ながら考えてください。
-
-    // (a)
-    //   int a = 10;
-    //   int b = a;
-    //   b = 20;
-    //   → a はいくつですか
-    public const int Ex1a = 10; // TODO
-
-    // (b)
-    //   Enemy x = new Enemy("スライム", 30);
-    //   Enemy y = x;
-    //   y.TakeDamage(10);
-    //   → x.Hp はいくつですか
-    public const int Ex1b = 20; // TODO
-
-    // (c) Vec2 は struct です（Types.cs）
-    //   Vec2 p = new Vec2(1f, 2f);
-    //   Vec2 q = p;
-    //   q.X = 5f;
-    //   → p.X はいくつですか
-    public const float Ex1c = 1f; // TODO
-
-    // (d)
-    //   int[] arr = { 1, 2, 3 };
-    //   int[] other = arr;
-    //   other[0] = 99;
-    //   → arr[0] はいくつですか
-    public const int Ex1d = 99; // TODO
-
-    // (e)
-    //   static void Hit(Enemy e) { e.TakeDamage(5); }
-    //
-    //   Enemy s = new Enemy("スライム", 30);
-    //   Hit(s);
-    //   → s.Hp はいくつですか
-    public const int Ex1e = 25; // TODO
-
-    // (f)
-    //   static void Replace(Enemy e) { e = new Enemy("ボス", 500); }
-    //
-    //   Enemy s = new Enemy("スライム", 30);
-    //   Replace(s);
-    //   → s.MaxHp はいくつですか
-    public const int Ex1f = 30; // TODO
-
-    // ===== 演習2: 配列のコピーを作る =====
-    // source と同じ要素を持つ、新しい配列を作って返します。
-    // 返した配列の要素を書き換えても、source の要素は変わらないようにします。
-    // 例: source が { 10, 20, 30 } → { 10, 20, 30 } を返す。返した配列の [0] を 99 にしても、source[0] は 10 のまま
+    // ===== 演習1（★☆☆）: 配列の独立したコピーを作る =====
+    // source と同じ要素を持つ、新しい int[] を作って返します。
+    // 返した配列の要素を書き換えても、source の要素が変わらないようにします。
+    // source が null のときは、長さ 0 の新しい配列（new int[0]）を返します。
+    // 例: CopyArray({ 10, 20, 30 }) → { 10, 20, 30 }（別配列）    CopyArray(null) → { }
     public static int[] CopyArray(int[] source)
     {
-        int len = source.Length;
-        int[] dest = new int[len];
-        for (int i = 0; i < len; i++)
-        {
-            dest[i] = source[i];
-        }
-        return dest;
+        return null; // TODO
     }
 
-    // ===== 演習3: null かもしれない敵の名前 =====
-    // enemy が null なら "なし" を、null でなければ enemy.Name を返します。
-    // 例: new Enemy("スライム", 30) → "スライム"    null → "なし"
-    public static string NameOrNone(Enemy enemy)
-    {
-        return enemy != null ? enemy.Name : "なし";
-    }
-
-    // ===== 演習4: null が混ざった List の中で、生きている敵を数える =====
+    // ===== 演習2（★☆☆）: null が混ざった List で生きている敵を数える =====
     // enemies の中で、倒れていない（IsDead が false の）敵の数を返します。
     // enemies の要素には null が入っていることがあります。null の要素は数えません。
     // enemies そのものが null のときは 0 を返します。
@@ -111,11 +51,22 @@ public static class Exercises
         return cnt;
     }
 
-    // ===== 演習5: 名前で敵を探す =====
-    // enemies の中で、Name が name と同じ最初の敵を返します。見つからなければ null を返します。
-    // enemies の要素には null が入っていることがあります。null の要素は飛ばします。
-    // 返すのは、List に入っている敵そのもの（同じオブジェクトへの参照）です。new で新しく作ってはいけません。
-    // 例: [スライム, null, ゴブリン] で "ゴブリン" → 2番目のゴブリンのオブジェクト    "ボス" → null
+    // ===== 演習3（★☆☆）: Transform2D の位置を (dx, dy) だけ移動させる =====
+    // t の位置（t.Position）の X に dx を、Y に dy をそれぞれ足します。
+    // t が null のときは何もしません。
+    // 注意: t.Position.X += dx; はコンパイルエラー CS1612 になります（README 第4節）。
+    //       ローカル変数に取り出して X・Y を更新し、t.Position へ代入し直してください。
+    // 例: t.Position が (1, 2) のとき MoveBy(t, 3f, -1f) → t.Position は (4, 1)
+    public static void MoveBy(Transform2D t, float dx, float dy)
+    {
+        // TODO
+    }
+
+    // ===== 演習4（★★☆）: 名前で敵を探す =====
+    // enemies の中で、Name が name と等しい最初の敵の参照を返します。見つからなければ null を返します。
+    // enemies が null または name が null のときは null を返します。要素の null は飛ばします。
+    // 返すのは List に入っている敵そのもの（同じオブジェクトへの参照）です。new で新しく作ってはいけません。
+    // 例: [スライム, null, ゴブリン1, ゴブリン2] で "ゴブリン" → ゴブリン1 の参照    "ボス" → null
     public static Enemy FindByName(List<Enemy> enemies, string name)
     {
         if (enemies == null)
@@ -137,53 +88,61 @@ public static class Exercises
         return null;
     }
 
-    // ===== 演習6: 位置の X だけを変える =====
-    // t の位置（t.Position）の X を x に変えます。Y は変えません。
-    // 例: t.Position が (1, 2) のとき SetX(t, 5f) → t.Position は (5, 2)
-    // 注意: t.Position.X = x; と書くとコンパイルエラー CS1612 になります。理由と書き方は README 第4節にあります
-    public static void SetX(Transform2D t, float x)
+    // ===== 演習5（★★☆）: ロックオン中の敵に当たったときだけダメージを与える =====
+    // 攻撃が当たった敵（hit）が、狙っている敵（target）と同一のオブジェクト（参照等価）であり、
+    // かつ生きているときにだけ target.TakeDamage(damage) を実行して true を返します。
+    // 次のいずれかに当てはまる場合はダメージを与えず false を返します。
+    // - target または hit が null
+    // - target と hit が別オブジェクト（名前や HP が同じでも別個体なら対象外）
+    // - target がすでに倒れている（IsDead が true）
+    // - damage が 0 以下
+    // 例: target と hit が同じスライム（Hp 30）で damage 10 → スライムの Hp が 20 になり true
+    //     名前が同じ別のスライムを渡した場合 → ダメージを与えずに false
+    public static bool DamageIfSame(Enemy target, Enemy hit, int damage)
     {
-        Vec2 pos = t.Position;
-        pos.X = x;
-        t.Position = pos;
+        return false; // TODO
     }
 
-    // ===== 演習7: 名前ごとに敵の数を数える（第3章・第4章の復習） =====
-    // 「敵の名前 → その名前の敵の数」の Dictionary を新しく作って返します。null の要素は数えません。
-    // 例: [スライム, スライム, null, ゴブリン] → { "スライム": 2, "ゴブリン": 1 }
-    //     [] → 空の Dictionary（null ではなく、要素が 0 個の Dictionary）
-    // 第4章の演習7で、登録されていないキーに += してエラーになった点に注意してください。
-    public static Dictionary<string, int> CountByName(List<Enemy> enemies)
+    // ===== 演習6（★★☆）: 生きている味方・敵全員を回復する =====
+    // enemies の中で、倒れていない（IsDead が false の）敵すべての Hp を amount だけ回復し、
+    // 回復処理を行った敵の人数を返します。
+    // - enemies が null、または amount が 0 以下のときは何もしないで 0 を返します
+    // - 要素が null のとき、またはすでに倒れている（IsDead が true の）敵は回復せず人数にも数えません
+    // - 回復後の Hp が MaxHp を超えるときは MaxHp に収めます（すでに満タンの生きている敵も人数に数えて構いません）
+    // 例: [スライム Hp 10/30, null, ゴブリン Hp 0/50, コウモリ Hp 10/12] に amount 5
+    //     → スライムは 15、コウモリは 12 になり、戻り値は 2
+    public static int HealAllAlive(List<Enemy> enemies, int amount)
     {
-        Dictionary<string, int> dict = new();
+        return 0; // TODO
+    }
 
-        foreach(Enemy e in enemies)
-        {
-            if (e == null)
-            {
-                continue;
-            }
-            dict.TryGetValue(e.Name, out int n);
-            dict[e.Name] = n + 1;
-        }
-
-        return dict;
+    // ===== 演習7（★★☆）: 名前ごとに生きている敵の数を数える（第3章・第4章の復習） =====
+    // 「敵の名前 → その名前で生きている敵の数」の Dictionary を新しく作って返します。
+    // enemies が null のときは空の Dictionary を返します。
+    // null の要素と、倒れている（IsDead が true の）敵は数えません。
+    // 例: [スライム Hp 30, スライム Hp 10, スライム Hp 0, null, ゴブリン Hp 50] → { "スライム": 2, "ゴブリン": 1 }
+    //     [] → 空の Dictionary（null ではなく要素数 0）
+    // 登録されていないキーに対して += を行うと KeyNotFoundException になる点に注意してください。
+    public static Dictionary<string, int> CountAliveByName(List<Enemy> enemies)
+    {
+        return null; // TODO
     }
 }
 
-// ===== 演習8: タレット（狙っている敵への参照を持つクラス） =====
-// 自動で敵を撃つ砲台です。どの敵を狙っているかを、Enemy への参照 Target として覚えておきます。
-// ゲームの中でどう動くべきかは、README の「演習8 で作るものが、ゲームの中でどう動くか」に表があります。先に読んでください。
+// ===== 演習8（★★★）: タレット（狙っている敵への参照を持つクラス） =====
+// 自動で敵を撃つ砲台です。Unity のタワーディフェンスで「狙っている敵への参照」をフィールドに持つ設計そのものです。
+// ゲーム内での動作仕様は README の「演習8の動作仕様」に表があります。先に読んでください。
 public class Turret
 {
     // 今狙っている敵です。狙っている敵がいないときは null です。
-    // このクラスにはコンストラクタがないので、new Turret() で作った直後の Target は null です。
+    // コンストラクタがないため、new Turret() で作った直後の Target は null です。
     public Enemy Target { get; private set; }
 
     private static bool CanAim(Enemy e) => e != null && !e.IsDead;
 
     // 狙う敵として enemy を設定します。
     // enemy が null のとき、または enemy が倒れている（IsDead が true の）ときは、Target を null にします。
+    // 生きている敵であれば Target = enemy; で参照を保持します。
     public void SetTarget(Enemy enemy)
     {
         Target = CanAim(enemy) ? enemy : null;
@@ -191,13 +150,15 @@ public class Turret
 
     // 狙っている敵がいて、その敵が倒れていなければ true を返します。
     // Target が null のとき、または Target が倒れているときは false を返します。
-    public bool HasTarget => CanAim(Target);
+    // ヒント: && の短絡評価を使うと、Target != null を先に確認してから !Target.IsDead を評価できます。
+    public bool HasTarget => false; // TODO
 
     // 狙っている敵に damage のダメージを与えます。
-    // - damage が 0 以下なら、撃たずに false を返します。Target は変えません
-    // - 撃てる敵がいない（HasTarget が false）なら、撃たずに Target を null にして false を返します
-    // - 撃てたら Target.TakeDamage(damage) を呼び、true を返します。
-    //   その攻撃で敵が倒れたら、次に備えて Target を null にします
+    // 次の手順で判定すると整理しやすくなります。
+    // 1. damage が 0 以下なら、撃たずに false を返します（Target は変えません）
+    // 2. HasTarget が false なら、Target を null にして false を返します
+    // 3. Target.TakeDamage(damage) を呼び、もし Target.IsDead になったら Target を null にします
+    // 4. 攻撃できたので true を返します
     public bool Fire(int damage)
     {
         if (damage <= 0)
@@ -221,9 +182,9 @@ public class Turret
     }
 }
 
-// ===== 演習9: 中間地点のセーブ（自分で設計する練習） =====
-// プレイヤーの状態を表すクラスです。中間地点に触れたときに状態を保存し、倒れたらその状態に戻すために使います。
-// ゲームの中でどう動くべきかは、README の「演習9 で作るものが、ゲームの中でどう動くか」に表があります。先に読んでください。
+// ===== 演習9（★★★）: 中間地点のセーブと復元（ディープコピーの設計） =====
+// プレイヤーの状態を表すクラスです。中間地点で状態を保存し、倒れたときに復元する用途を想定しています。
+// ゲーム内での動作仕様は README の「演習9の動作仕様」に表があります。先に読んでください。
 public class PlayerState
 {
     public int Hp;
@@ -232,19 +193,22 @@ public class PlayerState
 
     // このオブジェクトと同じ内容を持つ、新しい PlayerState を作って返します。
     // 返したオブジェクトと元のオブジェクトは、どちらかの Hp・Position・Items を変えても、もう一方に影響しないようにします。
-    // 書き始める前に、Hp・Position・Items のそれぞれが値型か参照型かを確かめ、
-    // 「代入するだけでよいもの」と「新しく作り直す必要があるもの」に分けてください。
+    // 手順:
+    // 1. new PlayerState() で新しいオブジェクトを作ります
+    // 2. 値型フィールド（Hp と Position）はそのまま代入します
+    // 3. 参照型フィールド（Items）は新しい List<string> を作り、元の Items が null でなければ要素を1つずつ Add します
     public PlayerState Clone()
     {
-        PlayerState clone = new();
-        clone.Hp = Hp;
-        clone.Position = Position;
+        return null; // TODO
+    }
 
-        foreach (string item in Items)
-        {
-            clone.Items.Add(item);
-        }
-
-        return clone;
+    // saved の内容をこのオブジェクトへ復元します。
+    // - saved が null のときは何もしません
+    // - 復元後に this の Hp・Position・Items を変更しても、saved 側に影響しないようにします
+    //   （Clone と同じく、Items は新しい List<string> を作って saved.Items の要素をコピーします）
+    // - saved.Items が null の場合は、this.Items を空の新しい List<string> にします
+    public void RestoreFrom(PlayerState saved)
+    {
+        // TODO
     }
 }
