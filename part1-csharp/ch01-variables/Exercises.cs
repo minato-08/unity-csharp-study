@@ -132,7 +132,7 @@ public static class Exercises
     //   1) float percent = HpRatio(currentHp, maxHp) * 100f; でパーセント値を求める
     //   2) string timer = TimerText(totalSeconds); でタイマー文字列を作る
     //   3) 文字列補間で1つにまとめる（percent は {percent:0.0} で小数第1位までに整える）
-    // 例: HudStatus("Minato", 50, 100, 125) → "Minato HP:50/100 (50.0%) [02:05]"
+    // 例: HudStatus("Player", 50, 100, 125) → "Player HP:50/100 (50.0%) [02:05]"
     //     HudStatus("Hero", 1, 3, 5)        → "Hero HP:1/3 (33.3%) [00:05]"
     //     HudStatus("Boss", 100, 100, 600)  → "Boss HP:100/100 (100.0%) [10:00]"
     public static string HudStatus(string name, int currentHp, int maxHp, int totalSeconds)

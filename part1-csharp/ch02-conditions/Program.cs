@@ -29,7 +29,7 @@ if (args.Length == 0)
     Console.WriteLine($"合計: {passed} / {total}");
     if (passed == total)
     {
-        Console.WriteLine("全問正解です。README 末尾の「確認クイズ」を解いたら第3章へ進んでください。");
+        Console.WriteLine("全問正解です。第2章は完了です。第3章へ進んでください。");
     }
     return;
 }

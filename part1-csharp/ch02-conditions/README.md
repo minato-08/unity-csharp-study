@@ -23,7 +23,6 @@
 - [9. Unity ではこう見える](#9-unity-ではこう見える)
 - [10. 演習](#10-演習)
 - [11. よくあるエラー](#11-よくあるエラー)
-- [12. 確認クイズ](#12-確認クイズ)
 - [まとめ](#まとめ)
 
 ## この章のゴール
@@ -89,7 +88,13 @@ if (hp <= 0)
 
 C# はインデントでブロックの範囲を判断しません。`{ }` を省略したとき `if` の対象になるのは直後の1文だけであり、`score = 0;` は `hp` の値に関係なく毎回実行されます。この教材では誤読と追記時の不具合を防ぐため、1文でも `{ }` を必ず書きます。
 
-> **練習（第1節）**: `Practice.cs` の練習1（`MinOneDamage`・`FloorHpToZero`）を解き、`dotnet run -- p1` で確認してください。
+### 練習1（`Practice.cs`）
+
+`Practice.cs` の練習1（`MinOneDamage`・`FloorHpToZero`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p1
+```
 
 ---
 
@@ -172,7 +177,13 @@ public static string Reaction(int distance)
 
 分岐の真偽に応じて実行され得る経路を**コードパス**と呼びます。戻り値を持つメソッドでは、**到達可能なすべてのコードパスが `return` で終わる**必要があり、末尾の `return "うろうろする";` を消すとコンパイルエラー（`CS0161`）になります。なお、C# コンパイラは `if (x > 0)` と `else if (x <= 0)` が数学的に全整数を網羅することまでは証明しないため、末尾に `else` または無条件の `return` がないと `CS0161` になります。
 
-> **練習（第2節）**: `Practice.cs` の練習2（`EnemyReaction`・`ClampHp`）を解き、`dotnet run -- p2` で確認してください。
+### 練習2（`Practice.cs`）
+
+`Practice.cs` の練習2（`EnemyReaction`・`ClampHp`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p2
+```
 
 ---
 
@@ -232,7 +243,13 @@ if (enemyCount > 0 && totalHp / enemyCount < 10)
 
 範囲判定は数学のように `0 <= value <= 100` とは書けません。`<=` は左から結合するため `0 <= value` が `bool` になり、続く `bool <= 100` がコンパイルエラー（`CS0019`）になるからです。C では `0 <= value` が整数 `0` か `1` になって通り常に真と判定される不具合になりますが、C# は `bool` と `int` を厳密に区別するためコンパイル時に検出されます。範囲判定は必ず `&&` で2つの比較に分けます。
 
-> **練習（第3節）**: `Practice.cs` の練習3（`CanBuy`・`IsLowAverageHp`）を解き、`dotnet run -- p3` で確認してください。
+### 練習3（`Practice.cs`）
+
+`Practice.cs` の練習3（`CanBuy`・`IsLowAverageHp`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p3
+```
 
 ---
 
@@ -266,7 +283,13 @@ string label = $"状態: {(isPaused ? "ポーズ中" : "プレイ中")}";
 
 条件演算子は「条件に応じて値を1つ選ぶだけ」の場面に適します。分岐ごとに複数処理を行う場合や3分岐以上では `if` や `switch` のほうが読みやすくなります。
 
-> **練習（第4節）**: `Practice.cs` の練習4（`DashSpeed`・`PauseLabel`）を解き、`dotnet run -- p4` で確認してください。
+### 練習4（`Practice.cs`）
+
+`Practice.cs` の練習4（`DashSpeed`・`PauseLabel`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p4
+```
 
 ---
 
@@ -319,7 +342,13 @@ switch (stageNumber)
 
 `switch` は第7章（`enum` と状態管理）で、敵の「待機中」「追跡中」「攻撃中」を切り替える処理でも使います。
 
-> **練習（第5節）**: `Practice.cs` の練習5（`ItemName`・`StageTheme`）を解き、`dotnet run -- p5` で確認してください。
+### 練習5（`Practice.cs`）
+
+`Practice.cs` の練習5（`ItemName`・`StageTheme`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p5
+```
 
 ---
 
@@ -356,9 +385,17 @@ string grade = score switch
 };
 ```
 
+なお、`switch` 式は `+`・`-`・`%` などの算術演算子より優先順位が高いため、`a - b switch { ... }` や `i % 3 switch { ... }` と書くと `b` や `3` だけが `switch` の対象になります。計算結果を `switch` 式へ渡すときは、`(a - b) switch { ... }` のように式全体を丸括弧で囲みます。
+
 練習6 で定数パターンと関係パターンを1問ずつ書き、章末の総合演習は `if`・`switch` 文・`switch` 式のいずれで書いても構いません。実際の Unity や C# コードで頻出するため、読み取れるようにしておきます。
 
-> **練習（第6節）**: `Practice.cs` の練習6（`StageBgm`・`DifficultyLabel`）を解き、`dotnet run -- p6` で確認してください。
+### 練習6（`Practice.cs`）
+
+`Practice.cs` の練習6（`StageBgm`・`DifficultyLabel`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p6
+```
 
 ---
 
@@ -385,7 +422,13 @@ Console.WriteLine(message);
 
 ここで初期値 `= ""` を省いて `string message;` とすると、`hp > 0` のコードパスで代入されずに `Console.WriteLine` へ到達するためコンパイルエラー（`CS0165`）になります。C# コンパイラはどのコードパスを通っても読み取り前に代入されているかを静的に検査します（**確実な代入** / definite assignment）。逆に、`if` と `else` の両方で代入していればすべてのコードパスで代入が保証されるため、宣言時の初期値は不要です。
 
-> **練習（第7節）**: `Practice.cs` の練習7（`GameOverMessage`）を解き、`dotnet run -- p7` で確認してください。
+### 練習7（`Practice.cs`）
+
+`Practice.cs` の練習7（`GameOverMessage`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p7
+```
 
 ---
 
@@ -400,7 +443,13 @@ Console.WriteLine(message);
 
 Unity には同等の `Mathf.Max`・`Mathf.Min` に加え、値を指定範囲に収める `Mathf.Clamp(値, 最小, 最大)` があり、「最低1ダメージ」を `Mathf.Max(1, attack - defense)` と1行で書く形がよく使われます。ただし章末の総合演習では分岐を自力で書けるようにするため `Math.Max` / `Math.Min` を使わず `if` で実装します。
 
-> **練習（第8節）**: `Practice.cs` の練習8（`MinOneDamageWithMath`・`CapHpWithMath`）を解き、`dotnet run -- p8` で確認してください。
+### 練習8（`Practice.cs`）
+
+`Practice.cs` の練習8（`MinOneDamageWithMath`・`CapHpWithMath`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p8
+```
 
 ---
 
@@ -499,102 +548,7 @@ dotnet run          # 練習問題と総合演習をすべて採点
 | CS0103 | 指定した名前が現在のコンテキストに存在しません。 | `if` の `{ }` 内で宣言した変数を外で参照している |
 | CS0019 | 指定した演算子はその型の組み合わせに適用できません。 | `0 <= x <= 100`（`bool <= int`）や `"S" > "A"` を書いている |
 
-コンパイルが通っても結果が意図と異なる場合は、`else if` の順番逆転、`>` と `>=` の境界値ずれ、`{ }` 省略による範囲違いの3点を確認してください。
-
----
-
-## 12. 確認クイズ
-
-演習がすべて ✅ になったら、実行せずに頭の中で答えを考えてから解答を開いてください。
-
-**Q1.** `hp` が `0` のとき、コンソールに何が表示されますか。
-
-```csharp
-if (hp > 50)
-{
-    Console.WriteLine("元気");
-}
-else if (hp > 0)
-{
-    Console.WriteLine("ピンチ");
-}
-Console.WriteLine("ターン終了");
-```
-
-<details><summary>答え</summary>
-
-`ターン終了` だけが表示されます。`hp > 50` も `hp > 0` も `false` であり `else` もないため、`if` のブロックはいずれも実行されません。最後の行は `if` の外にあるため、`hp` の値に関係なく実行されます。
-
-</details>
-
-**Q2.** `isGrounded` が `false`、`hasDoubleJump` が `true`、`jumpPressed` が `true` のとき、`canJump` の値はどうなりますか。
-
-```csharp
-bool canJump = jumpPressed && (isGrounded || hasDoubleJump);
-```
-
-<details><summary>答え</summary>
-
-`true` になります。まず `( )` の中が評価され、`false || true` は `true` になります。次に `true && true` が評価され、結果は `true` になります。
-
-</details>
-
-**Q3.** 次のコードにはどのような問題がありますか。また、C で同じコードを書いた場合はどうなっていたでしょうか。
-
-```csharp
-int lives = 3;
-if (lives = 0)
-{
-    Console.WriteLine("ゲームオーバー");
-}
-```
-
-<details><summary>答え</summary>
-
-`==`（等値比較）を書くべき箇所に `=`（代入）を書いています。C# では代入式 `lives = 0` の評価結果が `int` 型の `0` であり `bool` 型ではないため、コンパイルエラー（`CS0029`）になります。一方、C ではコンパイルが通り、`lives` に `0` が代入されたうえで条件が偽（`0`）とみなされるため、「残機が勝手に `0` になるのにゲームオーバーも表示されない」という不具合になっていました。
-
-</details>
-
-**Q4.**（第1章の復習）次のメソッドに `IsHalfOrMore(60, 100)` を渡すと、何が返りますか。また、正しく動くように直すにはどう書き換えればよいでしょうか。
-
-```csharp
-public static bool IsHalfOrMore(int currentHp, int maxHp)
-{
-    float ratio = currentHp / maxHp;
-    return ratio >= 0.5f;
-}
-```
-
-<details><summary>答え</summary>
-
-`false` が返ります。`currentHp / maxHp` は `int` どうしの割り算であるため、`60 ÷ 100` の小数部分が切り捨てられて `0` になり、`0f >= 0.5f` が `false` と評価されるからです。直すには `(float)currentHp / maxHp` と書き、割り算の前に片方を `float` へキャストします。条件分岐の結果が意図と異なるときは、条件に使う値の計算過程も確認してください。
-
-</details>
-
-**Q5.** 次の `switch` 式で、`hour` が `12` のとき、`greeting` の値はどうなりますか。
-
-```csharp
-string greeting = hour switch
-{
-    < 12  => "おはよう",
-    < 18  => "こんにちは",
-    _     => "こんばんは",
-};
-```
-
-<details><summary>答え</summary>
-
-`"こんにちは"` になります。上から順に照合すると、`12 < 12` は `false` です。次の `12 < 18` が `true` であるため、`"こんにちは"` が選ばれます。
-
-</details>
-
-**Q6.** 「HP が 30% 以下で、かつ回復薬を持っているなら回復する」という仕様を条件式で表すとどうなりますか。使える変数は `hpRatio`（`float`）と `potionCount`（`int`）の2つとします。
-
-<details><summary>答え</summary>
-
-`hpRatio <= 0.3f && potionCount > 0` です。「回復薬を持っている」を直接表す `bool` 変数がないため、「個数が 0 より多い」という比較式に置き換えて `bool` 値を作ります。
-
-</details>
+コンパイルが通っても結果が意図と異なる場合は、①`else if` の順番逆転、②`>` と `>=` の境界値ずれ、③`{ }` 省略による範囲違い、④条件に使う割合を `int` 除算で計算して `0` になっていないかの4点を確認してください。
 
 ---
 

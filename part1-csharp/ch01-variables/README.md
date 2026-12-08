@@ -24,7 +24,6 @@
 - [7. Unity ではこう見える](#7-unity-ではこう見える)
 - [8. 演習](#8-演習)
 - [9. よくあるエラー](#9-よくあるエラー)
-- [10. 確認クイズ](#10-確認クイズ)
 - [まとめ](#まとめ)
 
 ## この章のゴール
@@ -53,7 +52,13 @@ Console.WriteLine(hp);  // 現在の hp（70）をコンソールに表示
 - 文の末尾には `;`（セミコロン）を書きます。書き忘れるとコンパイルエラーになります。
 - `=` は「左右が等しい」という意味ではなく、右辺全体を評価した結果を左辺の変数へ格納する代入演算子です。そのため、`hp = hp - 30;` のように同じ変数を使って値を更新できます。
 
-> **練習（第1節）**: `Practice.cs` の練習1（`UpdateScore`・`UpdateHp`）を解き、`dotnet run -- p1` で確認してください。
+### 練習1（`Practice.cs`）
+
+`Practice.cs` の練習1（`UpdateScore`・`UpdateHp`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p1
+```
 
 ---
 
@@ -66,13 +71,13 @@ Console.WriteLine(hp);  // 現在の hp（70）をコンソールに表示
 | `int` | 32ビット符号付き整数（約 -21億〜+21億） | `100`, `-5`, `0` | HP、スコア、残機、所持金 |
 | `float` | 単精度浮動小数点数（小数を含む数値） | `3.5f`, `0.1f` | 移動速度、座標、経過時間、割合 |
 | `bool` | 真偽値（`true` または `false`） | `true`, `false` | 生存状態、接地判定、ポーズ中かどうか |
-| `string` | 文字列（文字の並び） | `"Minato"` | プレイヤー名、画面メッセージ |
+| `string` | 文字列（文字の並び） | `"Player"` | プレイヤー名、画面メッセージ |
 
 ```csharp
 int score = 0;
 float speed = 5.5f;
 bool isGrounded = true;
-string playerName = "Minato";
+string playerName = "Player";
 ```
 
 各文は左から「型・変数名・`= 初期値`・`;`」の順で構成されます。
@@ -115,7 +120,13 @@ C# と Unity では次の慣習に従います（なお、C# は大文字と小�
 - `bool` 変数は `is〜`・`has〜`・`can〜` で始め、`true` / `false` が表す状態を名前から読み取れるようにします。例: `isDead`、`hasKey`、`canJump`
 - `a` や `x2` のように用途が分からない名前は避けます。
 
-> **練習（第2節）**: `Practice.cs` の練習2（`DefaultMoveSpeed`・`DashSpeed`）を解き、`dotnet run -- p2` で確認してください。
+### 練習2（`Practice.cs`）
+
+`Practice.cs` の練習2（`DefaultMoveSpeed`・`DashSpeed`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p2
+```
 
 ---
 
@@ -168,7 +179,13 @@ float ratio = (float)currentHp / maxHp;   // 0.5f（割り算の前にキャス�
 
 なお、割られる数が負のときは余りも負になります（例: `-1 % 4` は `-1`）。C99 以降の C と同じ仕様であるため、負の値を循環させる場合は補正が必要です。
 
-> **練習（第3節）**: `Practice.cs` の練習3（`HitRate`・`NextAnimFrame`）を解き、`dotnet run -- p3` で確認してください。
+### 練習3（`Practice.cs`）
+
+`Practice.cs` の練習3（`HitRate`・`NextAnimFrame`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p3
+```
 
 ---
 
@@ -179,7 +196,7 @@ float ratio = (float)currentHp / maxHp;   // 0.5f（割り算の前にキャス�
 `string` どうしを `+` でつなぐと新しい文字列が作られます。C と異なり、演算子だけで連結でき、片方が `string` であればもう片方の `int` などの数値も文字列へ変換されたうえで連結されます。
 
 ```csharp
-string name = "Minato";
+string name = "Player";
 string message = "ようこそ、" + name + "さん";
 ```
 
@@ -189,7 +206,7 @@ string message = "ようこそ、" + name + "さん";
 
 ```csharp
 int level = 3;
-string tag = $"{name} Lv.{level}";       // "Minato Lv.3"
+string tag = $"{name} Lv.{level}";       // "Player Lv.3"
 string info = $"次のレベルまで {100 - 40}"; // "次のレベルまで 60"
 ```
 
@@ -209,7 +226,13 @@ $"{t:F2}"      // "3.14" … 小数点以下を2桁の固定小数点形式に�
 
 `00` は「最低2桁の0埋め」であるため、3桁以上の値（例: `125`）を渡しても切り捨てられず `"125"` になります。`0.0` や `F2` では指定桁数より下の位が丸められます。タイマー（`02:05`）やスコア（`000150`）の桁数をそろえるときに使います。
 
-> **練習（第4節）**: `Practice.cs` の練習4（`FormatNameTag`・`FormatScore`）を解き、`dotnet run -- p4` で確認してください。
+### 練習4（`Practice.cs`）
+
+`Practice.cs` の練習4（`FormatNameTag`・`FormatScore`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p4
+```
 
 ---
 
@@ -235,7 +258,13 @@ bool isAlive = hp > 0;   // true
 
 比較結果を条件分岐に使う方法は、第2章の `if` 文で扱います。
 
-> **練習（第5節）**: `Practice.cs` の練習5（`IsAlive`・`CanAfford`）を解き、`dotnet run -- p5` で確認してください。
+### 練習5（`Practice.cs`）
+
+`Practice.cs` の練習5（`IsAlive`・`CanAfford`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p5
+```
 
 ---
 
@@ -290,7 +319,13 @@ void Update()
 }
 ```
 
-> **練習（第6節）**: `Practice.cs` の練習6（`TakeDamage`・`TakeTwoHits`）を解き、`dotnet run -- p6` で確認してください。
+### 練習6（`Practice.cs`）
+
+`Practice.cs` の練習6（`TakeDamage`・`TakeTwoHits`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p6
+```
 
 ---
 
@@ -326,7 +361,7 @@ public class Player : MonoBehaviour
 |---|---|
 | `moveSpeed` / `hp` / `isAlive` の宣言 | クラスが持つ変数（フィールド、第4章）の宣言と初期化です。`[SerializeField]` を付けると Unity の Inspector 画面から値を編集できます（第9章）。 |
 | `void Update()` | 値を返さないメソッドです。Unity が毎フレーム自動で呼び出します（第10章）。 |
-| `x = x + moveSpeed * Time.deltaTime;` | 演習3 と同じ計算です。`Time.deltaTime` には前フレームからの経過秒数が入ります。 |
+| `x = x + moveSpeed * Time.deltaTime;` | 演習3 と同じ計算です。`Time.deltaTime` には前フレームからの経過秒数が入ります。1秒あたりの速さに経過秒数を掛けることで、フレームレートが 60fps から 30fps へ変動しても1秒あたりの移動量を一定に保てます。 |
 | `public void TakeDamage(int damage)` | 引数 `damage` を受け取り、値を返さないメソッドです。 |
 | `hp -= damage;` / `isAlive = hp > 0;` | 練習6-1 の複合代入と、練習5-1 の比較式による `bool` 代入です。 |
 
@@ -375,81 +410,6 @@ dotnet run          # 練習問題と総合演習をすべて採点
 | CS0165 | 未割り当てのローカル変数を使用しています。 | 宣言だけして代入前に読み取っている |
 | CS0103 | 指定した名前が現在のコンテキストに存在しません。 | 変数名の打ち間違い（`hp` と `Hp` は別名） |
 | CS0161 | すべてのコードパスが値を返すわけではありません。 | `return` 文を消している（詳細は第2章） |
-
----
-
-## 10. 確認クイズ
-
-演習がすべて ✅ になったら、実行せずに頭の中で答えを考えてから解答を開いてください。
-
-**Q1.** 最後の `a` の値はいくつになりますか。
-
-```csharp
-int a = 10;
-a += 5;
-a = a * 2;
-a--;
-```
-
-<details><summary>答え</summary>
-
-`29` です。`a` の値は `10` → `15` → `30` → `29` と変化します。
-
-</details>
-
-**Q2.** `result` の値はいくつになりますか。
-
-```csharp
-int kills = 7;
-int deaths = 2;
-float result = kills / deaths;
-```
-
-<details><summary>答え</summary>
-
-`3f`（3）です。右辺の `kills / deaths` は `int` どうしの割り算であるため、`7 ÷ 2 = 3.5` の小数部分が切り捨てられて `3` になり、そのあとで `float` 型の変数へ代入されます。`3.5f` を得るには `(float)kills / deaths` と書きます。
-
-</details>
-
-**Q3.** コンソールに何が表示されますか。
-
-```csharp
-int coins = 3;
-Console.WriteLine($"コイン: {coins * 100:0000}");
-```
-
-<details><summary>答え</summary>
-
-`コイン: 0300` と表示されます。`{ }` の中で `coins * 100` が評価されて `300` になり、書式指定 `0000` によって最低4桁になるよう左に `0` が補われます。
-
-</details>
-
-**Q4.** 次のコードにはどのような問題がありますか。
-
-```csharp
-public static void Heal(int hp, int amount)
-{
-    hp += amount;
-}
-
-int playerHp = 50;
-Heal(playerHp, 30);
-// playerHp は 80 になってほしい
-```
-
-<details><summary>答え</summary>
-
-`playerHp` は `50` のまま変わりません。引数 `hp` には `playerHp` の値のコピーが渡される（値渡し）ため、メソッドの中で `hp` を加算しても呼び出し元の `playerHp` には反映されないからです。直すには、`Heal` の戻り値の型を `int` にして計算後の値を `return` し、呼び出し側で `playerHp = Heal(playerHp, 30);` と受け取ります。
-
-</details>
-
-**Q5.** 敵が1秒で3マス進むようにしたいとします。60fps のゲームでは、1フレームあたり何マス進めればよいでしょうか。また、Unity ではなぜ `speed * Time.deltaTime` と書くのでしょうか。
-
-<details><summary>答え</summary>
-
-60fps なら `3 ÷ 60 = 0.05` マスです。しかし実際のゲームではフレームレートが一定とは限らず、処理が重い場面では 30fps などに低下することがあります。1フレームあたりの移動量を `0.05` マスに固定していると、30fps のときには1秒間で `1.5` マスしか進めません。毎フレーム「1秒あたりの速さ × 前のフレームからの経過秒数」だけ移動させることで、フレームレートが変動しても1秒あたりの移動量を一定に保てます。これが `Time.deltaTime` を掛ける理由です。
-
-</details>
 
 ---
 

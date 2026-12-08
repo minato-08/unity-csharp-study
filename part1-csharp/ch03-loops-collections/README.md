@@ -30,7 +30,6 @@
   - [演習8 の LongestCombo の状態変化](#演習8-の-longestcombo-の状態変化)
   - [演習9 の NearestAlive の探索手順](#演習9-の-nearestalive-の探索手順)
 - [12. よくあるエラー](#12-よくあるエラー)
-- [13. 確認クイズ](#13-確認クイズ)
 - [まとめ](#まとめ)
 
 ## この章のゴール
@@ -86,7 +85,13 @@ int last = hps[hps.Length - 1];     // 0（末尾の要素）
 
 長さ `3` の配列で有効なインデックスは `0`、`1`、`2` のみです。`hps[3]` や `hps[-1]`、空配列（`Length == 0`）への `arr[0]` は実行時に `IndexOutOfRangeException` で停止します。
 
-> **練習（第1節）**: `Practice.cs` の練習1（配列の宣言・読み書き・`Length`）を解き、`dotnet run -- p1` で確認してください。
+### 練習1（`Practice.cs`）
+
+`Practice.cs` の練習1（配列の宣言・読み書き・`Length`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p1
+```
 
 ---
 
@@ -125,7 +130,13 @@ for (int i = hps.Length - 1; i >= 0; i--)
 
 空配列（`Length == 0`）では `i` の初期値が `-1` となり、最初の判定 `-1 >= 0` が `false` になるため本体は1回も実行されません。この逆順の反復は第9節の `List` 削除で使います。
 
-> **練習（第2節）**: `Practice.cs` の練習2（`for` 文 — 順方向・逆順）を解き、`dotnet run -- p2` で確認してください。
+### 練習2（`Practice.cs`）
+
+`Practice.cs` の練習2（`for` 文 — 順方向・逆順）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p2
+```
 
 ---
 
@@ -152,7 +163,13 @@ foreach (int hp in hps)
 | インデックスを使う、または2つの配列を同じ番号で読む | `for` |
 | 逆順・途中から・1つおきに回す | `for` |
 
-> **練習（第3節）**: `Practice.cs` の練習3（`foreach` 文）を解き、`dotnet run -- p3` で確認してください。
+### 練習3（`Practice.cs`）
+
+`Practice.cs` の練習3（`foreach` 文）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p3
+```
 
 ---
 
@@ -191,7 +208,13 @@ foreach (int hp in hps)
 }
 ```
 
-> **練習（第4節）**: `Practice.cs` の練習4（`while` / `break` / `continue`）を解き、`dotnet run -- p4` で確認してください。
+### 練習4（`Practice.cs`）
+
+`Practice.cs` の練習4（`while` / `break` / `continue`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p4
+```
 
 ---
 
@@ -252,7 +275,13 @@ return -1;          // 全要素で見つからなかった場合だけ実行
 
 何番目の要素かを返すため `for` を使い、一致した瞬間に `return i;` で抜けることで、重複があっても先頭に最も近いインデックスを返します。未発見の戻り値 `-1` は有効なインデックス（`0` 以上）と重ならないため広く定着した慣習です。
 
-> **練習（第5節）**: `Practice.cs` の練習5（ループの基本パターン）を解き、`dotnet run -- p5` で確認してください。
+### 練習5（`Practice.cs`）
+
+`Practice.cs` の練習5（ループの基本パターン）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p5
+```
 
 ---
 
@@ -285,7 +314,13 @@ Console.WriteLine(a[0]);   // 99
 
 `int[] b = a;` では要素がコピーされず、`a` と `b` は**メモリ上の同じ1つの配列**を指します（C の `int *b = a;` に対応）。メソッドの引数へ配列を渡した場合も同じ仕組みで、コピーされるのはメモリ上の位置を示す値（第5章で**参照**と呼びます）だけであり、メソッド内で `values[0]` を書き換えると元の配列も書き換わります。練習6や総合演習4で「新しい配列を作って返す」と指定しているのは、呼び出し元の配列を破壊しないためです（値型と参照型の詳細は第5章）。
 
-> **練習（第6節）**: `Practice.cs` の練習6（配列を作って返す）を解き、`dotnet run -- p6` で確認してください。
+### 練習6（`Practice.cs`）
+
+`Practice.cs` の練習6（配列を作って返す）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p6
+```
 
 ---
 
@@ -326,7 +361,13 @@ List<string> bag = new List<string> { "剣", "盾" };   // コレクション初
 | 要素数が固定（出現地点、曜日、装備スロットなど） | 配列（Unity の Inspector 設定でも多用） |
 | 実行中に要素数が増減（現在いる敵、インベントリ、飛んでいる弾など） | `List<T>` |
 
-> **練習（第7節）**: `Practice.cs` の練習7（`List<T>` の基本操作）を解き、`dotnet run -- p7` で確認してください。
+### 練習7（`Practice.cs`）
+
+`Practice.cs` の練習7（`List<T>` の基本操作）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p7
+```
 
 ---
 
@@ -372,7 +413,13 @@ if (prices.TryGetValue("弓", out int price))
 
 `TryGetValue` はキーがあれば `out` 引数 `price` に値を代入して `true` を返し、未登録なら既定値（`int` は `0`）を代入して `false` を返します。検索が1回で済むため実務の C# や Unity では方法2が標準です。`out` は C のポインタ渡し（`scanf("%d", &x)` や `bool try_get(const char *k, int *out)`）に対応し、C# ではメソッド終了前の代入をコンパイラが強制します。
 
-> **練習（第8節）**: `Practice.cs` の練習8（`Dictionary<TKey, TValue>` と `TryGetValue`）を解き、`dotnet run -- p8` で確認してください。
+### 練習8（`Practice.cs`）
+
+`Practice.cs` の練習8（`Dictionary<TKey, TValue>` と `TryGetValue`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p8
+```
 
 ---
 
@@ -426,7 +473,13 @@ for (int i = hps.Count - 1; i >= 0; i--)
 
 **方法2（新しい `List` への抽出）**: 元の `List` を直接書き換えずに済むなら、残したい要素だけを新しい `List` へ `Add` します（総合演習5がこの方針）。反復元の `List` を変更しないため例外もずれも起きず、元のデータも保てます。
 
-> **練習（第9節）**: `Practice.cs` の練習9（ループ中の `List` からの安全な削除）を解き、`dotnet run -- p9` で確認してください。
+### 練習9（`Practice.cs`）
+
+`Practice.cs` の練習9（ループ中の `List` からの安全な削除）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p9
+```
 
 ---
 
@@ -550,111 +603,6 @@ dotnet run          # 全問を採点し、小計と合計を表示
 | `CS0165` | 未代入のローカル変数を使用 | `int total;` の `= 0` を書き忘れ |
 
 エラーが出ずに結果が合わない場合は、①合計・計数用の変数をループ内で宣言していないか、②最大値の初期値を `0` にして負数配列で更新されなくなっていないか、③位置探索の `return -1;` をループ内（`else` 節など）に書いていないかの3点を確認してください。
-
----
-
-## 13. 確認クイズ
-
-練習問題と総合演習がすべて ✅ になったら、実行せずに頭の中で結果を追ってから答えを開いてください。
-
-**Q1.** 最後の `total` の値はいくつでしょうか。
-
-```csharp
-int[] values = { 3, 5, 7 };
-int total = 0;
-for (int i = 0; i < values.Length; i++)
-{
-    if (i == 1)
-    {
-        continue;
-    }
-    total += values[i];
-}
-```
-
-<details><summary>答え</summary>
-
-`10` です。`i == 1` は要素の値ではなくインデックスの比較であり、`i` が `1`（要素 `5`）の周だけ `continue` で加算を飛ばして `i++` へ進みます。加算されるのは `3` と `7` のみです。
-</details>
-
-**Q2.** 次のコードでは、どこで何が起きますか。
-
-```csharp
-int[] hps = new int[3];
-for (int i = 1; i <= 3; i++)
-{
-    hps[i] = 100;
-}
-```
-
-<details><summary>答え</summary>
-
-`i` が `3` の周の `hps[3] = 100;` で `IndexOutOfRangeException` が送出されて停止します。長さ `3` の有効なインデックスは `0`〜`2` のみで、`i = 1` 開始のため `hps[0]` も `0` のまま残ります（C なら配列外メモリを破壊します）。正しくは `for (int i = 0; i < hps.Length; i++)` です。
-</details>
-
-**Q3.** 最後に何が表示されますか。
-
-```csharp
-List<int> list = new List<int> { 10, 20, 30 };
-list.RemoveAt(0);
-list.Add(40);
-Console.WriteLine($"{list[0]} {list.Count}");
-```
-
-<details><summary>答え</summary>
-
-`20 3` です。`RemoveAt(0)` で `10` が消えて `[20, 30]` に詰まり、`Add(40)` で `[20, 30, 40]` となるため、`list[0]` は `20`、`list.Count` は `3` です。
-</details>
-
-**Q4.**（第2章の復習）最後の `sum` の値はいくつでしょうか。
-
-```csharp
-int sum = 0;
-for (int i = 0; i < 4; i++)
-{
-    sum += i % 3 switch
-    {
-        0 => 10,
-        _ => 1,
-    };
-}
-```
-
-<details><summary>答え</summary>
-
-`0` です。`switch` 式は `%` より優先順位が高いため `i % (3 switch { ... })` と解釈され、`3 switch { 0 => 10, _ => 1 }` は常に `1` となります。毎周 `i % 1`（常に `0`）が足されるため `sum` は `0` のままです。余りで分岐するなら `(i % 3) switch { ... }` と括弧を付けます（その場合は `10 + 1 + 1 + 10 = 22`）。
-</details>
-
-**Q5.** 次のコードにはどのような問題がありますか。また、どのように直せばよいでしょうか。
-
-```csharp
-// enemies は敵の HP の List
-for (int i = 0; i < enemies.Count; i++)
-{
-    if (enemies[i] <= 0)
-    {
-        enemies.RemoveAt(i);
-    }
-}
-```
-
-<details><summary>答え</summary>
-
-先頭から回しながら `RemoveAt` を呼ぶと、後ろの要素が前へ詰まった直後に `i++` が進むため、削除直後の要素を飛ばしてしまいます。HP が `0` 以下の敵が連続していると1体が残ります。末尾から逆順に回す（`for (int i = enemies.Count - 1; i >= 0; i--)`）か、残す要素だけを新しい `List` へ集めて直します。
-</details>
-
-**Q6.** 次の1〜3のデータには、配列・`List`・`Dictionary` のどれを使うのが適していますか。
-
-1. プレイヤーが持っているアイテムと、それぞれの個数（「薬が3個」など）
-2. 画面上を飛んでいる弾（撃つたびに増え、何かに当たると消える）
-3. 1週間の曜日ごとのログインボーナス（7日分で固定）
-
-<details><summary>答え</summary>
-
-1. `Dictionary`（アイテム名から個数を引く `Dictionary<string, int>`）
-2. `List`（実行中に弾の個数が増減するため）
-3. 配列（要素数が `7` で固定のため `int[] bonus = new int[7];`）
-</details>
 
 ---
 

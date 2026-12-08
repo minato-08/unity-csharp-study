@@ -32,7 +32,6 @@
   - [演習8の動作仕様](#演習8の動作仕様)
   - [演習9の動作仕様](#演習9の動作仕様)
 - [11. よくあるエラー](#11-よくあるエラー)
-- [12. 確認クイズ](#12-確認クイズ)
 - [まとめ](#まとめ)
 
 ## この章のゴール
@@ -96,7 +95,13 @@ Enemy slime = new Enemy("スライム", 30);    // ヒープ上の別領域に E
 
 参照型のオブジェクト本体は `new` 時にヒープ上の別領域へ確保され（C の `malloc` に相当）、`Name`・`MaxHp`・`Hp` は参照先の本体に格納されます。ある型が値型か参照型かは定義で判別でき（`struct` なら値型、`class` なら参照型）、VS Code で型名にカーソルを合わせれば確認できます。
 
-> **練習（第1節）**: `Practice.cs` の練習1（値型と参照型の区別）を解き、`dotnet run -- p1` で確認してください。
+### 練習1（`Practice.cs`）
+
+`Practice.cs` の練習1（値型と参照型の区別）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p1
+```
 
 ---
 
@@ -160,7 +165,13 @@ Console.WriteLine(arr[0]);   // 99
 
 独立した配列が必要なときは、`new int[arr.Length]` で同じ長さの新配列を確保し、`for` ループで要素を1つずつコピーします（練習2・演習1）。
 
-> **練習（第2節）**: `Practice.cs` の練習2（代入とコピー）を解き、`dotnet run -- p2` で確認してください。
+### 練習2（`Practice.cs`）
+
+`Practice.cs` の練習2（代入とコピー）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p2
+```
 
 ---
 
@@ -218,7 +229,13 @@ AddScore(ref total, 100);     // total は 100 になる
 
 参照型に `ref` を付ければ再代入も呼び出し元へ反映できます。Unity では `Physics.Raycast(ray, out RaycastHit hit)` のように `out` が頻出します（第12章）。この章では「`ref`・`out` が付いた引数は呼び出し元の変数自体を書き換えられる」と読み取れるようにしておきます。
 
-> **練習（第3節）**: `Practice.cs` の練習3（メソッドの引数渡し）を解き、`dotnet run -- p3` で確認してください。
+### 練習3（`Practice.cs`）
+
+`Practice.cs` の練習3（メソッドの引数渡し）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p3
+```
 
 ---
 
@@ -257,7 +274,13 @@ t.Position = pos;        // 3. set で書き戻す（練習4・演習3）
 
 設計で迷った場合は `class` を選びます。この段階では、Unity の `Vector3` 等が `struct` であること、代入でコピーが生じること、プロパティ経由の部分変更で CS1612 が起きることの3点を押さえておきます。
 
-> **練習（第4節）**: `Practice.cs` の練習4（`struct` 型プロパティの書き換えと CS1612）を解き、`dotnet run -- p4` で確認してください。
+### 練習4（`Practice.cs`）
+
+`Practice.cs` の練習4（`struct` 型プロパティの書き換えと CS1612）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p4
+```
 
 ---
 
@@ -285,7 +308,13 @@ foreach (Vec2 v in points)
 
 `List<Vec2>` の要素を変更したいときは、第4節と同じ手順で `for` ループのインデックスを使い、取り出して書き換えて戻します。
 
-> **練習（第5節）**: `Practice.cs` の練習5（`foreach` の反復変数と参照型・値型）を解き、`dotnet run -- p5` で確認してください。
+### 練習5（`Practice.cs`）
+
+`Practice.cs` の練習5（`foreach` の反復変数と参照型・値型）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p5
+```
 
 ---
 
@@ -310,7 +339,13 @@ Console.WriteLine(x == z);         // True: 同じオブジェクトを指して
 
 `string` は参照型ですが、`==` が特別に定義されており文字列の内容を比較する**値の等価性**で判定します（`"スライム" == "スラ" + "イム"` は `True`）。さらに一度生成すると内部の文字配列を変更できない**不変**（immutable）な型であり、`s += "!";` は元の文字列を書き換えずに新しい `string` を作って `s` へ入れ直します。そのため代入・引数渡し・比較では値型に近い感覚で扱え、演習4の `e.Name == name` も内容で比較されます。
 
-> **練習（第6節）**: `Practice.cs` の練習6（`==` 演算子による比較）を解き、`dotnet run -- p6` で確認してください。
+### 練習6（`Practice.cs`）
+
+`Practice.cs` の練習6（`==` 演算子による比較）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p6
+```
 
 ---
 
@@ -371,7 +406,13 @@ if (target != null && !target.IsDead)        // 短絡評価: 左辺が false �
 
 `int hp = null;` や `Vec2 pos = null;` はコンパイルエラー CS0037 になります。値型には必ず何らかの値（Unity の `Vector3` なら既定値 `(0, 0, 0)`）が入っているため、値型へのアクセス自体で `NullReferenceException` は起きません。なお、値型に `null` 状態を追加する**null 許容値型**（`int?`）もありますが、この教材では扱いません。
 
-> **練習（第7節）**: `Practice.cs` の練習7（`null` チェックと `?.` / `??`）を解き、`dotnet run -- p7` で確認してください。
+### 練習7（`Practice.cs`）
+
+`Practice.cs` の練習7（`null` チェックと `?.` / `??`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p7
+```
 
 ---
 
@@ -395,7 +436,13 @@ if (found != null) Console.WriteLine($"{found.Name} が倒れています");
 
 戻り値は `List` 内の本体を指す参照であるため、`found.TakeDamage(10)` を呼べば `List` 内の敵の `Hp` が直接減ります（練習8・演習4）。
 
-> **練習（第8節）**: `Practice.cs` の練習8（`null` を返す検索メソッド）を解き、`dotnet run -- p8` で確認してください。
+### 練習8（`Practice.cs`）
+
+`Practice.cs` の練習8（`null` を返す検索メソッド）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p8
+```
 
 ---
 
@@ -527,132 +574,7 @@ dotnet run          # 練習問題＋総合演習のすべて
 | `CS0037` | 値型の変数に `null` を代入した | `int hp = null;` や `Vec2 pos = null;`。値型には `null` を入れられません |
 | `CS0165` | 未代入のローカル変数を読んだ | `Enemy e;` の宣言直後に `e.Hp` を読んでいます。ローカル変数には既定値が自動設定されません |
 
-エラーが出ないのに結果がおかしい場合は、①参照型をそのまま代入して共有していないか、②`struct` のコピー側だけを変更していないか、③`transform.position` の書き戻しを忘れていないか、④メソッド内で仮引数へ再代入して呼び出し元が変わると思い込んでいないかを確認します。
-
----
-
-## 12. 確認クイズ
-
-演習がすべて ✅ になったら、実行せずに答えを考えてから解答を開いてください。
-
-**Q1.** 最後に何が表示されますか。
-
-```csharp
-Enemy a = new Enemy("スライム", 30);
-Enemy b = new Enemy("スライム", 30);
-Enemy c = a;
-c.TakeDamage(10);
-Console.WriteLine($"{a == b} {a == c} {a.Hp} {b.Hp}");
-```
-
-<details><summary>答え</summary>
-
-`False True 20 30` です。`a` と `b` は別々に `new` した別オブジェクトのため `a == b` は `false`、`c` は `a` の参照コピーなので `a == c` は `true` です。`c.TakeDamage(10)` は `a` と同一のオブジェクトを減らすため `a.Hp` は `20`、別オブジェクトの `b.Hp` は `30` のままです。
-</details>
-
-**Q2.** 次の呼び出し後、`hps[0]` と `boss.Hp` はいくつになりますか。
-
-```csharp
-static void ResetFirst(int[] arr)
-{
-    arr[0] = 0;
-}
-
-static void ResetHp(int hp)
-{
-    hp = 0;
-}
-
-int[] hps = { 30, 50 };
-ResetFirst(hps);
-Enemy boss = new Enemy("ボス", 500);
-ResetHp(boss.Hp);
-```
-
-<details><summary>答え</summary>
-
-`hps[0]` は `0`、`boss.Hp` は `500` です。`ResetFirst` には配列の参照が渡るため同じ配列の `hps[0]` が `0` になります。一方 `ResetHp` に渡るのは値型 `int`（`500`）のコピーなので `boss` 本体には影響しません（変えるには `ResetHp(Enemy e)` で参照を受け取り `e.Hp = 0;` と書きます）。
-</details>
-
-**Q3.** コンパイルエラーになるものはどれですか。`Vec2` は `struct`、`Transform2D.Position` は `{ get; set; }` のプロパティ、`PlayerState.Position` はフィールドです（演習9）。
-
-1. `t.Position.Y = 3f;`（`t` は `Transform2D`） / 2. `player.Position.Y = 3f;`（`player` は `PlayerState`） / 3. `t.Position = new Vec2(1f, 3f);` / 4. `Vec2 v = t.Position; v.Y = 3f;`
-
-<details><summary>答え</summary>
-
-1 だけがコンパイルエラー（CS1612）です。1 はプロパティの `get` が返した一時コピーの `Y` への代入になるためエラーになります。2 はフィールドなので直接変更でき、3 はプロパティ全体への `set` のため問題ありません。4 はエラーになりませんがコピーを変えただけなので、反映するには `t.Position = v;` が必要です。
-</details>
-
-**Q4.** どの行で、何が `null` であるために例外が発生しますか。
-
-```csharp
-public class Party
-{
-    public List<Enemy> Members;
-}
-
-Party party = new Party();
-Enemy leader = null;
-Console.WriteLine(leader == null);               // (1)
-party.Members.Add(new Enemy("スライム", 30));    // (2)
-Console.WriteLine(leader.Name);                  // (3)
-```
-
-<details><summary>答え</summary>
-
-(2) で `party.Members` が `null` のため `NullReferenceException` が発生して止まります（(3) には到達しません）。(1) は比較のみなので `True` です。(2) は `Members` に `= new List<Enemy>()` がなく既定値 `null` のまま `.Add` を呼んでいます（`.` が複数ある行は `party` と `party.Members` の両方を疑います）。`Members` を初期化すると、今度は (3) で `leader` が `null` のため例外になります。
-</details>
-
-**Q5.**（第4章の復習）`RecordKill("スライム")` を初めて呼ぶと何が起きますか。修正方法も答えてください。
-
-```csharp
-private Dictionary<string, int> kills = new Dictionary<string, int>();
-
-public void RecordKill(string name)
-{
-    kills[name]++;
-}
-```
-
-<details><summary>答え</summary>
-
-`KeyNotFoundException` が発生します。`kills[name]++;` は `kills[name] = kills[name] + 1;` と等価で、未登録の `"スライム"` を右辺で読み取ろうとするためです。`if (kills.ContainsKey(name)) { kills[name]++; } else { kills[name] = 1; }` のように分岐します（`TryGetValue` でも同様です）。`kills[name] = 1;` は書き込みのみなので未登録キーでも新規登録されます。
-</details>
-
-**Q6.**（第4章の復習: 初期状態）次のクラスについて、(1) `new Invincibility()` 直後の `IsActive` は `true`・`false` のどちらか、(2) 「ステージ開始から 3 秒間は無敵にする」仕様なら何を追加すべきかを答えてください。
-
-```csharp
-public class Invincibility
-{
-    private float remaining;
-    public bool IsActive => remaining > 0f;
-    public void Begin(float seconds) { remaining = seconds; }
-    public void Tick(float deltaTime) { remaining -= deltaTime; }
-}
-```
-
-<details><summary>答え</summary>
-
-(1) `false` です（`remaining` の既定値 `0f` に対し `0f > 0f` が `false` のため）。(2) コンストラクタ `public Invincibility(float startSeconds) { remaining = startSeconds; }` を追加し `new Invincibility(3f)` で生成します。初期状態は判定式へ初期フィールド値を当てはめて仕様と照合します。
-</details>
-
-**Q7.** 次の `Clone` は演習9の実装として成立しているでしょうか。問題とゲーム上の不具合を答えてください。
-
-```csharp
-public PlayerState Clone()
-{
-    PlayerState copy = new PlayerState();
-    copy.Hp = Hp;
-    copy.Position = Position;
-    copy.Items = Items;
-    return copy;
-}
-```
-
-<details><summary>答え</summary>
-
-成立していません。`Hp` と `Position` は値型のため代入で独立しますが、`Items` は参照型の `List<string>` のため `copy.Items = Items;` がシャローコピーになり、元の `PlayerState` と同じ `List` を共有してしまいます。その結果、中間地点通過後に拾ったアイテムが保存側にも入り、再開時に持ち越す不具合が起きます。`copy.Items = new List<string>();` を作って要素を `foreach` で1つずつ `Add` してディープコピーします（`string` は不変型のため共有しても問題ありません）。
-</details>
+エラーが出ないのに結果がおかしい場合は、①参照型をそのまま代入して共有していないか、②`struct` のコピー側だけを変更していないか、③`transform.position` の書き戻しを忘れていないか、④メソッド内で仮引数へ再代入して呼び出し元が変わると思い込んでいないかを確認します。また、`party.Members.Add(...)` のように `.` が複数並ぶ行で `NullReferenceException` が起きた場合は、左から順に `party` と `party.Members` のどちらが `null` なのかを切り分けて確認します。
 
 ---
 

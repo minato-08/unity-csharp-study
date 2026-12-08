@@ -92,7 +92,7 @@ public static class Practice
     // ===== 練習4-1: キャラ頭上の名前タグ（文字列補間） =====
     // 文字列補間（$"..."）を使い、"{playerName} Lv.{level}" の形の文字列を返します。
     // 手順: 先頭に $ を付けた文字列の中で、変数を { } で囲みます。
-    // 例: FormatNameTag("Minato", 3) → "Minato Lv.3"
+    // 例: FormatNameTag("Player", 3) → "Player Lv.3"
     //     FormatNameTag("Slime", 12) → "Slime Lv.12"
     public static string FormatNameTag(string playerName, int level)
     {

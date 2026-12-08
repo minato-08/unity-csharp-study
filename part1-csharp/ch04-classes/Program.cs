@@ -40,7 +40,7 @@ if (args.Length == 0)
     Console.WriteLine($"合計: {practicePassed + exercisePassed} / {practiceTotal + exerciseTotal}");
     if (practicePassed == practiceTotal && exercisePassed == exerciseTotal)
     {
-        Console.WriteLine("全問正解です。README 最後の「確認クイズ」に取り組んだら第5章へ進んでください。");
+        Console.WriteLine("全問正解です。第4章は完了です。第5章へ進んでください。");
     }
     return;
 }
@@ -78,7 +78,7 @@ switch (target)
         PrintSummary("総合演習 結果", passed, total);
         if (passed == total)
         {
-            Console.WriteLine("総合演習は全問正解です。README 最後の「確認クイズ」にも取り組んでください。");
+            Console.WriteLine("総合演習は全問正解です。最後に `dotnet run` で練習問題と合わせた全問正解を確認してください。");
         }
         break;
     case "ex1": RunSingle("演習1（★☆☆）", RunExercise1); break;
@@ -136,10 +136,10 @@ void RunPractice2()
 void RunPractice3()
 {
     PracticeHero hero = null;
-    Run(() => { hero = Practice.CreateStarterHero("ミナト"); });
-    Check("練習3a CreateStarterHero(\"ミナト\") の Name", () => hero.Name, "ミナト");
-    Check("練習3a CreateStarterHero(\"ミナト\") の Level", () => hero.Level, 1);
-    Check("練習3a CreateStarterHero(\"ミナト\") の IsPoisoned", () => hero.IsPoisoned, false);
+    Run(() => { hero = Practice.CreateStarterHero("アリス"); });
+    Check("練習3a CreateStarterHero(\"アリス\") の Name", () => hero.Name, "アリス");
+    Check("練習3a CreateStarterHero(\"アリス\") の Level", () => hero.Level, 1);
+    Check("練習3a CreateStarterHero(\"アリス\") の IsPoisoned", () => hero.IsPoisoned, false);
 
     PracticeHero veteran = new PracticeHero { Name = "アレン", Level = 15, IsPoisoned = true };
     Check("練習3b ResetHero 後の Level", () => { Practice.ResetHero(veteran); return veteran.Level; }, 1);

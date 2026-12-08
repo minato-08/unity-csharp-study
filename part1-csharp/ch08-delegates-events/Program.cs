@@ -47,7 +47,7 @@ if (mode == "all")
     Console.WriteLine($"合計: {passed} / {total}");
     if (passed == total)
     {
-        Console.WriteLine("全問正解です。README 最後の「確認クイズ」を終えたら Part 1 は完了です。");
+        Console.WriteLine("全問正解です。第8章を終え、Part 1 は完了です。");
     }
 }
 else if (mode == "p" || mode == "practice")

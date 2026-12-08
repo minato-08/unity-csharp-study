@@ -38,7 +38,6 @@
   - [演習8 で作るものが、ゲームの中でどう動くか](#演習8-で作るものがゲームの中でどう動くか)
   - [演習9 で作るものが、ゲームの中でどう動くか](#演習9-で作るものがゲームの中でどう動くか)
 - [9. よくあるエラー](#9-よくあるエラー)
-- [10. 確認クイズ](#10-確認クイズ)
 - [まとめ](#まとめ)
 
 ## この章のゴール
@@ -124,7 +123,13 @@ hit(10);                              // slime.TakeDamage(10) と同じ処理を
 
 保持されるのはデリゲート作成時点で変数 `slime` に入っていた参照のコピーです（第5章）。そのため作成後に変数 `slime` へ別の `Enemy` を代入し直しても、`hit(10)` の対象は元のスライムのまま変わりません。
 
-> **練習（第1節）**: `Practice.cs` の練習1（デリゲートの代入・呼び出し・インスタンスメソッドの保持）を解き、`dotnet run -- p1` で確認してください。
+### 練習1（`Practice.cs`）
+
+`Practice.cs` の練習1（デリゲートの代入・呼び出し・インスタンスメソッドの保持）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p1
+```
 
 ---
 
@@ -143,7 +148,13 @@ hit(10);                              // slime.TakeDamage(10) と同じ処理を
 
 `Action` は戻り値なし用で `< >` に引数の型だけを並べます。`Func` は戻り値あり用で、`< >` の **末尾の型が戻り値の型**、それより前が引数の型です（`Func<Enemy, bool>` は「`Enemy` を受け取り `bool` を返す」）。第1節の `DamageModifier` は `Func<int, int>` で置き換えられます。この `< >` は **ジェネリック**（generic）であり、ほかにも `Predicate<T>`（`Func<T, bool>` 相当）や `Comparison<T>`（`Func<T, T, int>` 相当）が `List` メソッドで登場します（第4節）。
 
-> **練習（第2節）**: `Practice.cs` の練習2（`Action` と `Func`）を解き、`dotnet run -- p2` で確認してください。
+### 練習2（`Practice.cs`）
+
+`Practice.cs` の練習2（`Action` と `Func`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p2
+```
 
 ---
 
@@ -216,7 +227,13 @@ for (int i = 0; i < 3; i++)
 
 一方、`foreach (int v in array)` の反復変数 `v` は C# 5 以降の仕様により反復ごとに新しい変数として扱われるため、`v` 自体をキャプチャしても共有問題は起きません。ただし `foreach` の外で宣言したカウンタ変数をキャプチャすれば `for` 文と同様に共有されます（Unity のボタン登録で頻出、第7節）。
 
-> **練習（第3節）**: `Practice.cs` の練習3（ラムダ式・変数キャプチャ・`for` 文のローカルコピー）を解き、`dotnet run -- p3` で確認してください。
+### 練習3（`Practice.cs`）
+
+`Practice.cs` の練習3（ラムダ式・変数キャプチャ・`for` 文のローカルコピー）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p3
+```
 
 ---
 
@@ -265,7 +282,13 @@ Enemy firstWeak = FindFirst(enemies, e => e.Hp <= 10);
 
 Unity では `Where`・`OrderBy`・`ToList()` などが呼び出しのたびにイテレーターや新しいコレクションをヒープへ確保する点（キャプチャ付きラムダではクロージャオブジェクトも確保）に注意が必要です。毎フレーム動く `Update` 内で使うと GC が頻発してフレーム落ちの原因になりうるため、高頻度の箇所では `for` / `foreach` を検討します（本教材の演習でも LINQ は使いません）。
 
-> **練習（第4節）**: `Practice.cs` の練習4（メソッドに処理を渡す）を解き、`dotnet run -- p4` で確認してください。
+### 練習4（`Practice.cs`）
+
+`Practice.cs` の練習4（メソッドに処理を渡す）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p4
+```
 
 ---
 
@@ -306,7 +329,13 @@ onJump -= handler;         // 同じ参照を渡せば正しく解除される
 
 デリゲートは参照型のため未登録状態や `-=` ですべて外した後は `null` になり、そのまま呼ぶと `NullReferenceException` になります。`onJump()` は `onJump.Invoke()` の省略形であり、null 条件演算子 `?.`（第5章）と組み合わせた `onJump?.Invoke()` なら `null` のとき安全にスキップできます。登録者が0人になりうるデリゲートやイベントでは原則 `?.Invoke(...)` を使います。
 
-> **練習（第5節）**: `Practice.cs` の練習5（マルチキャストデリゲートと `?.Invoke()`）を解き、`dotnet run -- p5` で確認してください。
+### 練習5（`Practice.cs`）
+
+`Practice.cs` の練習5（マルチキャストデリゲートと `?.Invoke()`）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p5
+```
 
 ---
 
@@ -394,7 +423,13 @@ Console.WriteLine(label.Text);   // コイン 5
 
 .NET 標準ライブラリでは第1引数 `sender` に発生元を受け取る `public event EventHandler<int> CoinsChanged;`（ハンドラーは `(object sender, int coins)`）が慣用されます。Unity スクリプトや本教材の演習では簡潔な `Action` を使いますが、ライブラリ等で `(object sender, ...)` を見かけたらこの標準パターンとして読み取ってください。
 
-> **練習（第6節）**: `Practice.cs` の練習6（`event` の定義・発火・購読・解除）を解き、`dotnet run -- p6` で確認してください。
+### 練習6（`Practice.cs`）
+
+`Practice.cs` の練習6（`event` の定義・発火・購読・解除）を解き、次のコマンドで確認してください。
+
+```bash
+dotnet run -- p6
+```
 
 ---
 
@@ -604,107 +639,6 @@ dotnet run         # 練習問題と総合演習のすべて
 - `for` 文内でループ変数を直接キャプチャし、全ラムダ式が最終値を参照している
 - 内部状態を更新する前にイベントを発火しており、ハンドラーが古い値を読んでいる
 - `event` のない `public` デリゲートフィールドへ `=` で代入し、他クラスの登録を上書きしている
-
----
-
-## 10. 確認クイズ
-
-演習がすべて ✅ になったら、実行せずに頭の中で答えを考えてから解答を開いてください。
-
-**Q1.** `CoinLabel` と `CoinSound` をこの順に生成したあと `wallet.Add(5);` を呼ぶと、表示と効果音はどうなりますか。また、どう修正すべきですか。
-
-```csharp
-public class Wallet
-{
-    public int Coins { get; private set; }
-    public Action<int> CoinsChanged;
-    public void Add(int amount) { Coins += amount; CoinsChanged?.Invoke(Coins); }
-}
-public class CoinSound
-{
-    public CoinSound(Wallet wallet) { wallet.CoinsChanged = PlaySound; }
-    void PlaySound(int coins) { /* 効果音 */ }
-}
-public class CoinLabel
-{
-    public CoinLabel(Wallet wallet) { wallet.CoinsChanged = UpdateText; }
-    void UpdateText(int coins) { /* 表示更新 */ }
-}
-```
-
-<details><summary>答え</summary>
-
-効果音は鳴りますが、表示は更新されません。後から生成された `CoinSound` の `=` が `CoinLabel` の `UpdateText` を上書き消去しているためです。①両クラスの `=` を `+=` に直し、②`Wallet` の `CoinsChanged` に `event` を付けて外部からの `=` を CS0070 で防ぎます（第6節）。
-</details>
-
-**Q2.**（Unity）第7節のボタン登録を次の `foreach` 文へ書き換えました。今度は正しく動きますか。
-
-```csharp
-int index = 0;
-foreach (Button button in stageButtons)
-{
-    button.onClick.AddListener(() => LoadStage(index));
-    index++;
-}
-```
-
-<details><summary>答え</summary>
-
-正しく動きません。どのボタンを押しても `LoadStage(3)` が呼ばれます。反復変数 `button` は反復ごとに新しくなりますが、ラムダ式がキャプチャしているのはループ外で1回だけ宣言された `index` だからです（第3節）。ループ本体内で `int stageIndex = index;` へコピーしてキャプチャすれば解消します。
-</details>
-
-**Q3.**（Unity）ショップ画面に次のスクリプトが付いています。画面を3回開いて閉じ、4回目に開いた状態でコインを1枚拾うと、効果音は何回鳴りますか。
-
-```csharp
-void OnEnable()  { wallet.CoinsChanged += coins => audioSource.PlayOneShot(coinSound); }
-void OnDisable() { wallet.CoinsChanged -= coins => audioSource.PlayOneShot(coinSound); }
-```
-
-<details><summary>答え</summary>
-
-4回鳴ります。`OnDisable` のラムダ式は `OnEnable` とは別個のデリゲートと判定されて解除されず（第5節）、開くたびに登録が積み重なります。名前付きメソッド `void PlayCoinSound(int coins)` を定義し、メソッドグループで `+=` と `-=` を対にして修正します。
-</details>
-
-**Q4.** `Wallet.Add` を次のように書いたとします。`Coins` が `10` のときに `wallet.Add(5);` を呼ぶと、第6節の `CoinLabel.Text` は何になりますか。
-
-```csharp
-public void Add(int amount) { CoinsChanged?.Invoke(Coins); Coins += amount; }
-```
-
-<details><summary>答え</summary>
-
-`"コイン 10"` です。`Coins` を更新する前に発火しているため古い値 `10` が渡され、表示が常に1回分遅れます。ハンドラーが `wallet.Coins` を直接読む場合も同様に古い値を読むため、必ず内部状態を更新してから発火します。
-</details>
-
-**Q5.**（第6章の復習）次の `ShieldHp` で、盾を持った状態から `TakeDamage(10)` を2回呼ぶと何が起きますか。
-
-```csharp
-public class Hp
-{
-    public int Value { get; protected set; } = 30;
-    public event Action Died;
-    public virtual void TakeDamage(int damage)
-    {
-        if (damage <= 0 || Value <= 0) { return; }
-        Value -= damage;
-        if (Value <= 0) { Value = 0; Died?.Invoke(); }
-    }
-}
-public class ShieldHp : Hp
-{
-    bool hasShield = true;
-    public override void TakeDamage(int damage)
-    {
-        if (hasShield) { hasShield = false; return; }
-        TakeDamage(damage);
-    }
-}
-```
-
-<details><summary>答え</summary>
-
-1回目は盾が壊れるだけで `Value` は `30` のまま、2回目で `Stack overflow.` により異常終了します。末尾の `TakeDamage(damage);` に `base.` がないため無限再帰しているためです（第6章 第3節）。`base.TakeDamage(damage);` に直せば基底クラス `Hp` で HP 減少と `Died` 発火が行われます。
-</details>
 
 ---
 
